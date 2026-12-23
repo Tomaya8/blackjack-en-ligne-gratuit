@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import TableOfContents from "@/components/TableOfContents";
-import LeadForm from "@/components/LeadForm";
 import FAQSchema from "@/components/FAQSchema";
+import BlackjackGame from "@/components/BlackjackGame";
 
 export const metadata: Metadata = {
   title: "Blackjack Gratuit : Jouez Sans Argent et Sans Inscription",
   description:
-    "Découvrez comment jouer au blackjack gratuitement en ligne. Mode démo, entraînement sans risque, différences avec le jeu en argent réel.",
+    "Jouez au blackjack gratuit directement sur cette page : sans inscription, sans téléchargement et sans argent réel, avec une aide à la stratégie de base.",
   alternates: { canonical: "/blackjack-gratuit" },
 };
 
@@ -24,7 +24,7 @@ const toc = [
 
 const faq = [
   { question: "Le blackjack gratuit utilise-t-il les mêmes règles que le vrai ?", answer: "Oui, les versions démo gratuites utilisent exactement les mêmes règles, probabilités et mécaniques que les versions en argent réel. Seul l'aspect financier diffère." },
-  { question: "Faut-il s'inscrire pour jouer au blackjack gratuit ?", answer: "La plupart des plateformes proposent des jeux gratuits sans inscription. Il suffit d'accéder au jeu en mode démo pour commencer à jouer immédiatement." },
+  { question: "Faut-il s'inscrire pour jouer au blackjack gratuit ?", answer: "Non. Le jeu en haut de cette page fonctionne directement dans le navigateur, sur ordinateur et sur mobile, sans compte ni téléchargement." },
   { question: "Peut-on apprendre la stratégie de base en jouant gratuitement ?", answer: "Absolument. Le jeu gratuit est l'outil idéal pour mémoriser et pratiquer la stratégie de base sans pression financière. Gardez le tableau de stratégie à côté de vous pendant que vous jouez." },
   { question: "Les résultats du blackjack gratuit sont-ils aléatoires ?", answer: "Oui, les jeux gratuits utilisent le même générateur de nombres aléatoires (RNG) que les versions payantes. Les résultats sont donc parfaitement aléatoires et équitables." },
 ];
@@ -36,14 +36,15 @@ export default function BlackjackGratuitPage() {
 
       <article className="max-w-3xl">
         <h1 className="text-3xl md:text-4xl font-bold mb-6">
-          Blackjack gratuit : Jouez sans argent et apprenez sans risque
+          Blackjack gratuit : jouez en ligne sans inscription
         </h1>
 
         <p className="text-lg text-text-light leading-relaxed mb-8">
-          Le blackjack gratuit est la meilleure façon d&apos;apprendre le jeu, de tester des
-          stratégies et de se perfectionner sans risquer un centime. Découvrez comment profiter
-          du mode démo et maximiser votre apprentissage.
+          Choisissez une mise en jetons fictifs et distribuez : la partie se joue ici, sans inscription
+          ni téléchargement. L&apos;aide vous dit après chaque décision si elle suit la stratégie de base.
         </p>
+
+        <BlackjackGame />
 
         <TableOfContents items={toc} />
 
@@ -82,8 +83,6 @@ export default function BlackjackGratuitPage() {
             </div>
           </div>
         </section>
-
-        <LeadForm />
 
         <section id="demo-vs-reel" className="mb-12">
           <h2 className="text-2xl font-bold mb-4">Mode démo vs argent réel : les différences</h2>
@@ -146,7 +145,7 @@ export default function BlackjackGratuitPage() {
         <section id="progresser" className="mb-12">
           <h2 className="text-2xl font-bold mb-4">Comment progresser avec le blackjack gratuit</h2>
           <ol className="list-decimal list-inside space-y-3 text-text-light">
-            <li><strong>Utilisez le tableau de stratégie</strong> — Gardez-le ouvert pendant que vous jouez. Consultez notre <Link href="/strategie-blackjack" className="text-primary hover:text-accent">page stratégie</Link>.</li>
+            <li><strong>Utilisez le tableau de stratégie</strong> — Gardez-le ouvert pendant que vous jouez : <Link href="/strategie-blackjack" className="text-primary hover:text-accent">tableau blackjack complet</Link>.</li>
             <li><strong>Jouez au moins 500 mains</strong> — C&apos;est le minimum pour voir les probabilités se stabiliser.</li>
             <li><strong>Notez vos erreurs</strong> — Identifiez les situations où vous hésitez le plus.</li>
             <li><strong>Changez de variante</strong> — Explorez le <Link href="/blackjack-europeen" className="text-primary hover:text-accent">blackjack européen</Link> et le <Link href="/blackjack-americain" className="text-primary hover:text-accent">blackjack américain</Link>.</li>
@@ -154,7 +153,6 @@ export default function BlackjackGratuitPage() {
           </ol>
         </section>
 
-        <LeadForm variant="banner" title="Guide stratégie gratuit en PDF" description="Recevez le tableau optimal + les 10 erreurs à éviter au blackjack" />
 
         <section id="faq">
           <FAQSchema items={faq} />

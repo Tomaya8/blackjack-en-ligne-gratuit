@@ -2,19 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import TableOfContents from "@/components/TableOfContents";
-import LeadForm from "@/components/LeadForm";
 import FAQSchema from "@/components/FAQSchema";
+import StrategyChart from "@/components/StrategyChart";
 
 export const metadata: Metadata = {
-  title: "Stratégie Blackjack : Tableau Optimal et Conseils d'Experts",
+  title: "Tableau Blackjack : Stratégie de Base Complète (PDF gratuit)",
   description:
-    "Maîtrisez la stratégie de base du blackjack avec notre tableau optimal. Conseils avancés, probabilités et erreurs à éviter pour maximiser vos chances.",
+    "Tableau blackjack complet : quand tirer, rester, doubler ou séparer selon votre main et la carte du croupier. À consulter en ligne ou à télécharger en PDF.",
   alternates: { canonical: "/strategie-blackjack" },
 };
 
 const toc = [
+  { id: "tableau", label: "Tableau blackjack complet" },
   { id: "introduction", label: "Qu'est-ce que la stratégie de base ?" },
-  { id: "tableau", label: "Tableau de stratégie optimale" },
   { id: "mains-dures", label: "Stratégie pour les mains dures" },
   { id: "mains-souples", label: "Stratégie pour les mains souples" },
   { id: "paires", label: "Quand séparer les paires" },
@@ -38,14 +38,38 @@ export default function StrategieBlackjackPage() {
 
       <article className="max-w-3xl">
         <h1 className="text-3xl md:text-4xl font-bold mb-6">
-          Stratégie blackjack : Tableau optimal et conseils d&apos;experts
+          Tableau blackjack : la stratégie de base complète
         </h1>
 
         <p className="text-lg text-text-light leading-relaxed mb-8">
-          La stratégie de base du blackjack est fondée sur les mathématiques et les probabilités.
-          En suivant ce tableau optimal, vous pouvez réduire l&apos;avantage de la maison à moins
-          de 0,5% — faisant du blackjack le jeu de casino le plus favorable au joueur.
+          Cherchez votre main dans la colonne de gauche, puis la carte visible du croupier en haut :
+          la case indique la meilleure décision. Bien suivi, ce tableau ramène l&apos;avantage de la
+          maison à environ 0,5%.
         </p>
+
+        <section id="tableau" className="mb-12">
+          <h2 className="text-2xl font-bold mb-4">Tableau blackjack : toutes les décisions</h2>
+          <p className="text-text-light leading-relaxed mb-4">
+            Valable pour une partie standard à 4-8 jeux de cartes où le croupier reste sur 17 souple :
+          </p>
+
+          <StrategyChart />
+          <div className="flex flex-wrap gap-3 mt-6">
+            <a
+              href="/tableau-blackjack.pdf"
+              download
+              className="bg-accent hover:bg-accent-dark text-card-black font-bold px-5 py-3 rounded-lg transition-colors"
+            >
+              Télécharger le tableau en PDF
+            </a>
+            <Link
+              href="/blackjack-gratuit#jouer"
+              className="border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold px-5 py-3 rounded-lg transition-colors"
+            >
+              S&apos;entraîner gratuitement
+            </Link>
+          </div>
+        </section>
 
         <TableOfContents items={toc} />
 
@@ -68,184 +92,7 @@ export default function StrategieBlackjackPage() {
           </div>
         </section>
 
-        <section id="tableau" className="mb-12">
-          <h2 className="text-2xl font-bold mb-4">Tableau de stratégie optimale</h2>
-          <p className="text-text-light leading-relaxed mb-4">
-            Voici le tableau de stratégie de base pour un jeu standard à 4-8 jeux de cartes
-            (le croupier reste sur soft 17) :
-          </p>
 
-          {/* Hard Hands Table */}
-          <h3 className="font-bold text-lg mb-3">Mains dures (Hard Hands)</h3>
-          <p className="text-xs text-text-light italic mb-2 sm:hidden">← Faites défiler le tableau →</p>
-          <div className="overflow-x-auto mb-6">
-            <table className="w-full text-xs border border-gray-200 rounded-lg overflow-hidden">
-              <thead className="bg-felt text-white">
-                <tr>
-                  <th className="px-2 py-2 text-left">Votre main</th>
-                  <th className="px-2 py-2">2</th>
-                  <th className="px-2 py-2">3</th>
-                  <th className="px-2 py-2">4</th>
-                  <th className="px-2 py-2">5</th>
-                  <th className="px-2 py-2">6</th>
-                  <th className="px-2 py-2">7</th>
-                  <th className="px-2 py-2">8</th>
-                  <th className="px-2 py-2">9</th>
-                  <th className="px-2 py-2">10</th>
-                  <th className="px-2 py-2">As</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200 text-center">
-                {[
-                  ["17-20", "R", "R", "R", "R", "R", "R", "R", "R", "R", "R"],
-                  ["16", "R", "R", "R", "R", "R", "T", "T", "Ab", "Ab", "Ab"],
-                  ["15", "R", "R", "R", "R", "R", "T", "T", "T", "Ab", "T"],
-                  ["14", "R", "R", "R", "R", "R", "T", "T", "T", "T", "T"],
-                  ["13", "R", "R", "R", "R", "R", "T", "T", "T", "T", "T"],
-                  ["12", "T", "T", "R", "R", "R", "T", "T", "T", "T", "T"],
-                  ["11", "D", "D", "D", "D", "D", "D", "D", "D", "D", "T"],
-                  ["10", "D", "D", "D", "D", "D", "D", "D", "D", "T", "T"],
-                  ["9", "T", "D", "D", "D", "D", "T", "T", "T", "T", "T"],
-                  ["5-8", "T", "T", "T", "T", "T", "T", "T", "T", "T", "T"],
-                ].map((row) => (
-                  <tr key={row[0]} className="even:bg-gray-50">
-                    <td className="px-2 py-2 text-left font-medium">{row[0]}</td>
-                    {row.slice(1).map((cell, i) => (
-                      <td
-                        key={i}
-                        className={`px-2 py-2 font-bold ${
-                          cell === "R" ? "text-primary" :
-                          cell === "T" ? "text-card-red" :
-                          cell === "D" ? "text-accent-dark" :
-                          cell === "Ab" ? "text-gray-500" : ""
-                        }`}
-                      >
-                        {cell}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Soft Hands Table */}
-          <h3 className="font-bold text-lg mb-3">Mains souples (Soft Hands)</h3>
-          <p className="text-xs text-text-light italic mb-2 sm:hidden">← Faites défiler le tableau →</p>
-          <div className="overflow-x-auto mb-6">
-            <table className="w-full text-xs border border-gray-200 rounded-lg overflow-hidden">
-              <thead className="bg-felt text-white">
-                <tr>
-                  <th className="px-2 py-2 text-left">Votre main</th>
-                  <th className="px-2 py-2">2</th>
-                  <th className="px-2 py-2">3</th>
-                  <th className="px-2 py-2">4</th>
-                  <th className="px-2 py-2">5</th>
-                  <th className="px-2 py-2">6</th>
-                  <th className="px-2 py-2">7</th>
-                  <th className="px-2 py-2">8</th>
-                  <th className="px-2 py-2">9</th>
-                  <th className="px-2 py-2">10</th>
-                  <th className="px-2 py-2">As</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200 text-center">
-                {[
-                  ["A,9", "R", "R", "R", "R", "R", "R", "R", "R", "R", "R"],
-                  ["A,8", "R", "R", "R", "R", "D", "R", "R", "R", "R", "R"],
-                  ["A,7", "D", "D", "D", "D", "D", "R", "R", "T", "T", "T"],
-                  ["A,6", "T", "D", "D", "D", "D", "T", "T", "T", "T", "T"],
-                  ["A,5", "T", "T", "D", "D", "D", "T", "T", "T", "T", "T"],
-                  ["A,4", "T", "T", "D", "D", "D", "T", "T", "T", "T", "T"],
-                  ["A,3", "T", "T", "T", "D", "D", "T", "T", "T", "T", "T"],
-                  ["A,2", "T", "T", "T", "D", "D", "T", "T", "T", "T", "T"],
-                ].map((row) => (
-                  <tr key={row[0]} className="even:bg-gray-50">
-                    <td className="px-2 py-2 text-left font-medium">{row[0]}</td>
-                    {row.slice(1).map((cell, i) => (
-                      <td
-                        key={i}
-                        className={`px-2 py-2 font-bold ${
-                          cell === "R" ? "text-primary" :
-                          cell === "T" ? "text-card-red" :
-                          cell === "D" ? "text-accent-dark" : ""
-                        }`}
-                      >
-                        {cell}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Pairs Table */}
-          <h3 className="font-bold text-lg mb-3">Paires (Splits)</h3>
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs border border-gray-200 rounded-lg overflow-hidden">
-              <thead className="bg-felt text-white">
-                <tr>
-                  <th className="px-2 py-2 text-left">Paire</th>
-                  <th className="px-2 py-2">2</th>
-                  <th className="px-2 py-2">3</th>
-                  <th className="px-2 py-2">4</th>
-                  <th className="px-2 py-2">5</th>
-                  <th className="px-2 py-2">6</th>
-                  <th className="px-2 py-2">7</th>
-                  <th className="px-2 py-2">8</th>
-                  <th className="px-2 py-2">9</th>
-                  <th className="px-2 py-2">10</th>
-                  <th className="px-2 py-2">As</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200 text-center">
-                {[
-                  ["A,A", "Sp", "Sp", "Sp", "Sp", "Sp", "Sp", "Sp", "Sp", "Sp", "Sp"],
-                  ["10,10", "R", "R", "R", "R", "R", "R", "R", "R", "R", "R"],
-                  ["9,9", "Sp", "Sp", "Sp", "Sp", "Sp", "R", "Sp", "Sp", "R", "R"],
-                  ["8,8", "Sp", "Sp", "Sp", "Sp", "Sp", "Sp", "Sp", "Sp", "Sp", "Sp"],
-                  ["7,7", "Sp", "Sp", "Sp", "Sp", "Sp", "Sp", "T", "T", "T", "T"],
-                  ["6,6", "Sp", "Sp", "Sp", "Sp", "Sp", "T", "T", "T", "T", "T"],
-                  ["5,5", "D", "D", "D", "D", "D", "D", "D", "D", "T", "T"],
-                  ["4,4", "T", "T", "T", "Sp", "Sp", "T", "T", "T", "T", "T"],
-                  ["3,3", "Sp", "Sp", "Sp", "Sp", "Sp", "Sp", "T", "T", "T", "T"],
-                  ["2,2", "Sp", "Sp", "Sp", "Sp", "Sp", "Sp", "T", "T", "T", "T"],
-                ].map((row) => (
-                  <tr key={row[0]} className="even:bg-gray-50">
-                    <td className="px-2 py-2 text-left font-medium">{row[0]}</td>
-                    {row.slice(1).map((cell, i) => (
-                      <td
-                        key={i}
-                        className={`px-2 py-2 font-bold ${
-                          cell === "R" ? "text-primary" :
-                          cell === "T" ? "text-card-red" :
-                          cell === "D" ? "text-accent-dark" :
-                          cell === "Sp" ? "text-blue-600" : ""
-                        }`}
-                      >
-                        {cell}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="flex flex-wrap gap-4 mt-4 text-xs">
-            <span><span className="font-bold text-card-red">T</span> = Tirer</span>
-            <span><span className="font-bold text-primary">R</span> = Rester</span>
-            <span><span className="font-bold text-accent-dark">D</span> = Doubler</span>
-            <span><span className="font-bold text-blue-600">Sp</span> = Séparer</span>
-            <span><span className="font-bold text-gray-500">Ab</span> = Abandonner</span>
-          </div>
-        </section>
-
-        <LeadForm
-          title="Téléchargez ce tableau en PDF"
-          description="Format imprimable pour l'avoir toujours sous les yeux pendant vos parties"
-        />
 
         <section id="mains-dures" className="mb-12">
           <h2 className="text-2xl font-bold mb-4">Stratégie pour les mains dures</h2>
@@ -354,7 +201,6 @@ export default function StrategieBlackjackPage() {
           </p>
         </section>
 
-        <LeadForm variant="banner" title="Tableau de stratégie imprimable" description="Recevez le tableau complet en PDF haute résolution + guide des erreurs à éviter" />
 
         <section id="faq">
           <FAQSchema items={faq} />

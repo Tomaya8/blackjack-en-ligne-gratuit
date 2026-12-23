@@ -41,7 +41,7 @@ export default function LeadForm({
     return (
       <div className={`rounded-xl p-6 text-center ${variant === "sidebar" ? "bg-felt text-white" : "bg-primary/5 border border-primary/20"}`}>
         <p className="font-bold text-lg">Merci !</p>
-        <p className="text-sm mt-1 opacity-80">Vérifiez votre boîte mail.</p>
+        <a href="/tableau-blackjack.pdf" download className="text-sm mt-1 underline inline-block">Télécharger le tableau en PDF</a>
       </div>
     );
   }

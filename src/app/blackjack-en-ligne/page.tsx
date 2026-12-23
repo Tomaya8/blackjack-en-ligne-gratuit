@@ -22,7 +22,7 @@ const toc = [
 ];
 
 const faq = [
-  { question: "Le blackjack en ligne est-il légal en France ?", answer: "Le blackjack en ligne en argent réel est régulé par l'ANJ (Autorité Nationale des Jeux) en France. Seuls les opérateurs détenant une licence française sont autorisés. Les versions gratuites (démo) sont accessibles sans restriction." },
+  { question: "Le blackjack en ligne est-il légal en France ?", answer: "Pas en argent réel : l'ANJ (Autorité Nationale des Jeux) n'agrée que les paris sportifs, les paris hippiques et le poker en ligne. Les versions gratuites, sans mise ni gain, restent accessibles." },
   { question: "Peut-on gagner de l'argent au blackjack en ligne ?", answer: "Il est possible de gagner à court terme, mais la maison conserve toujours un avantage statistique. La stratégie de base permet de réduire cet avantage à environ 0,5%, ce qui fait du blackjack le jeu de casino le plus favorable au joueur." },
   { question: "Quelle est la différence entre blackjack en ligne et en casino physique ?", answer: "Le blackjack en ligne offre plus de variantes, des mises plus flexibles et la possibilité de jouer gratuitement. Le casino physique propose l'ambiance et l'interaction sociale. Le blackjack live combine les deux expériences." },
 ];

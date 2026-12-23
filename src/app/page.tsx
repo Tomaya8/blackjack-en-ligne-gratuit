@@ -59,16 +59,16 @@ export default function HomePage() {
             </p>
             <div className="flex flex-wrap gap-4">
               <Link
-                href="/regles-blackjack"
+                href="/blackjack-gratuit#jouer"
                 className="bg-accent hover:bg-accent-dark text-card-black font-bold px-6 py-3 rounded-lg transition-colors"
               >
-                Apprendre les règles
+                Jouer gratuitement
               </Link>
               <Link
                 href="/strategie-blackjack"
                 className="border-2 border-white/30 hover:border-white text-white px-6 py-3 rounded-lg transition-colors"
               >
-                Voir la stratégie de base
+                Voir le tableau blackjack
               </Link>
             </div>
           </div>
@@ -105,8 +105,8 @@ export default function HomePage() {
           </p>
           <p className="text-text-light leading-relaxed">
             Sur ce site, nous vous proposons un guide complet, basé sur les mathématiques et les
-            probabilités, pour vous aider à comprendre et maîtriser le blackjack. Aucun lien
-            commercial — uniquement de l&apos;information fiable et vérifiée.
+            probabilités, pour vous aider à comprendre et maîtriser le blackjack. Certaines pages
+            contiennent des liens affiliés, signalés comme tels.
           </p>
         </div>
       </section>
@@ -145,7 +145,7 @@ export default function HomePage() {
                 href="/blackjack-gratuit"
                 className="text-primary font-semibold hover:text-accent transition-colors"
               >
-                En savoir plus sur le blackjack gratuit →
+                Jouer au blackjack gratuit →
               </Link>
             </div>
           </div>
