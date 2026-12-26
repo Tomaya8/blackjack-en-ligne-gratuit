@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import TableOfContents from "@/components/TableOfContents";
+import GameCta from "@/components/GameCta";
 import LeadForm from "@/components/LeadForm";
 import FAQSchema from "@/components/FAQSchema";
 
@@ -129,7 +130,7 @@ export default function DisciplineMentaleBlackjack() {
         </p>
       </section>
 
-      <LeadForm />
+      <GameCta />
 
       <section id="limites-predefinis" className="mb-10">
         <h2 className="text-2xl font-bold mb-4">L&apos;importance des limites pré-définies</h2>

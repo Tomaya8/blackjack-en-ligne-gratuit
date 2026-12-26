@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/regles-blackjack", priority: 0.9, changeFrequency: "monthly" as const },
     { url: "/strategie-blackjack", priority: 0.9, changeFrequency: "monthly" as const },
     // Outils et guides
+    { url: "/guide-blackjack", priority: 0.9, changeFrequency: "monthly" as const },
     { url: "/entrainement-blackjack", priority: 0.9, changeFrequency: "monthly" as const },
     { url: "/calculateur-blackjack", priority: 0.8, changeFrequency: "monthly" as const },
     { url: "/valeur-cartes-blackjack", priority: 0.8, changeFrequency: "monthly" as const },
@@ -23,6 +24,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/application-blackjack", priority: 0.8, changeFrequency: "monthly" as const },
     { url: "/partouche-online", priority: 0.8, changeFrequency: "monthly" as const },
     { url: "/casino-social", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/blackjack-casino", priority: 0.7, changeFrequency: "monthly" as const },
+    { url: "/blackjack-paris", priority: 0.7, changeFrequency: "monthly" as const },
+    { url: "/blackjack-variantes", priority: 0.7, changeFrequency: "monthly" as const },
+    { url: "/blackjack-entre-amis", priority: 0.7, changeFrequency: "monthly" as const },
+    { url: "/materiel-blackjack", priority: 0.7, changeFrequency: "monthly" as const },
     // Variants
     { url: "/blackjack-europeen", priority: 0.8, changeFrequency: "monthly" as const },
     { url: "/blackjack-americain", priority: 0.8, changeFrequency: "monthly" as const },
@@ -42,6 +48,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/blog/comptage-cartes-guide", priority: 0.7, changeFrequency: "monthly" as const },
     { url: "/blog/gestion-bankroll-blackjack", priority: 0.7, changeFrequency: "monthly" as const },
     { url: "/blog/las-vegas-21-histoire-vraie", priority: 0.7, changeFrequency: "monthly" as const },
+    { url: "/blog/martingale-blackjack", priority: 0.7, changeFrequency: "monthly" as const },
+    { url: "/blog/mains-difficiles-blackjack", priority: 0.7, changeFrequency: "monthly" as const },
+    { url: "/blog/defi-blackjack-strategie", priority: 0.7, changeFrequency: "monthly" as const },
     // Guides débutants
     { url: "/blog/erreurs-frequentes-blackjack", priority: 0.7, changeFrequency: "monthly" as const },
     { url: "/blog/debuter-blackjack-en-ligne", priority: 0.7, changeFrequency: "monthly" as const },

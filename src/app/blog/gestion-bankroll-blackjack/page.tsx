@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import TableOfContents from "@/components/TableOfContents";
+import GameCta from "@/components/GameCta";
 import LeadForm from "@/components/LeadForm";
 import FAQSchema from "@/components/FAQSchema";
 
@@ -209,7 +210,7 @@ export default function GestionBankrollBlackjackPage() {
           élimination se joue dans ces pourcentages.
         </p>
 
-        <LeadForm />
+        <GameCta />
 
         {/* Section 4 */}
         <h2 id="limites-session" className="text-2xl font-bold mt-10 mb-4">

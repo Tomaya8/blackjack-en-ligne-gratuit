@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import TableOfContents from "@/components/TableOfContents";
+import GameCta from "@/components/GameCta";
 import LeadForm from "@/components/LeadForm";
 import FAQSchema from "@/components/FAQSchema";
 
@@ -151,7 +152,7 @@ export default function VarianceBlackjackPage() {
           </p>
         </section>
 
-        <LeadForm />
+        <GameCta />
 
         <section id="series-normales" className="mb-12">
           <h2 className="text-2xl font-bold mb-4">Les séries de gains et de pertes sont normales</h2>

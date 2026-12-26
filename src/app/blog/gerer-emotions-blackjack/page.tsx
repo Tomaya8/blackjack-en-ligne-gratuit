@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import TableOfContents from "@/components/TableOfContents";
+import GameCta from "@/components/GameCta";
 import LeadForm from "@/components/LeadForm";
 import FAQSchema from "@/components/FAQSchema";
 
@@ -125,7 +126,7 @@ export default function GererEmotionsBlackjack() {
         </p>
       </section>
 
-      <LeadForm />
+      <GameCta />
 
       <section id="cupidite-peur" className="mb-10">
         <h2 className="text-2xl font-bold mb-4">Cupidité et peur : les deux faces d&apos;une même pièce</h2>

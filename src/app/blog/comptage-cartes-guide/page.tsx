@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import TableOfContents from "@/components/TableOfContents";
+import GameCta from "@/components/GameCta";
 import LeadForm from "@/components/LeadForm";
 import FAQSchema from "@/components/FAQSchema";
 
@@ -174,7 +175,7 @@ export default function ComptageCartesGuidePage() {
           cartes hautes.
         </p>
 
-        <LeadForm />
+        <GameCta />
 
         {/* Section 3 */}
         <h2 id="true-count" className="text-2xl font-bold mt-10 mb-4">

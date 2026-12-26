@@ -41,6 +41,8 @@ export default function ReglesBlackjackPage() {
         { href: "/blackjack-side-bets", label: "Side bets : 21+3 et paire parfaite" },
         { href: "/jeu-21-cartes", label: "Jouer au 21 entre amis" },
         { href: "/croupier-blackjack", label: "Le rôle du croupier" },
+        { href: "/blackjack-casino", label: "Première fois au casino" },
+        { href: "/guide-blackjack", label: "Le guide en cinq étapes" },
       ]}
       sources={[{ href: "https://bdoc.ofdt.fr/doc_num.php?explnum_id=12029", label: "Arrêté du 14 mai 2007, articles 55-4 et 55-5 (Journal officiel du 17 mai 2007)" }]}
     >

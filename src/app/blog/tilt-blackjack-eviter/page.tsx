@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import TableOfContents from "@/components/TableOfContents";
+import GameCta from "@/components/GameCta";
 import LeadForm from "@/components/LeadForm";
 import FAQSchema from "@/components/FAQSchema";
 
@@ -134,7 +135,7 @@ export default function TiltBlackjackEviter() {
         </p>
       </section>
 
-      <LeadForm />
+      <GameCta />
 
       <section id="consequences" className="mb-10">
         <h2 className="text-2xl font-bold mb-4">Les conséquences concrètes du tilt</h2>

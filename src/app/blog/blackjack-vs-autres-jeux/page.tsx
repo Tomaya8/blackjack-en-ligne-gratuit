@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
+import GameCta from "@/components/GameCta";
 import LeadForm from "@/components/LeadForm";
 import FAQSchema from "@/components/FAQSchema";
 
@@ -104,7 +105,7 @@ export default function BlackjackVsAutresPage() {
           </div>
         </section>
 
-        <LeadForm />
+        <GameCta />
 
         <section className="mb-12">
           <h2 className="text-2xl font-bold mb-4">Blackjack vs Machines à sous</h2>

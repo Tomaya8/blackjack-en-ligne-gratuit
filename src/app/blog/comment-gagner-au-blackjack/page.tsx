@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import TableOfContents from "@/components/TableOfContents";
+import GameCta from "@/components/GameCta";
 import LeadForm from "@/components/LeadForm";
 import FAQSchema from "@/components/FAQSchema";
 
@@ -100,7 +101,7 @@ export default function CommentGagnerPage() {
           </div>
         </section>
 
-        <LeadForm />
+        <GameCta />
 
         <section id="comptage" className="mb-12">
           <h2 className="text-2xl font-bold mb-4">Le comptage de cartes : le Saint Graal ?</h2>

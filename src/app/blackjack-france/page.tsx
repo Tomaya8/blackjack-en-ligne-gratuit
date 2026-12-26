@@ -25,7 +25,7 @@ export default function BlackjackFrancePage() {
       popularity="Le blackjack est le deuxième jeu de table le plus populaire en France après la roulette. L'intérêt pour le blackjack en ligne a considérablement augmenté ces dernières années, notamment grâce aux tables live avec croupiers francophones. Les joueurs français apprécient particulièrement le blackjack européen, joué traditionnellement dans les casinos du pays."
       options={[
         "Le blackjack gratuit en ligne, sans inscription ni argent réel",
-        "Les tables des casinos physiques français",
+        "Les tables des casinos physiques français, et les clubs de jeux à Paris",
         "Les applications mobiles à jetons fictifs (iOS et Android)",
         "Le poker en ligne sur un site agréé par l'ANJ, pour ceux qui cherchent un jeu de cartes en argent réel",
       ]}

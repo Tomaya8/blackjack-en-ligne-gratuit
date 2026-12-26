@@ -38,6 +38,7 @@ export default function BlackjackEuropeenPage() {
       faq={faq}
       related={[
         { href: "/blackjack-americain", label: "Tableau blackjack américain" },
+        { href: "/blackjack-variantes", label: "Toutes les variantes comparées" },
         { href: "/regles-blackjack", label: "Règles du blackjack en France" },
         { href: "/blackjack-gratuit", label: "Jouer avec les règles françaises" },
         { href: "/calculateur-blackjack", label: "Calculateur de probabilités" },

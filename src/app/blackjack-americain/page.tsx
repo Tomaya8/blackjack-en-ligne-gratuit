@@ -38,6 +38,7 @@ export default function BlackjackAmericainPage() {
       faq={faq}
       related={[
         { href: "/blackjack-europeen", label: "Tableau blackjack européen" },
+        { href: "/blackjack-variantes", label: "Toutes les variantes comparées" },
         { href: "/strategie-blackjack", label: "Les trois tableaux côte à côte" },
         { href: "/blackjack-gratuit", label: "Jouer avec les règles américaines" },
         { href: "/blog/las-vegas-21-histoire-vraie", label: "Las Vegas 21 : la vraie histoire" },

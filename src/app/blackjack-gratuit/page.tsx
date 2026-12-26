@@ -74,7 +74,8 @@ export default function BlackjackGratuitPage() {
         <Section id="defi" title="Le défi du jour">
           <p>
             Dix mains et le même sabot pour tout le monde. Seul votre premier résultat du jour compte. Un nouveau défi commence chaque jour à minuit,
-            heure de Paris. À la fin, vous pouvez partager votre résultat et comparer avec vos amis.
+            heure de Paris. À la fin, vous pouvez partager votre résultat et comparer avec vos amis. Combien miser ? Nous avons{" "}
+            <Link href="/blog/defi-blackjack-strategie" className="text-primary underline">calculé les chances selon la mise</Link>.
           </p>
         </Section>
 
@@ -123,6 +124,7 @@ export default function BlackjackGratuitPage() {
         </Section>
 
         <Section id="progresser" title="Comment progresser">
+          <p>Le <Link href="/guide-blackjack" className="text-primary underline">guide du blackjack</Link> reprend tout dans l&apos;ordre. En bref :</p>
           <List
             ordered
             items={[

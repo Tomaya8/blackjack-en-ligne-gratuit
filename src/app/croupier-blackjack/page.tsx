@@ -25,6 +25,7 @@ export default function CroupierPage() {
         { href: "/regles-blackjack", label: "Règles du blackjack" },
         { href: "/calculateur-blackjack", label: "Quand le croupier saute-t-il ?" },
         { href: "/jeu-21-cartes", label: "Tenir la banque entre amis" },
+        { href: "/blackjack-paris", label: "Où jouer au blackjack à Paris" },
         { href: "/blackjack-live", label: "Le blackjack avec croupier en direct" },
       ]}
       sources={[

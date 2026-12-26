@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
+import GameCta from "@/components/GameCta";
 import LeadForm from "@/components/LeadForm";
 import FAQSchema from "@/components/FAQSchema";
 
@@ -65,7 +66,7 @@ export default function GeoPage({
           <p className="text-text-light leading-relaxed">{popularity}</p>
         </section>
 
-        <LeadForm />
+        <GameCta />
 
         <section id="options" className="mb-12">
           <h2 className="text-2xl font-bold mb-4">Options de blackjack en ligne</h2>

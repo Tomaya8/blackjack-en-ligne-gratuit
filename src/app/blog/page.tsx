@@ -12,6 +12,30 @@ export const metadata: Metadata = {
 
 const articles = [
   {
+    slug: "martingale-blackjack",
+    title: "La martingale au blackjack : ce que donne le test",
+    excerpt: "60 000 séances simulées avec le moteur de notre table : gains, pertes et risque de tout perdre, comparés à une mise fixe.",
+    category: "Mathématiques",
+    date: "2026-12-26",
+    image: "/images/blog/gestion-bankroll.jpg",
+  },
+  {
+    slug: "mains-difficiles-blackjack",
+    title: "Mains de 12 à 16 : tirer ou rester ?",
+    excerpt: "La bonne décision pour chaque main difficile, avec ce que coûte chaque choix selon la carte du croupier.",
+    category: "Stratégies",
+    date: "2026-12-26",
+    image: "/images/blog/erreurs-blackjack.jpg",
+  },
+  {
+    slug: "defi-blackjack-strategie",
+    title: "Défi blackjack du jour : comment faire un bon score",
+    excerpt: "Dix mains, 1 000 jetons : les chances d'atteindre 1 500 ou 2 000 selon votre mise.",
+    category: "Stratégies",
+    date: "2026-12-26",
+    image: "/images/blog/gagner-blackjack.jpg",
+  },
+  {
     slug: "las-vegas-21-histoire-vraie",
     title: "Las Vegas 21 : la vraie histoire derrière le film",
     excerpt: "L'équipe de blackjack du MIT a existé. Ce que le film de 2008 raconte, ce qu'il invente et qui était le vrai Ben Campbell.",
@@ -38,7 +62,7 @@ const articles = [
   },
   {
     slug: "quand-separer-paires-blackjack",
-    title: "Quand séparer les paires au blackjack : guide complet",
+    title: "Split au blackjack : quand séparer chaque paire",
     excerpt: "Analyse détaillée de chaque paire au blackjack : quand séparer, quand garder, et pourquoi. Toujours les As et les 8, jamais les 10 et les 5.",
     category: "Stratégies",
     date: "2026-03-16",

@@ -16,6 +16,7 @@ const navLinks = [
       { href: "/casino-social", label: "Casinos sociaux" },
     ],
   },
+  { href: "/guide-blackjack", label: "Guide" },
   { href: "/entrainement-blackjack", label: "S'entraîner" },
   {
     href: "#",
@@ -36,7 +37,7 @@ const navLinks = [
       { href: "/valeur-cartes-blackjack", label: "Valeur des cartes" },
       { href: "/assurance-blackjack", label: "Assurance" },
       { href: "/blackjack-side-bets", label: "Side bets" },
-      { href: "/jeu-21-cartes", label: "Le 21 entre amis" },
+      { href: "/jeu-21-cartes", label: "Le 21 à la maison" },
     ],
   },
   {
@@ -47,6 +48,7 @@ const navLinks = [
       { href: "/blackjack-americain", label: "Américain" },
       { href: "/blackjack-live", label: "Live" },
       { href: "/blackjack-multi-mains", label: "Multi-mains" },
+      { href: "/blackjack-variantes", label: "Toutes les variantes" },
     ],
   },
   {

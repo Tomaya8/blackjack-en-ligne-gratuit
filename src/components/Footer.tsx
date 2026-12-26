@@ -4,6 +4,7 @@ const footerLinks = [
   {
     title: "Guide Blackjack",
     links: [
+      { href: "/guide-blackjack", label: "Guide du blackjack" },
       { href: "/blackjack-en-ligne", label: "Blackjack en ligne" },
       { href: "/blackjack-gratuit", label: "Jouer gratuit" },
       { href: "/regles-blackjack", label: "Règles du blackjack" },
@@ -29,6 +30,7 @@ const footerLinks = [
     title: "Par pays",
     links: [
       { href: "/blackjack-france", label: "France" },
+      { href: "/blackjack-paris", label: "Paris" },
       { href: "/blackjack-belgique", label: "Belgique" },
       { href: "/blackjack-suisse", label: "Suisse" },
       { href: "/blackjack-quebec", label: "Québec" },

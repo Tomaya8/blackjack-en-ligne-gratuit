@@ -26,7 +26,8 @@ export default function Jeu21Page() {
         { href: "/valeur-cartes-blackjack", label: "Valeur des cartes" },
         { href: "/regles-blackjack", label: "Règles complètes du casino" },
         { href: "/blackjack-gratuit", label: "Jouer seul contre l'ordinateur" },
-        { href: "/croupier-blackjack", label: "Les gestes du croupier" },
+        { href: "/blackjack-entre-amis", label: "Organiser un tournoi entre amis" },
+        { href: "/materiel-blackjack", label: "Tapis, sabot et jetons" },
       ]}
     >
       <Section title="Le matériel">

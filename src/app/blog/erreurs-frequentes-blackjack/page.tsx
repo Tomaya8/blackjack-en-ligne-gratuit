@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
+import GameCta from "@/components/GameCta";
 import LeadForm from "@/components/LeadForm";
 import FAQSchema from "@/components/FAQSchema";
 
@@ -71,7 +72,7 @@ export default function ErreursBlackjackPage() {
         </div>
 
         {/* After error 5 */}
-        <LeadForm />
+        <GameCta />
 
         <div className="my-12 bg-gray-50 rounded-xl p-6 border border-gray-200">
           <h2 className="text-xl font-bold mb-4">Résumé : Les règles d&apos;or à retenir</h2>

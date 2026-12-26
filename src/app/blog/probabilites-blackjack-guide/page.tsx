@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import TableOfContents from "@/components/TableOfContents";
+import GameCta from "@/components/GameCta";
 import LeadForm from "@/components/LeadForm";
 import FAQSchema from "@/components/FAQSchema";
 
@@ -190,7 +191,7 @@ export default function ProbabilitesBlackjackPage() {
           </p>
         </section>
 
-        <LeadForm />
+        <GameCta />
 
         <section id="valeurs-esperees" className="mb-12">
           <h2 className="text-2xl font-bold mb-4">Valeurs espérées des décisions</h2>

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import TableOfContents from "@/components/TableOfContents";
+import GameCta from "@/components/GameCta";
 import LeadForm from "@/components/LeadForm";
 import FAQSchema from "@/components/FAQSchema";
 
@@ -166,7 +167,7 @@ export default function GlossaireTermesBlackjack() {
         </dl>
       </section>
 
-      <LeadForm />
+      <GameCta />
 
       <section className="mt-10">
         <h2 id="termes-d-h" className="text-2xl font-bold mb-4">
