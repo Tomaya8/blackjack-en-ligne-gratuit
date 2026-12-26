@@ -82,25 +82,27 @@ function hardRow(total: number): string {
   return String(total);
 }
 
-/** Case du tableau pour une main de départ ou en cours. `pair` est la valeur d'une carte de la paire (As = 11). */
-export function chartCode(
-  rules: RuleSet,
-  hand: { total: number; soft: boolean; pair?: number },
-  up: number,
-): Code {
+type Situation = { total: number; soft: boolean; pair?: number };
+
+/** Ligne du tableau pour une main de départ ou en cours. `pair` est la valeur d'une carte de la paire (As = 11). */
+export function chartRow(rules: RuleSet, hand: Situation): { part: keyof Chart; row: string } {
   const chart = CHARTS[rules];
-  let row: string;
   if (hand.pair) {
     const name = hand.pair === 11 ? "A,A" : `${hand.pair},${hand.pair}`;
-    row = chart.pairs[name] ?? chart.pairs["2,2 et 3,3"];
-  } else if (hand.soft) {
-    if (hand.total >= 21) return "R";
-    const name = `A,${hand.total - 11}`;
-    row = chart.soft[name] ?? (hand.total >= 15 ? chart.soft["A,4 et A,5"] : chart.soft["A,2 et A,3"]);
-  } else {
-    // Le seul abandon contre un As à 17 et plus concerne le total 17.
-    if (hand.total > 17) return "R";
-    row = chart.hard[hardRow(hand.total)];
+    return { part: "pairs", row: name in chart.pairs ? name : "2,2 et 3,3" };
   }
-  return row.split(" ")[up - 2] as Code;
+  if (hand.soft) {
+    const name = `A,${hand.total - 11}`;
+    return { part: "soft", row: name in chart.soft ? name : hand.total >= 15 ? "A,4 et A,5" : "A,2 et A,3" };
+  }
+  return { part: "hard", row: hardRow(hand.total) };
+}
+
+/** Case du tableau pour une main de départ ou en cours. */
+export function chartCode(rules: RuleSet, hand: Situation, up: number): Code {
+  if (!hand.pair && hand.soft && hand.total >= 21) return "R";
+  // Le seul abandon contre un As à 17 et plus concerne le total 17.
+  if (!hand.pair && !hand.soft && hand.total > 17) return "R";
+  const { part, row } = chartRow(rules, hand);
+  return CHARTS[rules][part][row].split(" ")[up - 2] as Code;
 }

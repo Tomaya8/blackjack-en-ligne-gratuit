@@ -51,3 +51,22 @@ export function playChip() {
 export function playWin() {
   [523, 659, 784].forEach((note, i) => tone(note, i * 0.09, 0.28, 0.12));
 }
+
+export function playFlip() {
+  playCard();
+  tone(420, 0.02, 0.05, 0.04);
+}
+
+export function playBlackjackWin() {
+  [523, 659, 784, 1047, 1319].forEach((note, i) => tone(note, i * 0.08, 0.35, 0.12));
+}
+
+export function playPush() {
+  tone(440, 0, 0.16, 0.08);
+  tone(440, 0.14, 0.16, 0.06);
+}
+
+export function playLose() {
+  tone(330, 0, 0.18, 0.08);
+  tone(247, 0.13, 0.26, 0.08);
+}

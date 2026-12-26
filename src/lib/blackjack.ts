@@ -15,6 +15,7 @@ export const MOVE_LABELS: Record<Move, string> = {
 const RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "V", "D", "R"];
 const SUITS: Card["suit"][] = ["♠", "♥", "♦", "♣"];
 const DECKS = 6;
+/** Par emplacement, séparations comprises. */
 const MAX_HANDS = 4;
 
 type Random = () => number;
@@ -69,6 +70,8 @@ export function isBlackjack(cards: Card[]): boolean {
 }
 
 export type Hand = {
+  /** Emplacement de la table : les mains d'une même séparation partagent le même. */
+  seat: number;
   cards: Card[];
   bet: number;
   done: boolean;
@@ -102,7 +105,7 @@ export function available(round: Round, chips: number): Record<Move, boolean> {
     Sp:
       firstMove &&
       canPay &&
-      round.hands.length < MAX_HANDS &&
+      round.hands.filter((h) => h.seat === hand.seat).length < MAX_HANDS &&
       cardValue(hand.cards[0]) === cardValue(hand.cards[1]),
     Ab: firstMove && round.rules === "us" && !hand.fromSplit,
   };
@@ -161,19 +164,25 @@ function finish(round: Round, draw: () => Card): Round {
 
 function afterInsurance(round: Round, draw: () => Card): Round {
   const peeked = round.rules === "us" && isBlackjack(round.dealer);
-  if (peeked || round.hands[0].done) return finish(round, draw);
-  return { ...round, phase: "play" };
+  const active = round.hands.findIndex((hand) => !hand.done);
+  if (peeked || active === -1) return finish(round, draw);
+  return { ...round, phase: "play", active };
 }
 
-export function startRound(rules: GameRules, bet: number, draw: () => Card): Round {
-  const cards = [draw()];
+/** `bets` : une mise par emplacement, 0 pour un emplacement vide. */
+export function startRound(rules: GameRules, bets: number[], draw: () => Card): Round {
+  const seats = bets.flatMap((bet, seat) => (bet > 0 ? [{ seat, bet }] : []));
+  const first = seats.map(() => draw());
   const dealer = [draw()];
-  cards.push(draw());
+  const second = seats.map(() => draw());
   if (rules === "us") dealer.push(draw());
   const round: Round = {
     rules,
     dealer,
-    hands: [{ cards, bet, done: isBlackjack(cards), fromSplit: false }],
+    hands: seats.map(({ seat, bet }, i) => {
+      const cards = [first[i], second[i]];
+      return { seat, cards, bet, done: isBlackjack(cards), fromSplit: false };
+    }),
     active: 0,
     phase: "insurance",
     insurance: 0,
@@ -182,8 +191,13 @@ export function startRound(rules: GameRules, bet: number, draw: () => Card): Rou
   return dealer[0].rank === "A" ? round : afterInsurance(round, draw);
 }
 
+/** L'assurance couvre toutes les mains de la table. */
+export function insuranceCost(round: Round): number {
+  return round.hands.reduce((sum, hand) => sum + hand.bet, 0) / 2;
+}
+
 export function decideInsurance(round: Round, take: boolean, draw: () => Card): Round {
-  return afterInsurance({ ...round, insurance: take ? round.hands[0].bet / 2 : 0 }, draw);
+  return afterInsurance({ ...round, insurance: take ? insuranceCost(round) : 0 }, draw);
 }
 
 /** Joue un coup. `cost` est la mise supplémentaire à retirer des jetons. */
@@ -200,7 +214,7 @@ export function act(round: Round, move: Move, draw: () => Card): { round: Round;
     const aces = hand.cards[0].rank === "A";
     const pair = hand.cards.map((card): Hand => {
       const cards = [card, draw()];
-      return { cards, bet: hand.bet, done: aces || handTotal(cards).total === 21, fromSplit: true };
+      return { seat: hand.seat, cards, bet: hand.bet, done: aces || handTotal(cards).total === 21, fromSplit: true };
     });
     hands.splice(round.active, 1, ...pair);
   } else {

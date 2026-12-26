@@ -15,12 +15,19 @@ const CELL: Record<Code, { label: string; className: string }> = {
   Ar: { label: "Abandonner, sinon rester", className: "bg-gray-300 text-gray-900" },
 };
 
-export default function StrategyChart({ rules }: { rules: RuleSet }) {
+export default function StrategyChart({
+  rules,
+  current,
+}: {
+  rules: RuleSet;
+  /** Case à entourer pendant une partie. */
+  current?: { part: "hard" | "soft" | "pairs"; row: string; up: number };
+}) {
   const chart = CHARTS[rules];
   const tables = [
-    { title: "Mains dures (sans As compté 11)", head: "Votre main", rows: HARD_ORDER.map((hand) => [hand, chart.hard[hand]]) },
-    { title: "Mains souples (avec un As)", head: "Votre main", rows: Object.entries(chart.soft) },
-    { title: "Paires", head: "Paire", rows: Object.entries(chart.pairs) },
+    { part: "hard", title: "Mains dures (sans As compté 11)", head: "Votre main", rows: HARD_ORDER.map((hand) => [hand, chart.hard[hand]]) },
+    { part: "soft", title: "Mains souples (avec un As)", head: "Votre main", rows: Object.entries(chart.soft) },
+    { part: "pairs", title: "Paires", head: "Paire", rows: Object.entries(chart.pairs) },
   ];
   const used = new Set(tables.flatMap((table) => table.rows.flatMap(([, moves]) => moves.split(" "))));
   return (
@@ -49,7 +56,7 @@ export default function StrategyChart({ rules }: { rules: RuleSet }) {
                 <tr key={hand}>
                   <th scope="row" className="px-1 py-2 text-left font-medium">{hand}</th>
                   {(moves.split(" ") as Code[]).map((move, i) => (
-                    <td key={i} className={`py-2 font-bold rounded-sm ${CELL[move].className}`}>{move}</td>
+                    <td key={i} className={`py-2 font-bold rounded-sm ${CELL[move].className} ${current?.part === table.part && current.row === hand && current.up === i + 2 ? "outline-3 outline-card-black" : ""}`}>{move}</td>
                   ))}
                 </tr>
               ))}
