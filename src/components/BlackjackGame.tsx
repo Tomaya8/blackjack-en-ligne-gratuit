@@ -67,11 +67,11 @@ function totalLabel(hand: { cards: Card[]; fromSplit?: boolean }): string {
   return soft && total < 21 ? `${total - 10}/${total}` : `${total}`;
 }
 
-export default function BlackjackGame() {
+export default function BlackjackGame({ defaultMode = "libre" }: { defaultMode?: Mode }) {
   const shoe = useRef<Card[]>([]);
   const [ready, setReady] = useState(false);
   const [stats, setStats] = useState<Stats>(EMPTY);
-  const [mode, setMode] = useState<Mode>("libre");
+  const [mode, setMode] = useState<Mode>(defaultMode);
   const [rules, setRules] = useState<GameRules>("fr");
   const [bet, setBet] = useState(25);
   const [round, setRound] = useState<Round | null>(null);
@@ -79,12 +79,25 @@ export default function BlackjackGame() {
   const [daily, setDaily] = useState<Daily | null>(null);
   const [dailyRun, setDailyRun] = useState({ chips: START_CHIPS, played: 0 });
   const [copied, setCopied] = useState(false);
+  const [full, setFull] = useState(false);
 
   useEffect(() => {
     setStats({ ...EMPTY, ...load<Partial<Stats>>("bj_stats") });
     setDaily(load<Daily>("bj_daily"));
+    if (defaultMode === "defi") shoe.current = createShoe(seededRandom(parisDate()));
     setReady(true);
-  }, []);
+  }, [defaultMode]);
+
+  useEffect(() => {
+    if (!full) return;
+    const onEscape = (e: KeyboardEvent) => e.key === "Escape" && setFull(false);
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onEscape);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onEscape);
+    };
+  }, [full]);
 
   useEffect(() => {
     if (ready) save("bj_stats", stats);
@@ -146,7 +159,6 @@ export default function BlackjackGame() {
       shoe.current = createShoe(seededRandom(parisDate()));
       setRules("fr");
       setDailyRun({ chips: START_CHIPS, played: 0 });
-      track("defi_commence");
     } else {
       shoe.current = [];
     }
@@ -157,6 +169,7 @@ export default function BlackjackGame() {
     if (!isDaily && shoe.current.length < RESHUFFLE_AT) shoe.current = createShoe();
     if (stats.sound) [0, 1, 2].forEach((i) => playCard((i * DEAL_STEP) / 1000));
     if (stats.hands === 0) track("premiere_partie");
+    if (isDaily && dailyRun.played === 0) track("defi_commence");
     track("main_jouee", { mode, regles: rules });
     setFeedback(null);
     setBet(stake);
@@ -216,6 +229,11 @@ export default function BlackjackGame() {
     }
   };
 
+  const toggleFull = () => {
+    if (!full) track("plein_ecran");
+    setFull(!full);
+  };
+
   const can = round ? available(round, chips) : null;
   const holeHidden = !!round && round.phase !== "over" && round.dealer.length > 1;
   const accuracy = stats.moves > 0 ? Math.round((100 * stats.good) / stats.moves) : null;
@@ -223,7 +241,11 @@ export default function BlackjackGame() {
   const action = "min-h-12 px-4 rounded-lg font-bold transition-colors disabled:opacity-35 disabled:cursor-not-allowed";
 
   return (
-    <section id="jouer" aria-label="Table de blackjack gratuite" className="scroll-mt-24 mb-10">
+    <section
+      id="jouer"
+      aria-label="Table de blackjack gratuite"
+      className={full ? "fixed inset-0 z-[95] overflow-y-auto bg-white p-3 sm:p-6" : "scroll-mt-24 mb-10"}
+    >
       <div className="flex flex-wrap items-center gap-2 mb-3">
         <div role="group" aria-label="Mode de jeu" className="flex gap-1 bg-gray-100 rounded-lg p-1">
           {(["libre", "defi"] as Mode[]).map((m) => (
@@ -232,23 +254,9 @@ export default function BlackjackGame() {
             </button>
           ))}
         </div>
-        {!isDaily && (
-          <div role="group" aria-label="Règles de la table" className="flex gap-1 bg-gray-100 rounded-lg p-1">
-            {(["fr", "us"] as GameRules[]).map((r) => (
-              <button key={r} onClick={() => { setRules(r); setRound(null); setFeedback(null); }} disabled={!between} aria-pressed={rules === r} className={`${toggle} ${rules === r ? "bg-white shadow text-primary" : "text-text-light hover:text-text"}`}>
-                {r === "fr" ? "Règles françaises" : "Règles américaines"}
-              </button>
-            ))}
-          </div>
-        )}
-        <div className="flex gap-1 ml-auto">
-          <button onClick={() => setStats((s) => ({ ...s, coach: !s.coach }))} aria-pressed={stats.coach} className={`${toggle} border border-gray-200 hover:bg-gray-50`}>
-            Conseils : {stats.coach ? "oui" : "non"}
-          </button>
-          <button onClick={() => setStats((s) => ({ ...s, sound: !s.sound }))} aria-pressed={stats.sound} className={`${toggle} border border-gray-200 hover:bg-gray-50`}>
-            Son : {stats.sound ? "oui" : "non"}
-          </button>
-        </div>
+        <button onClick={toggleFull} className={`${toggle} ml-auto border border-gray-200 hover:bg-gray-50`}>
+          {full ? "Quitter" : "Plein écran"}
+        </button>
       </div>
 
       <div className="bj-table rounded-[1.75rem] text-white px-4 py-5 sm:px-8 sm:py-7">
@@ -263,7 +271,7 @@ export default function BlackjackGame() {
           )}
         </div>
 
-        <div className="min-h-[7.5rem] sm:min-h-[9.5rem] text-center">
+        <div className="min-h-[6.75rem] sm:min-h-[9.5rem] text-center">
           <p className="text-sm opacity-80 mb-2">
             Croupier{round && !holeHidden && ` : ${totalLabel({ cards: round.dealer })}`}
           </p>
@@ -278,7 +286,7 @@ export default function BlackjackGame() {
           Le blackjack est payé 3 pour 2. {rules === "fr" ? "Le croupier reste sur 17." : "Le croupier tire sur 17 souple."}
         </p>
 
-        <div className="min-h-[9.5rem] sm:min-h-[12rem] flex flex-wrap justify-center items-start gap-x-6 gap-y-4">
+        <div className="min-h-[8.5rem] sm:min-h-[12rem] flex flex-wrap justify-center items-start gap-x-6 gap-y-4">
           {round?.hands.map((hand: Hand, i) => (
             <div key={i} className={`text-center px-2 pb-2 rounded-xl ${round.hands.length > 1 && round.phase === "play" && i === round.active ? "outline-2 outline-accent" : ""}`}>
               <div className="flex justify-center">
@@ -299,7 +307,9 @@ export default function BlackjackGame() {
           {!round && !dailyOver && (
             <p className="self-center max-w-sm text-center opacity-90">
               {isDaily
-                ? `${DAILY_HANDS} mains, ${START_CHIPS} jetons, le même sabot pour tout le monde. Finissez avec le plus de jetons possible.`
+                ? daily?.date === parisDate()
+                  ? `Score retenu aujourd'hui : ${daily.chips} jetons. Vous pouvez rejouer pour vous entraîner, le score ne changera pas.`
+                  : `Défi du jour : ${DAILY_HANDS} mains, ${START_CHIPS} jetons, le même sabot pour tout le monde. Finissez avec le plus de jetons possible.`
                 : "Choisissez votre mise en jetons, puis distribuez."}
             </p>
           )}
@@ -368,6 +378,26 @@ export default function BlackjackGame() {
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2 mt-3">
+        {!isDaily && (
+          <div role="group" aria-label="Règles de la table" className="flex gap-1 bg-gray-100 rounded-lg p-1">
+            {(["fr", "us"] as GameRules[]).map((r) => (
+              <button key={r} onClick={() => { setRules(r); setRound(null); setFeedback(null); }} disabled={!between} aria-pressed={rules === r} className={`${toggle} ${rules === r ? "bg-white shadow text-primary" : "text-text-light hover:text-text"}`}>
+                {r === "fr" ? "Règles françaises" : "Règles américaines"}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="flex gap-1">
+          <button onClick={() => setStats((s) => ({ ...s, coach: !s.coach }))} aria-pressed={stats.coach} className={`${toggle} border border-gray-200 hover:bg-gray-50`}>
+            Conseils : {stats.coach ? "oui" : "non"}
+          </button>
+          <button onClick={() => setStats((s) => ({ ...s, sound: !s.sound }))} aria-pressed={stats.sound} className={`${toggle} border border-gray-200 hover:bg-gray-50`}>
+            Son : {stats.sound ? "oui" : "non"}
+          </button>
+        </div>
       </div>
 
       <p className="text-xs text-text-light mt-3">

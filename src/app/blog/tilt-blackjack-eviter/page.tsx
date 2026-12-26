@@ -108,13 +108,13 @@ export default function TiltBlackjackEviter() {
           La détection précoce du tilt est votre meilleure défense. Plus vous identifiez le tilt tôt, moins il cause de dégâts. Les signes se répartissent en trois catégories : physiques, cognitifs et comportementaux.
         </p>
         <p className="mb-4">
-          <strong>Les signes physiques</strong> sont les plus faciles à détecter si vous y prêtez attention. Tension dans les épaules et la mâchoire, respiration superficielle et rapide, transpiration des paumes, sensation de chaleur au visage, rythme cardiaque élevé. Votre corps réagit avant votre esprit — apprenez à écouter ses signaux d&apos;alarme.
+          <strong>Les signes physiques</strong>{" "}sont les plus faciles à détecter si vous y prêtez attention. Tension dans les épaules et la mâchoire, respiration superficielle et rapide, transpiration des paumes, sensation de chaleur au visage, rythme cardiaque élevé. Votre corps réagit avant votre esprit — apprenez à écouter ses signaux d&apos;alarme.
         </p>
         <p className="mb-4">
-          <strong>Les signes cognitifs</strong> incluent des pensées comme « le jeu est truqué », « ça ne peut pas continuer comme ça », « je dois récupérer mes pertes maintenant », ou « je suis trop bon pour perdre autant ». Ces pensées irrationnelles sont des indicateurs fiables que vos émotions ont pris le dessus sur votre logique.
+          <strong>Les signes cognitifs</strong>{" "}incluent des pensées comme « le jeu est truqué », « ça ne peut pas continuer comme ça », « je dois récupérer mes pertes maintenant », ou « je suis trop bon pour perdre autant ». Ces pensées irrationnelles sont des indicateurs fiables que vos émotions ont pris le dessus sur votre logique.
         </p>
         <p className="mb-4">
-          <strong>Les signes comportementaux</strong> sont souvent visibles par les autres avant que vous n&apos;en ayez conscience : jouer plus vite, augmenter les mises brusquement, soupirer ou frapper la table, commenter négativement le jeu des autres joueurs, ou ignorer ses propres règles pré-établies.
+          <strong>Les signes comportementaux</strong>{" "}sont souvent visibles par les autres avant que vous n&apos;en ayez conscience : jouer plus vite, augmenter les mises brusquement, soupirer ou frapper la table, commenter négativement le jeu des autres joueurs, ou ignorer ses propres règles pré-établies.
         </p>
       </section>
 
@@ -124,13 +124,13 @@ export default function TiltBlackjackEviter() {
           Le tilt n&apos;est pas monolithique. Il existe plusieurs variantes, chacune avec ses propres déclencheurs et manifestations. Connaître ces types vous aide à les identifier plus rapidement.
         </p>
         <p className="mb-4">
-          <strong>Le tilt de perte (losing tilt)</strong> est le plus classique. Il survient après une série de défaites ou une perte importante. Le joueur ressent de la frustration, de la colère et un besoin urgent de « se refaire ». C&apos;est le tilt qui mène le plus directement à la poursuite des pertes (chasing losses), l&apos;un des comportements les plus destructeurs au casino.
+          <strong>Le tilt de perte (losing tilt)</strong>{" "}est le plus classique. Il survient après une série de défaites ou une perte importante. Le joueur ressent de la frustration, de la colère et un besoin urgent de « se refaire ». C&apos;est le tilt qui mène le plus directement à la poursuite des pertes (chasing losses), l&apos;un des comportements les plus destructeurs au casino.
         </p>
         <p className="mb-4">
-          <strong>Le tilt de victoire (winning tilt)</strong> est plus insidieux car il est associé à des émotions positives. Après des gains importants, le joueur se sent invincible. Il relâche sa discipline, augmente ses mises démesurément et prolonge sa session. Ce tilt est d&apos;autant plus dangereux qu&apos;il ne déclenche aucun signal d&apos;alarme émotionnel — l&apos;euphorie masque la perte de contrôle.
+          <strong>Le tilt de victoire (winning tilt)</strong>{" "}est plus insidieux car il est associé à des émotions positives. Après des gains importants, le joueur se sent invincible. Il relâche sa discipline, augmente ses mises démesurément et prolonge sa session. Ce tilt est d&apos;autant plus dangereux qu&apos;il ne déclenche aucun signal d&apos;alarme émotionnel — l&apos;euphorie masque la perte de contrôle.
         </p>
         <p className="mb-4">
-          <strong>Le tilt de droit (entitlement tilt)</strong> naît du sentiment que vous « méritez » de gagner. Vous avez étudié la stratégie, respecté votre bankroll, joué parfaitement — et pourtant vous perdez. L&apos;injustice perçue génère une frustration profonde. Ce tilt est fréquent chez les joueurs intermédiaires qui ont investi du temps dans leur apprentissage et s&apos;attendent à des résultats proportionnels.
+          <strong>Le tilt de droit (entitlement tilt)</strong>{" "}naît du sentiment que vous « méritez » de gagner. Vous avez étudié la stratégie, respecté votre bankroll, joué parfaitement — et pourtant vous perdez. L&apos;injustice perçue génère une frustration profonde. Ce tilt est fréquent chez les joueurs intermédiaires qui ont investi du temps dans leur apprentissage et s&apos;attendent à des résultats proportionnels.
         </p>
       </section>
 
@@ -158,17 +158,17 @@ export default function TiltBlackjackEviter() {
           La meilleure stratégie contre le tilt est la prévention. Voici les techniques les plus efficaces, validées par l&apos;expérience des joueurs professionnels et la recherche en psychologie.
         </p>
         <p className="mb-4">
-          <strong>La préparation mentale pré-session</strong> est fondamentale. Avant de jouer, prenez 5 minutes pour visualiser les scénarios difficiles : une série de 10 pertes consécutives, un bust sur un doublé, le croupier qui retourne un blackjack trois fois de suite. Imaginez-vous réagir calmement à chacun de ces scénarios. Cette répétition mentale prépare votre cerveau à rester stable face à l&apos;adversité.
+          <strong>La préparation mentale pré-session</strong>{" "}est fondamentale. Avant de jouer, prenez 5 minutes pour visualiser les scénarios difficiles : une série de 10 pertes consécutives, un bust sur un doublé, le croupier qui retourne un blackjack trois fois de suite. Imaginez-vous réagir calmement à chacun de ces scénarios. Cette répétition mentale prépare votre cerveau à rester stable face à l&apos;adversité.
         </p>
         <p className="mb-4">
           <strong>Les règles automatiques</strong> éliminent le besoin de prendre des décisions dans les moments critiques. Exemple : « Si je perds 30 % de ma bankroll de session, je prends une pause de 15 minutes, peu importe ce que je ressens. » Ces règles fonctionnent parce qu&apos;elles sont décidées à froid, quand votre jugement est intact. Pour aller plus loin dans la gestion émotionnelle, lisez notre article sur{" "}
           <Link href="/blog/gerer-emotions-blackjack" className="text-accent hover:underline">la gestion des émotions au blackjack</Link>.
         </p>
         <p className="mb-4">
-          <strong>Le check-in émotionnel régulier</strong> consiste à vous poser trois questions toutes les 15-20 minutes : « Comment je me sens ? », « Est-ce que je suis ma stratégie ? », « Est-ce que je jouerais différemment si je venais de m&apos;asseoir à la table ? ». Cette introspection active agit comme un système d&apos;alerte précoce.
+          <strong>Le check-in émotionnel régulier</strong>{" "}consiste à vous poser trois questions toutes les 15-20 minutes : « Comment je me sens ? », « Est-ce que je suis ma stratégie ? », « Est-ce que je jouerais différemment si je venais de m&apos;asseoir à la table ? ». Cette introspection active agit comme un système d&apos;alerte précoce.
         </p>
         <p className="mb-4">
-          <strong>La gestion physiologique</strong> ne doit pas être négligée. Restez hydraté (la déshydratation altère le jugement), évitez l&apos;alcool (il diminue les inhibitions et la capacité d&apos;analyse), mangez légèrement avant de jouer (la faim rend irritable). Votre état physique influence directement votre résistance au tilt.
+          <strong>La gestion physiologique</strong>{" "}ne doit pas être négligée. Restez hydraté (la déshydratation altère le jugement), évitez l&apos;alcool (il diminue les inhibitions et la capacité d&apos;analyse), mangez légèrement avant de jouer (la faim rend irritable). Votre état physique influence directement votre résistance au tilt.
         </p>
       </section>
 
@@ -178,13 +178,13 @@ export default function TiltBlackjackEviter() {
           Malgré toutes les précautions, le tilt surviendra parfois. L&apos;essentiel est d&apos;avoir un protocole de récupération pré-établi que vous pouvez exécuter de manière quasi-automatique.
         </p>
         <p className="mb-4">
-          <strong>Étape 1 : Reconnaître.</strong> Dès que vous identifiez un signe de tilt (physique, cognitif ou comportemental), nommez-le silencieusement : « Je suis en train de tilter. » Cette simple reconnaissance active votre cortex préfrontal et commence à rétablir l&apos;équilibre.
+          <strong>Étape 1 : Reconnaître.</strong>{" "}Dès que vous identifiez un signe de tilt (physique, cognitif ou comportemental), nommez-le silencieusement : « Je suis en train de tilter. » Cette simple reconnaissance active votre cortex préfrontal et commence à rétablir l&apos;équilibre.
         </p>
         <p className="mb-4">
-          <strong>Étape 2 : Interrompre.</strong> Arrêtez immédiatement de jouer. Ne finissez pas « juste cette main ». Levez-vous de la table ou fermez votre session en ligne. Chaque main jouée en tilt est une main perdante en espérance.
+          <strong>Étape 2 : Interrompre.</strong>{" "}Arrêtez immédiatement de jouer. Ne finissez pas « juste cette main ». Levez-vous de la table ou fermez votre session en ligne. Chaque main jouée en tilt est une main perdante en espérance.
         </p>
         <p className="mb-4">
-          <strong>Étape 3 : Réinitialiser.</strong> Éloignez-vous physiquement de la table. Pratiquez la respiration profonde (5 cycles de 4-7-8). Marchez quelques minutes. Buvez un verre d&apos;eau. L&apos;objectif est de redescendre votre niveau d&apos;activation physiologique.
+          <strong>Étape 3 : Réinitialiser.</strong>{" "}Éloignez-vous physiquement de la table. Pratiquez la respiration profonde (5 cycles de 4-7-8). Marchez quelques minutes. Buvez un verre d&apos;eau. L&apos;objectif est de redescendre votre niveau d&apos;activation physiologique.
         </p>
         <p className="mb-4">
           <strong>Étape 4 : Évaluer.</strong> Une fois calmé, évaluez honnêtement votre état. Pouvez-vous reprendre le jeu en suivant strictement votre stratégie et vos limites ? Si le moindre doute subsiste, arrêtez la session. La{" "}

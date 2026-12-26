@@ -142,9 +142,9 @@ export default function AvantageMaisonPage() {
             </table>
           </div>
           <div className="bg-card-red/5 border border-card-red/20 rounded-lg p-4 text-sm">
-            <strong>Attention :</strong> La règle du paiement 6:5 est la plus destructrice. À elle
+            <strong>Attention :</strong>{" "}La règle du paiement 6:5 est la plus destructrice. À elle
             seule, elle augmente l&apos;avantage de la maison de 1,39%. Si vous avez le choix,
-            choisissez <strong>toujours</strong> une table payant le blackjack 3:2, même si la mise
+            choisissez <strong>toujours</strong>{" "}une table payant le blackjack 3:2, même si la mise
             minimale est plus élevée.
           </div>
         </section>

@@ -253,20 +253,20 @@ export default function SeparerPairesBlackjackPage() {
 
         <ul className="list-disc pl-6 space-y-3 text-text-light mb-6">
           <li>
-            <strong>Croupier montre 2 à 6 (cartes faibles) :</strong> le croupier a entre 35% et
+            <strong>Croupier montre 2 à 6 (cartes faibles) :</strong>{" "}le croupier a entre 35% et
             42% de chances de sauter. C&apos;est le moment idéal pour séparer agressivement et
             maximiser le nombre de mains en jeu.
           </li>
           <li>
-            <strong>Croupier montre 7 :</strong> zone de transition. Le croupier fera probablement
+            <strong>Croupier montre 7 :</strong>{" "}zone de transition. Le croupier fera probablement
             17, une main modeste. Séparez les 2, 3, 7 et bien sûr les 8 et As.
           </li>
           <li>
-            <strong>Croupier montre 8 ou 9 :</strong> le croupier est en bonne position. Limitez
+            <strong>Croupier montre 8 ou 9 :</strong>{" "}le croupier est en bonne position. Limitez
             les séparations aux As, 8 et 9 (face au 8-9 pour les 9).
           </li>
           <li>
-            <strong>Croupier montre 10 ou As :</strong> situation défavorable. Ne séparez que les
+            <strong>Croupier montre 10 ou As :</strong>{" "}situation défavorable. Ne séparez que les
             As et les 8 — les deux seules paires qui restent optimales quelle que soit la carte
             du croupier.
           </li>

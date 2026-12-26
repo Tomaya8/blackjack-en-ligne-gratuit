@@ -108,7 +108,7 @@ export default function PsychologieJoueurBlackjack() {
           Le « jeu mental » désigne l&apos;ensemble des processus cognitifs et émotionnels qui influencent vos décisions à la table. Il englobe votre concentration, votre gestion du stress, votre discipline et votre capacité à rester objectif face aux résultats.
         </p>
         <p className="mb-4">
-          Un bon jeu mental se caractérise par trois éléments fondamentaux. Premièrement, la <strong>clarté décisionnelle</strong> : la capacité à analyser chaque main froidement, sans être influencé par les mains précédentes. Deuxièmement, la <strong>résilience émotionnelle</strong> : la faculté de maintenir un état émotionnel stable, que vous gagniez ou perdiez. Troisièmement, la <strong>discipline stratégique</strong> : l&apos;engagement à suivre la stratégie optimale même quand l&apos;intuition vous souffle le contraire.
+          Un bon jeu mental se caractérise par trois éléments fondamentaux. Premièrement, la <strong>clarté décisionnelle</strong> : la capacité à analyser chaque main froidement, sans être influencé par les mains précédentes. Deuxièmement, la <strong>résilience émotionnelle</strong> : la faculté de maintenir un état émotionnel stable, que vous gagniez ou perdiez. Troisièmement, la <strong>discipline stratégique</strong>{" "}: l&apos;engagement à suivre la stratégie optimale même quand l&apos;intuition vous souffle le contraire.
         </p>
         <p className="mb-4">
           Les joueurs professionnels de poker parlent souvent de « A-game », « B-game » et « C-game ». Ce concept s&apos;applique parfaitement au blackjack. Votre A-game représente votre meilleur niveau de jeu, quand vous êtes concentré, reposé et émotionnellement stable. L&apos;objectif est de maximiser le temps passé dans cet état optimal.
@@ -136,11 +136,11 @@ export default function PsychologieJoueurBlackjack() {
           Même avec une stratégie parfaite, les séries perdantes sont inévitables au blackjack. Mathématiquement, un joueur appliquant la stratégie de base peut perdre 8 à 10 mains consécutives sans que cela soit anormal. Pourtant, c&apos;est précisément dans ces moments que la psychologie du joueur est mise à l&apos;épreuve.
         </p>
         <p className="mb-4">
-          Face à une série perdante, trois réactions sont typiques. La <strong>panique</strong> pousse le joueur à modifier sa stratégie, à prendre des assurances inutiles ou à jouer trop prudemment. La <strong>frustration</strong> mène à l&apos;augmentation irrationnelle des mises pour « récupérer » ses pertes. L&apos;<strong>abandon</strong> conduit le joueur à quitter la table prématurément ou, pire, à changer de jeu pour un jeu à plus fort avantage maison.
+          Face à une série perdante, trois réactions sont typiques. La <strong>panique</strong> pousse le joueur à modifier sa stratégie, à prendre des assurances inutiles ou à jouer trop prudemment. La <strong>frustration</strong> mène à l&apos;augmentation irrationnelle des mises pour « récupérer » ses pertes. L&apos;<strong>abandon</strong>{" "}conduit le joueur à quitter la table prématurément ou, pire, à changer de jeu pour un jeu à plus fort avantage maison.
         </p>
         <p className="mb-4">
           La réponse saine est l&apos;acceptation. Accepter que la variance fait partie du jeu, que votre stratégie reste correcte malgré les résultats temporaires, et que la seule chose que vous contrôlez est la qualité de vos décisions. Consultez notre guide sur le{" "}
-          <Link href="/jeu-responsable" className="text-accent hover:underline">jeu responsable</Link> pour apprendre à fixer des limites protectrices.
+          <Link href="/jeu-responsable" className="text-accent hover:underline">jeu responsable</Link>{" "}pour apprendre à fixer des limites protectrices.
         </p>
       </section>
 
@@ -176,7 +176,7 @@ export default function PsychologieJoueurBlackjack() {
           Un état d&apos;esprit gagnant au blackjack ne signifie pas « penser qu&apos;on va gagner ». Il signifie adopter une perspective à long terme, focalisée sur le processus plutôt que sur les résultats. Les meilleurs joueurs évaluent leur performance non pas en termes de gains ou de pertes, mais en termes de qualité décisionnelle.
         </p>
         <p className="mb-4">
-          Concrètement, cela implique de <strong>définir des objectifs de processus</strong> (« je vais appliquer la stratégie de base sans erreur pendant 200 mains ») plutôt que des objectifs de résultat (« je vais gagner 500 € »). Les objectifs de résultat sont partiellement hors de votre contrôle ; les objectifs de processus sont entièrement entre vos mains.
+          Concrètement, cela implique de <strong>définir des objectifs de processus</strong>{" "}(« je vais appliquer la stratégie de base sans erreur pendant 200 mains ») plutôt que des objectifs de résultat (« je vais gagner 500 € »). Les objectifs de résultat sont partiellement hors de votre contrôle ; les objectifs de processus sont entièrement entre vos mains.
         </p>
         <p className="mb-4">
           Cultivez aussi la <strong>pensée probabiliste</strong>. Apprenez à raisonner en termes de valeur espérée et de distribution de résultats. Quand vous doublez un 11 face au 6 du croupier et que vous perdez, la bonne réaction n&apos;est pas la déception — c&apos;est la satisfaction d&apos;avoir pris la meilleure décision possible. Le résultat d&apos;une seule main est du bruit ; la qualité de votre processus est le signal.
@@ -193,7 +193,7 @@ export default function PsychologieJoueurBlackjack() {
         </p>
         <p className="mb-4">
           Un excellent outil est le <strong>journal de jeu</strong>. Après chaque session, notez non seulement vos résultats financiers, mais aussi votre état émotionnel, vos erreurs de stratégie et les situations qui vous ont posé problème. Au fil du temps, ce journal révèle des patterns comportementaux que vous pouvez corriger. Consultez notre page sur la{" "}
-          <Link href="/strategie-blackjack" className="text-accent hover:underline">stratégie au blackjack</Link> pour compléter votre approche mentale avec une base technique solide.
+          <Link href="/strategie-blackjack" className="text-accent hover:underline">stratégie au blackjack</Link>{" "}pour compléter votre approche mentale avec une base technique solide.
         </p>
       </section>
 

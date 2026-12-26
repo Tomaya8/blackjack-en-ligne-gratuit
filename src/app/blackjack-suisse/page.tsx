@@ -61,7 +61,7 @@ export default function BlackjackSuissePage() {
       </Section>
       <Section title="Jouer sans argent depuis la Suisse">
         <p>
-          Notre <Link href="/blackjack-gratuit" className="text-primary underline">table gratuite</Link> utilise uniquement des jetons fictifs. Elle
+          Notre <Link href="/blackjack-gratuit" className="text-primary underline">table gratuite</Link>{" "}utilise uniquement des jetons fictifs. Elle
           fonctionne sans compte et permet de choisir entre les règles françaises et américaines.
         </p>
       </Section>

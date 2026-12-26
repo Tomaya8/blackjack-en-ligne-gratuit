@@ -3,6 +3,7 @@ import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import TableOfContents from "@/components/TableOfContents";
 import FAQSchema from "@/components/FAQSchema";
+import GameSchema from "@/components/GameSchema";
 import BlackjackGame from "@/components/BlackjackGame";
 import { DataTable, List, Section } from "@/components/ArticlePage";
 
@@ -31,32 +32,41 @@ const faq = [
 
 export default function BlackjackGratuitPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10">
+    <div className="max-w-7xl mx-auto px-4 py-5 md:py-8">
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Blackjack gratuit" }]} />
 
-      <h1 className="text-3xl md:text-4xl font-bold mb-6">
+      <h1 className="text-2xl md:text-4xl font-bold mb-2 md:mb-3">
           Blackjack gratuit : jouez en ligne sans inscription
         </h1>
 
-        <p className="text-lg text-text-light leading-relaxed mb-8 max-w-3xl">
-          Misez des jetons fictifs et jouez ici, sans argent ni inscription. Le conseiller vous dit si
-          chaque décision suit la stratégie de base.
+        <p className="md:text-lg text-text-light mb-4 md:mb-6 max-w-3xl">
+          Misez des jetons fictifs et jouez ici, sans argent, sans inscription et sans téléchargement.
         </p>
 
       <BlackjackGame />
+      <GameSchema
+        name="Blackjack gratuit"
+        url="/blackjack-gratuit"
+        description="Jeu de blackjack gratuit avec des jetons fictifs, règles françaises ou américaines, conseils de stratégie et défi du jour."
+      />
 
       <article className="max-w-3xl">
         <TableOfContents items={toc} />
 
         <Section id="sans-argent" title="Blackjack en ligne sans argent">
           <p>
-            Aucun dépôt, aucune carte bancaire, aucun gain : seuls les jetons fictifs changent de main. Votre solde et vos
-            statistiques restent dans votre navigateur.
+            Aucun dépôt, aucune carte bancaire, aucun gain : vous jouez avec de l&apos;argent fictif, 1 000 jetons au départ. Votre solde et vos
+            statistiques restent dans votre navigateur. Le bouton « Plein écran » agrandit la table, sur ordinateur comme sur téléphone.
           </p>
           <p>
             C&apos;est aussi la seule façon légale de jouer au blackjack en ligne en France, où les jeux de casino en argent réel ne
             sont pas autorisés sur internet. Le détail est dans notre page{" "}
             <Link href="/blackjack-france" className="text-primary underline">blackjack en France</Link>.
+          </p>
+          <p>
+            Vous cherchez une autre table ? Nous avons comparé les{" "}
+            <Link href="/blackjack-demo" className="text-primary underline">blackjacks en démo sans compte</Link> et les{" "}
+            <Link href="/application-blackjack" className="text-primary underline">applications de blackjack</Link>.
           </p>
         </Section>
 
@@ -81,7 +91,7 @@ export default function BlackjackGratuitPage() {
           />
           <p>
             Vous débutez ? Lisez d&apos;abord les <Link href="/regles-blackjack" className="text-primary underline">règles du blackjack</Link>, puis gardez
-            le <Link href="/strategie-blackjack" className="text-primary underline">tableau de stratégie</Link> ouvert à côté du jeu.
+            le <Link href="/strategie-blackjack" className="text-primary underline">tableau de stratégie</Link>{" "}ouvert à côté du jeu.
           </p>
         </Section>
 

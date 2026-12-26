@@ -81,7 +81,7 @@ export default function MaxiBlackJackPage() {
       <Section title="Quelle différence avec le vrai blackjack ?">
         <p>
           Sur le ticket, vous ne prenez aucune décision : tout est fixé à l&apos;impression. Au blackjack, vos choix comptent, et un joueur
-          qui suit le <Link href="/strategie-blackjack" className="text-primary underline">tableau de stratégie</Link> perd en moyenne environ 0,5 % de ses mises, contre 29 % pour ce ticket.
+          qui suit le <Link href="/strategie-blackjack" className="text-primary underline">tableau de stratégie</Link>{" "}perd en moyenne environ 0,5 % de ses mises, contre 29 % pour ce ticket.
         </p>
       </Section>
     </ArticlePage>

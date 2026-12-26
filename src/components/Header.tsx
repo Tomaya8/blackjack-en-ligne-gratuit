@@ -4,7 +4,18 @@ import Link from "next/link";
 import { useState } from "react";
 
 const navLinks = [
-  { href: "/blackjack-gratuit", label: "Jouer gratuit" },
+  {
+    href: "#",
+    label: "Jouer gratuit",
+    children: [
+      { href: "/blackjack-gratuit", label: "Blackjack gratuit" },
+      { href: "/", label: "Défi du jour" },
+      { href: "/blackjack-demo", label: "Autres démos" },
+      { href: "/application-blackjack", label: "Applications" },
+      { href: "/partouche-online", label: "Partouche Online" },
+      { href: "/casino-social", label: "Casinos sociaux" },
+    ],
+  },
   { href: "/entrainement-blackjack", label: "S'entraîner" },
   {
     href: "#",

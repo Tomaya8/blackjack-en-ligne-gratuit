@@ -150,14 +150,14 @@ export default function GererEmotionsBlackjack() {
       <section id="techniques-calme" className="mb-10">
         <h2 className="text-2xl font-bold mb-4">Techniques concrètes pour rester calme</h2>
         <p className="mb-4">
-          <strong>La respiration contrôlée</strong> est l&apos;outil le plus immédiat. La technique 4-7-8 (inspirez 4 secondes par le nez, retenez 7 secondes, expirez 8 secondes par la bouche) active le nerf vague et calme le système nerveux en moins de 60 secondes. Pratiquez-la entre les mains quand vous sentez la tension monter.
+          <strong>La respiration contrôlée</strong>{" "}est l&apos;outil le plus immédiat. La technique 4-7-8 (inspirez 4 secondes par le nez, retenez 7 secondes, expirez 8 secondes par la bouche) active le nerf vague et calme le système nerveux en moins de 60 secondes. Pratiquez-la entre les mains quand vous sentez la tension monter.
         </p>
         <p className="mb-4">
           <strong>Les pauses stratégiques</strong> sont essentielles. Planifiez des pauses de 10 minutes toutes les heures de jeu, indépendamment de vos résultats. Ces pauses vous permettent de vous recentrer, d&apos;évaluer votre état émotionnel et de vérifier que vous respectez vos limites. Pour plus de conseils sur la pratique responsable, consultez notre page{" "}
           <Link href="/jeu-responsable" className="text-accent hover:underline">jeu responsable</Link>.
         </p>
         <p className="mb-4">
-          <strong>Le pré-engagement</strong> consiste à fixer vos règles avant la session : limite de pertes, limite de gains, durée maximale, taille des mises. Écrivez ces règles et engagez-vous à les respecter. Il est beaucoup plus facile de prendre des décisions rationnelles quand elles sont prises à froid, avant que les émotions n&apos;entrent en jeu.
+          <strong>Le pré-engagement</strong>{" "}consiste à fixer vos règles avant la session : limite de pertes, limite de gains, durée maximale, taille des mises. Écrivez ces règles et engagez-vous à les respecter. Il est beaucoup plus facile de prendre des décisions rationnelles quand elles sont prises à froid, avant que les émotions n&apos;entrent en jeu.
         </p>
       </section>
 

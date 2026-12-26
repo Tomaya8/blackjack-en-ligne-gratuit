@@ -10,6 +10,8 @@ const footerLinks = [
       { href: "/strategie-blackjack", label: "Tableau blackjack" },
       { href: "/entrainement-blackjack", label: "S'entraîner" },
       { href: "/calculateur-blackjack", label: "Calculateur" },
+      { href: "/blackjack-demo", label: "Blackjack en démo" },
+      { href: "/application-blackjack", label: "Applications" },
       { href: "/croupier-blackjack", label: "Métier de croupier" },
       { href: "/maxi-black-jack-fdj", label: "Maxi Black Jack FDJ" },
     ],

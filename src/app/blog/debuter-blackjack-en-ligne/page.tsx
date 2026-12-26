@@ -121,26 +121,26 @@ export default function DebuterBlackjackEnLigne() {
         </p>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>
-            <strong>La licence de régulation</strong> : privilégiez les casinos titulaires d&apos;une
+            <strong>La licence de régulation</strong>{" "}: privilégiez les casinos titulaires d&apos;une
             licence reconnue (MGA, Curaçao, UKGC). Cette licence garantit des audits réguliers, la
             protection de vos fonds et un recours en cas de litige.
           </li>
           <li>
-            <strong>La variété des tables</strong> : un bon casino propose du blackjack classique,
+            <strong>La variété des tables</strong>{" "}: un bon casino propose du blackjack classique,
             des variantes (European, Atlantic City, Pontoon) et des tables en direct avec croupiers
             réels.
           </li>
           <li>
-            <strong>Les limites de mises</strong> : en tant que débutant, recherchez des tables avec
+            <strong>Les limites de mises</strong>{" "}: en tant que débutant, recherchez des tables avec
             des mises minimales basses (0,10 € à 1 €) pour gérer sereinement votre apprentissage.
           </li>
           <li>
-            <strong>La qualité du logiciel</strong> : les meilleurs fournisseurs (Evolution Gaming,
+            <strong>La qualité du logiciel</strong>{" "}: les meilleurs fournisseurs (Evolution Gaming,
             Pragmatic Play, Playtech) garantissent une interface fluide, un RNG certifié et une
             expérience agréable.
           </li>
           <li>
-            <strong>Le service client</strong> : un support disponible en français, idéalement par
+            <strong>Le service client</strong>{" "}: un support disponible en français, idéalement par
             chat en direct, est un atout précieux pour résoudre rapidement tout problème.
           </li>
         </ul>
@@ -168,7 +168,7 @@ export default function DebuterBlackjackEnLigne() {
           Avant de miser de l&apos;argent réel, explorez l&apos;interface en mode démo. Cliquez sur
           chaque bouton, testez les différentes options et familiarisez-vous avec le rythme du jeu.
           Consultez nos <Link href="/regles-blackjack" className="text-accent hover:underline">règles
-          du blackjack</Link> pour une référence complète des actions possibles.
+          du blackjack</Link>{" "}pour une référence complète des actions possibles.
         </p>
       </section>
 
@@ -181,7 +181,7 @@ export default function DebuterBlackjackEnLigne() {
         </p>
         <ol className="list-decimal pl-6 mb-4 space-y-2">
           <li>
-            <strong>Commencez en mode gratuit</strong> : jouez au moins 100 mains en mode démo avant
+            <strong>Commencez en mode gratuit</strong>{" "}: jouez au moins 100 mains en mode démo avant
             de passer à l&apos;argent réel. Essayez notre{" "}
             <Link href="/blackjack-gratuit" className="text-accent hover:underline">
               blackjack gratuit
@@ -189,19 +189,19 @@ export default function DebuterBlackjackEnLigne() {
             pour vous entraîner sans inscription.
           </li>
           <li>
-            <strong>Fixez votre budget</strong> : déterminez un montant que vous êtes prêt à perdre.
+            <strong>Fixez votre budget</strong>{" "}: déterminez un montant que vous êtes prêt à perdre.
             Ne dépassez jamais cette limite, quelles que soient les circonstances.
           </li>
           <li>
-            <strong>Choisissez une table adaptée</strong> : misez entre 1 et 2 % de votre bankroll
+            <strong>Choisissez une table adaptée</strong>{" "}: misez entre 1 et 2 % de votre bankroll
             par main. Avec 50 €, jouez sur une table à 0,50 € ou 1 € de mise minimum.
           </li>
           <li>
-            <strong>Gardez votre tableau de stratégie à portée</strong> : en ligne, personne ne vous
+            <strong>Gardez votre tableau de stratégie à portée</strong>{" "}: en ligne, personne ne vous
             jugera si vous consultez un aide-mémoire. Profitez-en !
           </li>
           <li>
-            <strong>Limitez votre temps de jeu</strong> : programmez une alarme à 30 ou 60 minutes.
+            <strong>Limitez votre temps de jeu</strong>{" "}: programmez une alarme à 30 ou 60 minutes.
             La fatigue altère votre jugement et vos décisions.
           </li>
         </ol>
@@ -244,23 +244,23 @@ export default function DebuterBlackjackEnLigne() {
         </p>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>
-            <strong>Toujours séparer les As et les 8</strong> : deux As vous donnent deux chances de
+            <strong>Toujours séparer les As et les 8</strong>{" "}: deux As vous donnent deux chances de
             faire 21, et deux 8 transforment une main médiocre (16) en deux mains prometteuses.
           </li>
           <li>
-            <strong>Ne jamais séparer les 10 ou les 5</strong> : une paire de 10 vaut 20, c&apos;est
+            <strong>Ne jamais séparer les 10 ou les 5</strong>{" "}: une paire de 10 vaut 20, c&apos;est
             presque imbattable. Une paire de 5 vaut 10, idéale pour doubler.
           </li>
           <li>
-            <strong>Doubler sur 11</strong> : quand votre main vaut 11, vous avez statistiquement
+            <strong>Doubler sur 11</strong>{" "}: quand votre main vaut 11, vous avez statistiquement
             une forte probabilité d&apos;obtenir 21 avec la carte suivante.
           </li>
           <li>
-            <strong>Rester sur 17 ou plus</strong> : le risque de buster est trop élevé au-delà de
+            <strong>Rester sur 17 ou plus</strong>{" "}: le risque de buster est trop élevé au-delà de
             16.
           </li>
           <li>
-            <strong>Ne jamais prendre l&apos;assurance</strong> : c&apos;est un pari secondaire avec
+            <strong>Ne jamais prendre l&apos;assurance</strong>{" "}: c&apos;est un pari secondaire avec
             un avantage de la maison de plus de 7 %. Refusez-la systématiquement.
           </li>
         </ul>
@@ -282,25 +282,25 @@ export default function DebuterBlackjackEnLigne() {
         </p>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>
-            <strong>Jouer à l&apos;instinct</strong> : le blackjack est un jeu mathématique. Les
+            <strong>Jouer à l&apos;instinct</strong>{" "}: le blackjack est un jeu mathématique. Les
             décisions basées sur le « feeling » augmentent considérablement l&apos;avantage de la
             maison.
           </li>
           <li>
-            <strong>Courir après les pertes</strong> : augmenter ses mises après une série de défaites
+            <strong>Courir après les pertes</strong>{" "}: augmenter ses mises après une série de défaites
             (martingale) est le chemin le plus rapide vers la ruine. Respectez votre bankroll.
           </li>
           <li>
-            <strong>Ignorer les règles de la table</strong> : paiement 6:5 au lieu de 3:2, croupier
+            <strong>Ignorer les règles de la table</strong>{" "}: paiement 6:5 au lieu de 3:2, croupier
             qui tire sur un soft 17... Ces détails modifient significativement l&apos;avantage de la
             maison.
           </li>
           <li>
-            <strong>Prendre l&apos;assurance</strong> : malgré son nom rassurant, c&apos;est l&apos;un
+            <strong>Prendre l&apos;assurance</strong>{" "}: malgré son nom rassurant, c&apos;est l&apos;un
             des pires paris du blackjack.
           </li>
           <li>
-            <strong>Jouer fatigué ou distrait</strong> : le blackjack en ligne est accessible en
+            <strong>Jouer fatigué ou distrait</strong>{" "}: le blackjack en ligne est accessible en
             permanence, mais jouer dans de mauvaises conditions entraîne des erreurs coûteuses.
           </li>
         </ul>

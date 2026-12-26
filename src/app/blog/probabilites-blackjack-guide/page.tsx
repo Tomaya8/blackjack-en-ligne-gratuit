@@ -106,7 +106,7 @@ export default function ProbabilitesBlackjackPage() {
             </table>
           </div>
           <p className="text-text-light leading-relaxed">
-            Un point crucial : un blackjack naturel est généralement payé <strong>3:2</strong> (soit
+            Un point crucial : un blackjack naturel est généralement payé <strong>3:2</strong>{" "}(soit
             1,5 fois votre mise), ce qui représente un avantage significatif. Méfiez-vous des tables
             qui paient 6:5 — elles augmentent l&apos;avantage de la maison de près de 1,4%.
           </p>
@@ -143,7 +143,7 @@ export default function ProbabilitesBlackjackPage() {
             </table>
           </div>
           <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 text-sm">
-            <strong>Point clé :</strong> La zone 12-16 est appelée la « zone de danger ». C&apos;est
+            <strong>Point clé :</strong>{" "}La zone 12-16 est appelée la « zone de danger ». C&apos;est
             dans cette fourchette que vos décisions sont les plus déterminantes. La{" "}
             <Link href="/strategie-blackjack" className="text-primary hover:text-accent">stratégie de base</Link>{" "}
             vous guide précisément dans ces situations en tenant compte de la carte visible du croupier.
@@ -207,7 +207,7 @@ export default function ProbabilitesBlackjackPage() {
             une situation favorable. C&apos;est pourquoi la stratégie de base recommande de doubler ici.
           </p>
           <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 text-sm mb-4">
-            <strong>Comprendre l&apos;EV :</strong> Une EV de +0,10 signifie que vous gagnez en moyenne
+            <strong>Comprendre l&apos;EV :</strong>{" "}Une EV de +0,10 signifie que vous gagnez en moyenne
             10 centimes par euro misé. Une EV de -0,15 signifie que vous perdez 15 centimes par euro
             misé. La stratégie de base choisit toujours l&apos;option avec l&apos;EV la plus élevée.
           </div>
@@ -244,8 +244,8 @@ export default function ProbabilitesBlackjackPage() {
           </p>
           <p className="text-text-light leading-relaxed mb-4">
             C&apos;est un point essentiel : au blackjack, la bonne décision n&apos;est pas toujours
-            celle qui vous fait gagner. C&apos;est celle qui <strong>minimise votre perte</strong> ou
-            <strong> maximise votre gain espéré</strong> sur un grand nombre de mains identiques.
+            celle qui vous fait gagner. C&apos;est celle qui <strong>minimise votre perte</strong>{" "}ou
+            <strong> maximise votre gain espéré</strong>{" "}sur un grand nombre de mains identiques.
           </p>
           <p className="text-text-light leading-relaxed">
             Pour approfondir les{" "}

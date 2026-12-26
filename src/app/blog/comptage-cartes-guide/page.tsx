@@ -222,7 +222,7 @@ export default function ComptageCartesGuidePage() {
 
         <ul className="list-disc pl-6 space-y-3 text-text-light mb-6">
           <li>
-            <strong>Les jeux RNG (générateur de nombres aléatoires) :</strong> chaque main est
+            <strong>Les jeux RNG (générateur de nombres aléatoires) :</strong>{" "}chaque main est
             distribuée à partir d&apos;un sabot virtuel complet, fraîchement mélangé. Il n&apos;y
             a pas de « sabot » qui s&apos;épuise. Le comptage n&apos;a strictement aucun effet.
           </li>
@@ -231,14 +231,14 @@ export default function ComptageCartesGuidePage() {
             <Link href="/blackjack-live" className="text-primary hover:text-accent underline">
               blackjack live
             </Link>{" "}
-            avec croupier réel :</strong> les casinos utilisent 8 jeux avec une carte de coupe
+            avec croupier réel :</strong>{" "}les casinos utilisent 8 jeux avec une carte de coupe
             placée à 50% du sabot. Cela signifie que 4 jeux ne sont jamais distribués. Cette
             « pénétration » de 50% rend le comptage extrêmement peu rentable — les mathématiciens
             estiment qu&apos;il faudrait une pénétration d&apos;au moins 75% pour que le comptage
             devienne viable.
           </li>
           <li>
-            <strong>Certaines tables live utilisent des mélangeurs continus (CSM) :</strong> les
+            <strong>Certaines tables live utilisent des mélangeurs continus (CSM) :</strong>{" "}les
             cartes jouées sont réintroduites dans le sabot après chaque main. Le comptage est
             alors totalement impossible.
           </li>

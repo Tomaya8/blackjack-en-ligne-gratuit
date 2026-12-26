@@ -19,6 +19,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/jeu-21-cartes", priority: 0.7, changeFrequency: "monthly" as const },
     { url: "/croupier-blackjack", priority: 0.7, changeFrequency: "monthly" as const },
     { url: "/maxi-black-jack-fdj", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/blackjack-demo", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/application-blackjack", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/partouche-online", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/casino-social", priority: 0.8, changeFrequency: "monthly" as const },
     // Variants
     { url: "/blackjack-europeen", priority: 0.8, changeFrequency: "monthly" as const },
     { url: "/blackjack-americain", priority: 0.8, changeFrequency: "monthly" as const },

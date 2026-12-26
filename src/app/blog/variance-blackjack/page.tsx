@@ -122,7 +122,7 @@ export default function VarianceBlackjackPage() {
             </table>
           </div>
           <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 text-sm">
-            <strong>Point clé :</strong> Après 100 mains à 10€, votre perte attendue est de seulement
+            <strong>Point clé :</strong>{" "}Après 100 mains à 10€, votre perte attendue est de seulement
             5€, mais votre écart type est de 115€. Cela signifie que votre résultat est dominé par
             la chance, pas par l&apos;avantage de la maison. C&apos;est pourquoi les sessions
             courtes ne prouvent rien.
@@ -244,13 +244,13 @@ export default function VarianceBlackjackPage() {
             erreurs symétriques et également dangereuses.
           </p>
           <p className="text-text-light leading-relaxed mb-4">
-            <strong>Erreur 1 : attribuer un gain à la compétence.</strong> Vous gagnez 300€ en une
+            <strong>Erreur 1 : attribuer un gain à la compétence.</strong>{" "}Vous gagnez 300€ en une
             session et vous pensez avoir « trouvé le truc ». En réalité, c&apos;est probablement
             la variance favorable. Cela peut conduire à une surconfiance et à des mises plus élevées,
             ce qui est dangereux.
           </p>
           <p className="text-text-light leading-relaxed mb-4">
-            <strong>Erreur 2 : attribuer une perte à l&apos;incompétence.</strong> Vous perdez 200€
+            <strong>Erreur 2 : attribuer une perte à l&apos;incompétence.</strong>{" "}Vous perdez 200€
             malgré une stratégie parfaite et vous abandonnez la stratégie de base pour « essayer
             autre chose ». C&apos;est exactement le contraire de ce qu&apos;il faut faire.
           </p>

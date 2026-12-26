@@ -94,7 +94,7 @@ export default function CommentGagnerPage() {
             parfaitement, vous réduisez l&apos;avantage de la maison à environ 0,5%.
           </p>
           <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 text-sm">
-            <strong>Concrètement :</strong> Avec un avantage de 0,5%, si vous misez 10€ par main
+            <strong>Concrètement :</strong>{" "}Avec un avantage de 0,5%, si vous misez 10€ par main
             et jouez 100 mains, vous perdez en moyenne 5€ sur la session. C&apos;est un « coût de
             divertissement » bien inférieur à la plupart des autres jeux de casino.
           </div>
@@ -106,7 +106,7 @@ export default function CommentGagnerPage() {
           <h2 className="text-2xl font-bold mb-4">Le comptage de cartes : le Saint Graal ?</h2>
           <p className="text-text-light leading-relaxed mb-4">
             Le comptage de cartes est la seule technique qui peut théoriquement donner un avantage
-            au joueur. Rendue célèbre par le film <Link href="/blog/las-vegas-21-histoire-vraie" className="text-primary hover:text-accent">Las Vegas 21</Link> et l&apos;équipe du MIT, elle consiste à
+            au joueur. Rendue célèbre par le film <Link href="/blog/las-vegas-21-histoire-vraie" className="text-primary hover:text-accent">Las Vegas 21</Link>{" "}et l&apos;équipe du MIT, elle consiste à
             suivre le ratio de cartes hautes/basses restant dans le sabot.
           </p>
           <h3 className="font-bold text-lg mb-3">Comment ça fonctionne</h3>
@@ -155,7 +155,7 @@ export default function CommentGagnerPage() {
             jouer au blackjack est une mauvaise idée.
           </p>
           <p className="text-text-light leading-relaxed mb-4">
-            Le blackjack offre le <strong>meilleur rapport qualité-prix</strong> de tous les jeux
+            Le blackjack offre le <strong>meilleur rapport qualité-prix</strong>{" "}de tous les jeux
             de casino. Avec un avantage de la maison de 0,5% (stratégie de base), chaque session
             est essentiellement un divertissement abordable avec la possibilité de gagner à court
             terme.

@@ -369,14 +369,14 @@ export default function GestionBankrollBlackjackPage() {
 
         <ul className="list-disc pl-6 space-y-3 text-text-light mb-6">
           <li>
-            <strong>La poursuite des pertes (chasing losses) :</strong> après une série de pertes,
+            <strong>La poursuite des pertes (chasing losses) :</strong>{" "}après une série de pertes,
             l&apos;instinct vous pousse à augmenter les mises pour « récupérer ». C&apos;est le
             piège le plus destructeur du jeu. Le sabot n&apos;a pas de mémoire — vos chances à
             la prochaine main sont exactement les mêmes, que vous ayez perdu 5 ou 50 mains
             d&apos;affilée.
           </li>
           <li>
-            <strong>L&apos;excès de confiance en cas de gains :</strong> après une bonne série,
+            <strong>L&apos;excès de confiance en cas de gains :</strong>{" "}après une bonne série,
             vous vous sentez invincible et augmentez les mises. C&apos;est aussi dangereux que
             la poursuite des pertes, car la variance finira par se corriger et vos mises
             surdimensionnées amplifieront la chute.

@@ -70,7 +70,7 @@ export default function BlackjackMultiMainsPage() {
             <li><strong>Résultats</strong> — Chaque main est comparée individuellement à celle du croupier.</li>
           </ol>
           <div className="bg-accent/10 border border-accent/30 rounded-lg p-4 text-sm mt-4">
-            <strong>Point clé :</strong> Les cartes sont tirées du même sabot pour toutes les mains.
+            <strong>Point clé :</strong>{" "}Les cartes sont tirées du même sabot pour toutes les mains.
             Cela signifie que les mains ne sont pas totalement indépendantes statistiquement, bien
             que l&apos;impact soit minime avec un sabot de 6-8 jeux.
           </div>
@@ -140,7 +140,7 @@ export default function BlackjackMultiMainsPage() {
             </table>
           </div>
           <p className="text-sm text-text-light mt-4">
-            <strong>Règle d&apos;or :</strong> Divisez votre mise unitaire standard par le nombre
+            <strong>Règle d&apos;or :</strong>{" "}Divisez votre mise unitaire standard par le nombre
             de mains jouées. Si vous misez normalement 10€ par main, misez 5€ sur chacune de vos
             2 mains, ou ~3€ sur chacune de vos 3 mains.
           </p>

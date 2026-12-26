@@ -96,7 +96,7 @@ export default function DisciplineMentaleBlackjack() {
           La discipline mentale au blackjack n&apos;est pas la capacité à supprimer ses émotions — c&apos;est la capacité à agir correctement malgré elles. C&apos;est la force intérieure qui vous permet de tirer sur un 16 face au 10 du croupier même après avoir busté trois fois dans cette situation, parce que vous savez que c&apos;est la décision mathématiquement correcte.
         </p>
         <p className="mb-4">
-          La discipline se manifeste dans trois domaines : la <strong>discipline stratégique</strong> (suivre la stratégie de base sans déviation), la <strong>discipline financière</strong> (respecter ses limites de bankroll et de mises) et la <strong>discipline temporelle</strong> (respecter la durée de session planifiée). Un joueur véritablement discipliné excelle dans ces trois dimensions simultanément.
+          La discipline se manifeste dans trois domaines : la <strong>discipline stratégique</strong> (suivre la stratégie de base sans déviation), la <strong>discipline financière</strong> (respecter ses limites de bankroll et de mises) et la <strong>discipline temporelle</strong>{" "}(respecter la durée de session planifiée). Un joueur véritablement discipliné excelle dans ces trois dimensions simultanément.
         </p>
         <p className="mb-4">
           La recherche en psychologie comportementale montre que la discipline n&apos;est pas un trait de caractère inné — c&apos;est un muscle qui se développe avec l&apos;entraînement. Plus vous pratiquez des décisions disciplinées, plus elles deviennent automatiques. C&apos;est une excellente nouvelle : même si vous êtes naturellement impulsif, vous pouvez devenir un joueur discipliné.
@@ -109,7 +109,7 @@ export default function DisciplineMentaleBlackjack() {
           Le test ultime de la discipline au blackjack est la capacité à exécuter la stratégie de base dans les situations inconfortables. Certaines décisions sont faciles : rester sur 20, tirer sur 5. Mais d&apos;autres provoquent un véritable conflit interne.
         </p>
         <p className="mb-4">
-          Prenons les cas les plus difficiles. <strong>Séparer une paire de 8 face à un 10</strong> : vous devez investir une mise supplémentaire dans une situation qui semble défavorable. Pourtant, deux mains de 8 valent mieux qu&apos;une main de 16 — les mathématiques sont formelles. <strong>Tirer sur un 12 face au 2 du croupier</strong> : l&apos;instinct dit de rester pour éviter le bust, mais la stratégie dit de tirer car le risque de bust (31 %) est compensé par la probabilité de gagner la main améliorée.
+          Prenons les cas les plus difficiles. <strong>Séparer une paire de 8 face à un 10</strong> : vous devez investir une mise supplémentaire dans une situation qui semble défavorable. Pourtant, deux mains de 8 valent mieux qu&apos;une main de 16 — les mathématiques sont formelles. <strong>Tirer sur un 12 face au 2 du croupier</strong>{" "}: l&apos;instinct dit de rester pour éviter le bust, mais la stratégie dit de tirer car le risque de bust (31 %) est compensé par la probabilité de gagner la main améliorée.
         </p>
         <p className="mb-4">
           La clé est la <strong>confiance dans le processus</strong>. Rappelez-vous que la stratégie de base a été calculée par des ordinateurs analysant des millions de mains. Elle représente la décision optimale dans chaque situation. Votre expérience personnelle, basée sur quelques centaines ou milliers de mains, est un échantillon beaucoup trop petit pour remettre en question des décennies de recherche mathématique.
@@ -122,7 +122,7 @@ export default function DisciplineMentaleBlackjack() {
           Les joueurs disciplinés ne s&apos;assoient jamais à une table de blackjack sans plan. La planification de session est un rituel pré-jeu qui structure votre approche et élimine de nombreuses décisions émotionnelles potentielles.
         </p>
         <p className="mb-4">
-          Un plan de session efficace comprend cinq éléments. <strong>La bankroll allouée</strong> : quelle somme apportez-vous, et quel pourcentage de votre bankroll totale représente-t-elle ? <strong>La taille des mises</strong> : quel sera votre mise de base, calculée en fonction de votre bankroll ? <strong>La limite de pertes</strong> : à quel montant de pertes quitterez-vous la table ? <strong>L&apos;objectif de gains</strong> : à quel niveau de profit envisagerez-vous de vous arrêter ? <strong>La durée maximale</strong> : combien de temps jouerez-vous au maximum ?
+          Un plan de session efficace comprend cinq éléments. <strong>La bankroll allouée</strong> : quelle somme apportez-vous, et quel pourcentage de votre bankroll totale représente-t-elle ? <strong>La taille des mises</strong> : quel sera votre mise de base, calculée en fonction de votre bankroll ? <strong>La limite de pertes</strong> : à quel montant de pertes quitterez-vous la table ? <strong>L&apos;objectif de gains</strong> : à quel niveau de profit envisagerez-vous de vous arrêter ? <strong>La durée maximale</strong>{" "}: combien de temps jouerez-vous au maximum ?
         </p>
         <p className="mb-4">
           Écrivez ce plan sur votre téléphone ou sur un carnet avant chaque session. L&apos;acte physique d&apos;écrire renforce l&apos;engagement. Consultez votre plan régulièrement pendant la session. Ce n&apos;est pas un signe de faiblesse — c&apos;est un signe de professionnalisme.
@@ -137,7 +137,7 @@ export default function DisciplineMentaleBlackjack() {
           Les limites ne sont pas des restrictions — ce sont des protections. Elles vous protègent de la version de vous-même qui est sous l&apos;emprise d&apos;émotions fortes. Votre « vous rationnel » d&apos;avant la session prend des décisions pour protéger votre « vous émotionnel » pendant la session.
         </p>
         <p className="mb-4">
-          La <strong>limite de pertes</strong> (stop-loss) est la plus importante. Une règle courante est de ne jamais risquer plus de 10 à 20 % de votre bankroll totale en une seule session. Si vous commencez avec 500 € et que votre limite de pertes est 100 €, vous quittez la table quand votre capital de session atteint 400 €. Point final. Pas de négociation avec vous-même.
+          La <strong>limite de pertes</strong>{" "}(stop-loss) est la plus importante. Une règle courante est de ne jamais risquer plus de 10 à 20 % de votre bankroll totale en une seule session. Si vous commencez avec 500 € et que votre limite de pertes est 100 €, vous quittez la table quand votre capital de session atteint 400 €. Point final. Pas de négociation avec vous-même.
         </p>
         <p className="mb-4">
           La <strong>limite de gains</strong> (take-profit) est souvent négligée mais tout aussi cruciale. Elle vous protège de la cupidité et de l&apos;excitation. Si vous fixez un objectif de gain de 150 € et que vous l&apos;atteignez, prenez au moins une partie de vos profits et réduisez vos mises. Pour approfondir la gestion de votre capital, consultez notre article sur la{" "}
@@ -151,7 +151,7 @@ export default function DisciplineMentaleBlackjack() {
           Les athlètes de haut niveau ont des routines pré-compétition méticuleuses. Les joueurs de blackjack sérieux devraient en avoir aussi. Une routine de préparation vous met dans le bon état mental avant de vous asseoir à la table.
         </p>
         <p className="mb-4">
-          Voici un exemple de routine efficace. <strong>30 minutes avant la session</strong> : révisez votre plan de session et vérifiez votre tableau de stratégie de base. <strong>15 minutes avant</strong> : évaluez honnêtement votre état physique et mental — êtes-vous reposé, hydraté, sobre, concentré ? Si la réponse à l&apos;une de ces questions est non, reportez la session. <strong>5 minutes avant</strong> : pratiquez quelques respirations profondes pour vous centrer et rappelez-vous votre objectif principal — prendre les meilleures décisions possibles.
+          Voici un exemple de routine efficace. <strong>30 minutes avant la session</strong> : révisez votre plan de session et vérifiez votre tableau de stratégie de base. <strong>15 minutes avant</strong> : évaluez honnêtement votre état physique et mental — êtes-vous reposé, hydraté, sobre, concentré ? Si la réponse à l&apos;une de ces questions est non, reportez la session. <strong>5 minutes avant</strong>{" "}: pratiquez quelques respirations profondes pour vous centrer et rappelez-vous votre objectif principal — prendre les meilleures décisions possibles.
         </p>
         <p className="mb-4">
           Cette routine peut sembler excessive pour un loisir, mais elle fait une différence mesurable dans la qualité de votre jeu. Les joueurs qui se préparent mentalement commettent significativement moins d&apos;erreurs stratégiques que ceux qui s&apos;assoient impulsivement.
@@ -177,7 +177,7 @@ export default function DisciplineMentaleBlackjack() {
           La discipline est exigeante quand elle repose sur la volonté seule. La solution est de transformer les comportements disciplinés en habitudes automatiques. Le psychologue James Clear, dans son livre <em>Atomic Habits</em>, décrit un processus en quatre étapes : signal, envie, réponse, récompense.
         </p>
         <p className="mb-4">
-          Appliquez ce cadre au blackjack. <strong>Signal</strong> : quand vous recevez vos cartes, prenez systématiquement 2 secondes avant d&apos;agir. <strong>Envie</strong> : cultivez le désir de prendre la décision parfaite (et non de gagner la main). <strong>Réponse</strong> : consultez mentalement votre tableau de stratégie de base. <strong>Récompense</strong> : félicitez-vous silencieusement pour chaque décision correcte, indépendamment du résultat.
+          Appliquez ce cadre au blackjack. <strong>Signal</strong> : quand vous recevez vos cartes, prenez systématiquement 2 secondes avant d&apos;agir. <strong>Envie</strong> : cultivez le désir de prendre la décision parfaite (et non de gagner la main). <strong>Réponse</strong> : consultez mentalement votre tableau de stratégie de base. <strong>Récompense</strong>{" "}: félicitez-vous silencieusement pour chaque décision correcte, indépendamment du résultat.
         </p>
         <p className="mb-4">
           Après plusieurs centaines de mains avec ce rituel, la consultation mentale du tableau deviendra automatique. Vous n&apos;aurez plus besoin de « résister » à la tentation de dévier — la bonne décision sera devenue votre réflexe par défaut.

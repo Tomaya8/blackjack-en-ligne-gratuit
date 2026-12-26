@@ -1,9 +1,17 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import LeadForm from "@/components/LeadForm";
 import FAQSchema from "@/components/FAQSchema";
 import BlackjackGame from "@/components/BlackjackGame";
+import GameSchema from "@/components/GameSchema";
 import TopBlackjackCasinos from "@/components/TopBlackjackCasinos";
+
+export const metadata: Metadata = {
+  title: { absolute: "Blackjack en Ligne Gratuit : Défi du Jour, Tableau et Outils" },
+  description:
+    "Un défi de blackjack gratuit chaque jour, une table sans inscription et les outils pour apprendre : tableau de stratégie, entraînement et calculateur.",
+};
 
 const variants = [
   { href: "/blackjack-europeen", title: "Blackjack Européen", desc: "Règles classiques, une seule main pour le croupier, avantage réduit pour la maison." },
@@ -19,13 +27,15 @@ const strategies = [
 ];
 
 const guides = [
+  { href: "/blackjack-gratuit", title: "Blackjack gratuit", desc: "La table sans limite, règles françaises ou américaines." },
   { href: "/entrainement-blackjack", title: "S'entraîner", desc: "20 mains, une correction après chaque décision." },
   { href: "/strategie-blackjack", title: "Tableau blackjack", desc: "Règles françaises, classiques et américaines, avec PDF." },
   { href: "/calculateur-blackjack", title: "Calculateur", desc: "La meilleure décision et vos chances pour chaque main." },
   { href: "/regles-blackjack", title: "Règles du blackjack", desc: "Comment jouer, avec les règles des casinos français." },
   { href: "/valeur-cartes-blackjack", title: "Valeur des cartes", desc: "L'As, les figures et les mains souples." },
   { href: "/blackjack-side-bets", title: "Side bets", desc: "21+3 et paire parfaite : gains et probabilités." },
-  { href: "/assurance-blackjack", title: "Assurance", desc: "Pourquoi il vaut mieux la refuser." },
+  { href: "/blackjack-demo", title: "Blackjack en démo", desc: "Les sites où jouer sans compte, comparés." },
+  { href: "/application-blackjack", title: "Applications", desc: "Hors ligne, multijoueur ou pour apprendre." },
   { href: "/jeu-21-cartes", title: "Le 21 entre amis", desc: "Jouer à la maison avec un simple jeu de cartes." },
   { href: "/maxi-black-jack-fdj", title: "Maxi Black Jack FDJ", desc: "Règles, lots et chances de gagner du ticket." },
 ];
@@ -50,48 +60,18 @@ const faqItems = [
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative text-white py-10 md:py-14 overflow-hidden">
-        <Image
-          src="/images/hero-blackjack.jpg"
-          alt="Table de blackjack"
-          fill
-          className="object-cover"
-          priority
-          quality={85}
+      <section className="max-w-7xl mx-auto px-4 pt-5 md:pt-8">
+        <h1 className="text-2xl md:text-4xl font-bold mb-2">Blackjack en ligne gratuit : le défi du jour</h1>
+        <p className="md:text-lg text-text-light mb-4 md:mb-6 max-w-3xl">
+          Dix mains, le même sabot pour tous, sans inscription. Pour jouer sans limite, passez à la{" "}
+          <Link href="/blackjack-gratuit" className="text-primary underline">table de blackjack gratuit</Link>.
+        </p>
+        <BlackjackGame defaultMode="defi" />
+        <GameSchema
+          name="Défi blackjack du jour"
+          url="/"
+          description="Dix mains de blackjack avec des jetons fictifs, le même sabot pour tous les joueurs, un nouveau défi chaque jour."
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/70 to-felt-dark/80" />
-        <div className="relative max-w-7xl mx-auto px-4">
-          <div className="max-w-3xl">
-            <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-6">
-              Blackjack en ligne gratuit : jouez tout de suite, sans inscription
-            </h1>
-            <p className="text-lg md:text-xl opacity-90 mb-8 leading-relaxed">
-              Une table gratuite, un défi chaque jour et les outils pour apprendre : tableau de stratégie,
-              entraînement et calculateur.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link
-                href="#jouer"
-                className="bg-accent hover:bg-accent-dark text-card-black font-bold px-6 py-3 rounded-lg transition-colors"
-              >
-                Jouer gratuitement
-              </Link>
-              <Link
-                href="/strategie-blackjack"
-                className="border-2 border-white/30 hover:border-white text-white px-6 py-3 rounded-lg transition-colors"
-              >
-                Voir le tableau blackjack
-              </Link>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* Jeu */}
-      <section className="max-w-7xl mx-auto px-4 pt-12">
-        <BlackjackGame />
       </section>
 
       {/* Outils et guides */}

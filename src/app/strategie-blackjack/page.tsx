@@ -86,7 +86,7 @@ export default function StrategieBlackjackPage() {
             Séparer (Sp) ou Abandonner (Ab)</strong>.
           </p>
           <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 text-sm">
-            <strong>Fait mathématique :</strong> Sans stratégie, l&apos;avantage de la maison est
+            <strong>Fait mathématique :</strong>{" "}Sans stratégie, l&apos;avantage de la maison est
             d&apos;environ 2 à 5%. Avec la stratégie de base, il tombe à environ 0,5%. C&apos;est
             la différence entre perdre 50€ et 5€ sur 1 000€ misés en moyenne.
           </div>
@@ -160,7 +160,7 @@ export default function StrategieBlackjackPage() {
             </table>
           </div>
           <p className="text-text-light leading-relaxed mb-4">
-            <strong>Important :</strong> Le comptage de cartes ne fonctionne qu&apos;en casino
+            <strong>Important :</strong>{" "}Le comptage de cartes ne fonctionne qu&apos;en casino
             physique avec un sabot non mélangé en permanence. En ligne, les RNG rendent cette
             technique inefficace.
           </p>

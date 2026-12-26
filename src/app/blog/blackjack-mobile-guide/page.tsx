@@ -185,27 +185,27 @@ export default function BlackjackMobileGuide() {
         </p>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>
-            <strong>Orientation paysage</strong> : basculez votre téléphone en mode paysage pour
+            <strong>Orientation paysage</strong>{" "}: basculez votre téléphone en mode paysage pour
             bénéficier d&apos;un affichage plus large de la table. Les cartes et les boutons
             d&apos;action sont plus grands et plus faciles à toucher.
           </li>
           <li>
-            <strong>Zone de mise</strong> : sur la plupart des interfaces, vous sélectionnez
+            <strong>Zone de mise</strong>{" "}: sur la plupart des interfaces, vous sélectionnez
             d&apos;abord la valeur du jeton puis tapez sur la zone de mise. Un double-tap retire
             souvent le dernier jeton placé.
           </li>
           <li>
-            <strong>Boutons d&apos;action</strong> : Hit, Stand, Double et Split sont généralement
+            <strong>Boutons d&apos;action</strong>{" "}: Hit, Stand, Double et Split sont généralement
             disposés en bas de l&apos;écran. Sur les petits écrans, ces boutons peuvent être
             rapprochés — prenez votre temps pour éviter les fausses manipulations.
           </li>
           <li>
-            <strong>Zoom et défilement</strong> : évitez de zoomer sur la page du casino car cela
+            <strong>Zoom et défilement</strong>{" "}: évitez de zoomer sur la page du casino car cela
             peut décaler l&apos;interface. Si le jeu ne s&apos;affiche pas correctement, actualisez
             la page ou effacez le cache du navigateur.
           </li>
           <li>
-            <strong>Verrou de rotation</strong> : désactivez le verrou de rotation pour permettre au
+            <strong>Verrou de rotation</strong>{" "}: désactivez le verrou de rotation pour permettre au
             jeu de basculer librement entre portrait et paysage selon votre position.
           </li>
         </ul>
@@ -221,13 +221,13 @@ export default function BlackjackMobileGuide() {
         </p>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>
-            <strong>Blackjack RNG (contre l&apos;ordinateur)</strong> : consomme très peu de données,
+            <strong>Blackjack RNG (contre l&apos;ordinateur)</strong>{" "}: consomme très peu de données,
             environ 1 à 5 Mo par heure de jeu. Une connexion 3G stable suffit. Le jeu reste jouable
             même avec une connexion lente car seules de petites informations sont échangées entre
             votre appareil et le serveur.
           </li>
           <li>
-            <strong>Blackjack live (croupier en direct)</strong> : nettement plus gourmand car il
+            <strong>Blackjack live (croupier en direct)</strong>{" "}: nettement plus gourmand car il
             transmet un flux vidéo en continu. Comptez entre 300 Mo et 1 Go par heure selon la
             qualité vidéo. Une connexion 4G/5G stable ou un réseau WiFi fiable est indispensable.
           </li>
@@ -245,38 +245,38 @@ export default function BlackjackMobileGuide() {
         <h3 className="text-xl font-semibold mb-3 text-green-700">Les avantages</h3>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>
-            <strong>Accessibilité totale</strong> : jouez n&apos;importe où, n&apos;importe quand.
+            <strong>Accessibilité totale</strong>{" "}: jouez n&apos;importe où, n&apos;importe quand.
             Dans les transports, en pause déjeuner, en voyage — votre casino est dans votre poche.
           </li>
           <li>
-            <strong>Sessions courtes facilitées</strong> : le format mobile se prête parfaitement aux
+            <strong>Sessions courtes facilitées</strong>{" "}: le format mobile se prête parfaitement aux
             sessions de 15 à 30 minutes, idéales pour maintenir sa concentration.
           </li>
           <li>
-            <strong>Confidentialité</strong> : jouer sur son téléphone est plus discret qu&apos;ouvrir
+            <strong>Confidentialité</strong>{" "}: jouer sur son téléphone est plus discret qu&apos;ouvrir
             un casino sur l&apos;écran de son ordinateur.
           </li>
           <li>
-            <strong>Fonctionnalités exclusives</strong> : certaines plateformes proposent des bonus
+            <strong>Fonctionnalités exclusives</strong>{" "}: certaines plateformes proposent des bonus
             ou promotions réservés aux joueurs mobiles.
           </li>
         </ul>
         <h3 className="text-xl font-semibold mb-3 text-red-700">Les inconvénients</h3>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>
-            <strong>Écran réduit</strong> : sur un smartphone de 6 pouces, les éléments sont plus
+            <strong>Écran réduit</strong>{" "}: sur un smartphone de 6 pouces, les éléments sont plus
             petits et les erreurs de toucher plus fréquentes.
           </li>
           <li>
-            <strong>Distractions</strong> : notifications, appels, messages — le smartphone est un
+            <strong>Distractions</strong>{" "}: notifications, appels, messages — le smartphone est un
             foyer de distractions qui peuvent perturber votre concentration.
           </li>
           <li>
-            <strong>Autonomie de la batterie</strong> : le blackjack live en particulier consomme
+            <strong>Autonomie de la batterie</strong>{" "}: le blackjack live en particulier consomme
             beaucoup d&apos;énergie. Prévoyez un chargeur ou une batterie externe.
           </li>
           <li>
-            <strong>Consultation de stratégie limitée</strong> : il est plus difficile d&apos;afficher
+            <strong>Consultation de stratégie limitée</strong>{" "}: il est plus difficile d&apos;afficher
             un tableau de stratégie à côté du jeu sur un petit écran, contrairement à un ordinateur
             avec deux fenêtres.
           </li>
@@ -292,25 +292,25 @@ export default function BlackjackMobileGuide() {
         </p>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>
-            <strong>Activez le mode « Ne pas déranger »</strong> : supprimez les notifications
+            <strong>Activez le mode « Ne pas déranger »</strong>{" "}: supprimez les notifications
             pendant vos sessions pour rester concentré sur vos décisions.
           </li>
           <li>
-            <strong>Jouez assis dans un endroit calme</strong> : évitez de jouer en marchant ou dans
+            <strong>Jouez assis dans un endroit calme</strong>{" "}: évitez de jouer en marchant ou dans
             un environnement bruyant. La qualité de vos décisions en dépend.
           </li>
           <li>
-            <strong>Capturez votre tableau de stratégie</strong> : prenez une capture d&apos;écran de
+            <strong>Capturez votre tableau de stratégie</strong>{" "}: prenez une capture d&apos;écran de
             la stratégie de base et gardez-la accessible dans vos photos. Vous pourrez basculer
             rapidement entre le jeu et le tableau.
           </li>
           <li>
-            <strong>Utilisez les limites de dépôt</strong> : configurez des limites de dépôt
+            <strong>Utilisez les limites de dépôt</strong>{" "}: configurez des limites de dépôt
             quotidiennes, hebdomadaires ou mensuelles directement dans les paramètres du casino. Sur
             mobile, l&apos;accessibilité constante peut pousser à jouer plus que prévu.
           </li>
           <li>
-            <strong>Mettez à jour votre navigateur</strong> : un navigateur à jour garantit les
+            <strong>Mettez à jour votre navigateur</strong>{" "}: un navigateur à jour garantit les
             meilleures performances et la meilleure sécurité pour les transactions financières.
           </li>
         </ul>

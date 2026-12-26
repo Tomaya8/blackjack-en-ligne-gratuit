@@ -76,7 +76,7 @@ export default function BlackjackEnLignePage() {
       <Section title="Commencer sans risque">
         <p>
           Apprenez d&apos;abord les <Link href="/regles-blackjack" className="text-primary underline">règles</Link>, puis jouez quelques parties avec le conseiller activé.
-          Quand vous hésitez moins, passez à l&apos;<Link href="/entrainement-blackjack" className="text-primary underline">entraînement</Link> : vingt mains, une correction après chacune.
+          Quand vous hésitez moins, passez à l&apos;<Link href="/entrainement-blackjack" className="text-primary underline">entraînement</Link>{" "}: vingt mains, une correction après chacune.
         </p>
       </Section>
     </ArticlePage>

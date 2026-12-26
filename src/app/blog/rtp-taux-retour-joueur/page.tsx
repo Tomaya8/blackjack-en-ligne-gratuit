@@ -109,7 +109,7 @@ export default function RtpTauxRetourPage() {
             heures de jeu.
           </p>
           <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 text-sm">
-            <strong>Attention :</strong> Le RTP de 99,5% suppose une application parfaite de la
+            <strong>Attention :</strong>{" "}Le RTP de 99,5% suppose une application parfaite de la
             stratégie de base. Un joueur qui prend des décisions au hasard ou « à l&apos;instinct »
             peut voir son RTP effectif chuter à 95-97%, ce qui change radicalement l&apos;équation.
           </div>
@@ -227,7 +227,7 @@ export default function RtpTauxRetourPage() {
             de milliers de mains que votre RTP réel commence à se rapprocher du RTP théorique.
           </p>
           <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 text-sm">
-            <strong>En pratique :</strong> Ne vous inquiétez pas si votre RTP réel sur une session
+            <strong>En pratique :</strong>{" "}Ne vous inquiétez pas si votre RTP réel sur une session
             semble très éloigné des 99,5% théoriques. C&apos;est normal et attendu. Le RTP est un
             indicateur de long terme qui vous aide à choisir les meilleurs jeux, pas à prédire le
             résultat d&apos;une session individuelle.

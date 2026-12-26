@@ -155,11 +155,11 @@ export default function ChoisirTableBlackjack() {
         </p>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>
-            <strong>S17 (Stand on Soft 17)</strong> : le croupier reste sur tout 17, y compris un
+            <strong>S17 (Stand on Soft 17)</strong>{" "}: le croupier reste sur tout 17, y compris un
             soft 17. C&apos;est la règle la plus favorable pour le joueur.
           </li>
           <li>
-            <strong>H17 (Hit on Soft 17)</strong> : le croupier tire une carte supplémentaire sur un
+            <strong>H17 (Hit on Soft 17)</strong>{" "}: le croupier tire une carte supplémentaire sur un
             soft 17. Cette règle augmente l&apos;avantage de la maison d&apos;environ 0,2 %.
           </li>
         </ul>
@@ -217,28 +217,28 @@ export default function ChoisirTableBlackjack() {
         </p>
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>
-            <strong>Double après split (DAS)</strong> : pouvoir doubler après avoir séparé une paire
+            <strong>Double après split (DAS)</strong>{" "}: pouvoir doubler après avoir séparé une paire
             réduit l&apos;avantage de la maison d&apos;environ 0,14 %. C&apos;est une option très
             favorable au joueur. Privilégiez les tables qui l&apos;autorisent.
           </li>
           <li>
-            <strong>Re-split des As</strong> : pouvoir séparer à nouveau si vous recevez un autre As
+            <strong>Re-split des As</strong>{" "}: pouvoir séparer à nouveau si vous recevez un autre As
             après un premier split d&apos;As. Cette option est rare mais réduit l&apos;avantage de la
             maison d&apos;environ 0,08 %.
           </li>
           <li>
-            <strong>Surrender (abandon)</strong> : pouvoir abandonner votre main et récupérer la
+            <strong>Surrender (abandon)</strong>{" "}: pouvoir abandonner votre main et récupérer la
             moitié de votre mise dans des situations très défavorables (comme un 16 contre un 10).
             Le late surrender réduit l&apos;avantage de la maison d&apos;environ 0,08 %, et
             l&apos;early surrender d&apos;environ 0,39 %.
           </li>
           <li>
-            <strong>Restrictions sur le double</strong> : certaines tables limitent le double aux
+            <strong>Restrictions sur le double</strong>{" "}: certaines tables limitent le double aux
             totaux de 9, 10 et 11, voire uniquement à 10 et 11. Chaque restriction supprime des
             opportunités rentables et augmente l&apos;avantage de la maison.
           </li>
           <li>
-            <strong>Nombre de splits autorisés</strong> : pouvoir séparer jusqu&apos;à 3 ou 4 fois
+            <strong>Nombre de splits autorisés</strong>{" "}: pouvoir séparer jusqu&apos;à 3 ou 4 fois
             (créant 4 mains) est préférable à être limité à un seul split.
           </li>
         </ul>
@@ -318,26 +318,26 @@ export default function ChoisirTableBlackjack() {
         </p>
         <ol className="list-decimal pl-6 mb-4 space-y-2">
           <li>
-            <strong>Paiement du blackjack</strong> : vérifiez que la table paie 3:2. C&apos;est le
+            <strong>Paiement du blackjack</strong>{" "}: vérifiez que la table paie 3:2. C&apos;est le
             critère éliminatoire numéro un. Si c&apos;est 6:5 ou 1:1, changez de table.
           </li>
           <li>
-            <strong>Règle du croupier</strong> : S17 est préférable à H17. Cherchez la mention sur
+            <strong>Règle du croupier</strong>{" "}: S17 est préférable à H17. Cherchez la mention sur
             le tapis ou dans les règles du jeu.
           </li>
           <li>
-            <strong>Options de jeu</strong> : double après split autorisé, surrender disponible,
+            <strong>Options de jeu</strong>{" "}: double après split autorisé, surrender disponible,
             re-split autorisé — plus il y a d&apos;options, mieux c&apos;est.
           </li>
           <li>
-            <strong>Nombre de decks</strong> : moins c&apos;est mieux, mais seulement si les autres
+            <strong>Nombre de decks</strong>{" "}: moins c&apos;est mieux, mais seulement si les autres
             règles restent favorables.
           </li>
           <li>
-            <strong>Mise minimale</strong> : adaptée à votre bankroll (1 à 2 % maximum).
+            <strong>Mise minimale</strong>{" "}: adaptée à votre bankroll (1 à 2 % maximum).
           </li>
           <li>
-            <strong>Ambiance et confort</strong> : en live, choisissez un croupier agréable et un
+            <strong>Ambiance et confort</strong>{" "}: en live, choisissez un croupier agréable et un
             rythme qui vous convient.
           </li>
         </ol>

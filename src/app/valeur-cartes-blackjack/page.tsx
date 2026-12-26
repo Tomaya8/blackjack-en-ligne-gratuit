@@ -46,8 +46,8 @@ export default function ValeurCartesPage() {
       </Section>
       <Section title="L'As : main souple ou main dure">
         <p>
-          Une main est <strong className="text-text">souple</strong> quand l&apos;As y compte 11. As et 6 font 17 souple : si vous tirez un 9,
-          l&apos;As passe à 1 et votre total devient 16, vous ne sautez pas. Une main est <strong className="text-text">dure</strong> quand elle n&apos;a pas d&apos;As, ou quand l&apos;As y compte 1.
+          Une main est <strong className="text-text">souple</strong>{" "}quand l&apos;As y compte 11. As et 6 font 17 souple : si vous tirez un 9,
+          l&apos;As passe à 1 et votre total devient 16, vous ne sautez pas. Une main est <strong className="text-text">dure</strong>{" "}quand elle n&apos;a pas d&apos;As, ou quand l&apos;As y compte 1.
         </p>
         <DataTable
           head={["Main", "Total", "Type"]}
