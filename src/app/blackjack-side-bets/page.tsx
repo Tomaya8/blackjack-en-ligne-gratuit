@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import ArticlePage, { DataTable, List, Section } from "@/components/ArticlePage";
 
 export const metadata: Metadata = {
@@ -60,6 +61,7 @@ export default function SideBetsPage() {
           items={[
             "Pour perdre le moins possible, non : chaque euro placé en side bet coûte dix à vingt-cinq fois plus que sur la main principale.",
             "Si vous aimez le suspense, fixez un petit budget à part et comptez-le comme une dépense.",
+            <>Pour les essayer sans rien perdre, activez « Paris annexes » sur notre <Link href="/blackjack-gratuit" className="text-primary underline">table gratuite</Link>.</>,
             "Un side bet ne change rien à la bonne façon de jouer votre main : suivez le tableau comme d'habitude.",
           ]}
         />

@@ -4,11 +4,13 @@ import Breadcrumb from "@/components/Breadcrumb";
 import TableOfContents from "@/components/TableOfContents";
 import LeadForm from "@/components/LeadForm";
 import FAQSchema from "@/components/FAQSchema";
+import BlackjackGame from "@/components/BlackjackGame";
+import GameSchema from "@/components/GameSchema";
 
 export const metadata: Metadata = {
-  title: "Blackjack Multi-Mains : Jouez Plusieurs Mains Simultanément",
+  title: "Blackjack Multi-Mains Gratuit : Jouez 3 Mains à la Fois",
   description:
-    "Guide complet du blackjack multi-mains : règles, stratégie, avantages et conseils pour jouer plusieurs mains en même temps et maximiser votre expérience.",
+    "Blackjack multi-mains gratuit : jouez jusqu'à trois mains à la fois, sans argent ni inscription. Règles, stratégie et mise à adapter.",
   alternates: { canonical: "/blackjack-multi-mains" },
 };
 
@@ -29,18 +31,26 @@ const faq = [
 
 export default function BlackjackMultiMainsPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10">
+    <div className="max-w-7xl mx-auto px-4 py-5 md:py-8">
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Blackjack en ligne", href: "/blackjack-en-ligne" }, { label: "Blackjack multi-mains" }]} />
 
+      <h1 className="text-2xl md:text-4xl font-bold mb-2 md:mb-3">Blackjack multi-mains : jouez jusqu&apos;à trois mains</h1>
+      <p className="md:text-lg text-text-light mb-4 md:mb-6 max-w-3xl">
+        Posez une mise sur deux ou trois emplacements, puis distribuez. Les jetons sont fictifs, sans inscription.
+      </p>
+      <BlackjackGame />
+      <GameSchema
+        name="Blackjack multi-mains gratuit"
+        url="/blackjack-multi-mains"
+        description="Blackjack gratuit avec des jetons fictifs, jusqu'à trois mains à la fois contre le même croupier."
+      />
+
       <article className="max-w-3xl">
-        <h1 className="text-3xl md:text-4xl font-bold mb-6">
-          Blackjack multi-mains : Jouez plusieurs mains en même temps
-        </h1>
 
         <p className="text-lg text-text-light leading-relaxed mb-8">
           Le blackjack multi-mains permet de jouer plusieurs mains simultanément contre un même
-          croupier. Cette variante dynamique multiplie l&apos;action et peut lisser la variance,
-          mais demande une bonne gestion de bankroll.
+          croupier. Chaque main garde les mêmes chances. En misant autant sur chacune, vous
+          engagez en revanche deux ou trois fois plus d&apos;argent.
         </p>
 
         <TableOfContents items={toc} />
@@ -84,7 +94,7 @@ export default function BlackjackMultiMainsPage() {
               <ul className="space-y-2 text-text-light text-sm">
                 <li>✓ Plus d&apos;action et d&apos;excitation</li>
                 <li>✓ Entraînement accéléré à la stratégie</li>
-                <li>✓ Variance lissée sur le court terme</li>
+                <li>✓ Mise totale répartie sur plusieurs mains</li>
                 <li>✓ Possibilité de varier les mises</li>
                 <li>✓ Idéal pour les joueurs expérimentés</li>
               </ul>

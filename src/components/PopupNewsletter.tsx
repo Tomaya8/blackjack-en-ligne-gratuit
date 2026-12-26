@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { submitLead } from "@/lib/submitLead";
 
 /** Pages où l'on joue : la fenêtre couperait la partie. */
-const PLAY_PAGES = ["/", "/blackjack-gratuit", "/entrainement-blackjack", "/calculateur-blackjack"];
+const PLAY_PAGES = ["/", "/blackjack-gratuit", "/blackjack-multi-mains", "/entrainement-blackjack", "/calculateur-blackjack"];
 
 export default function PopupNewsletter() {
   const playing = PLAY_PAGES.includes(usePathname());

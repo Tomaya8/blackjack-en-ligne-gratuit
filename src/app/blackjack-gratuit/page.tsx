@@ -17,6 +17,7 @@ export const metadata: Metadata = {
 const toc = [
   { id: "sans-argent", label: "Blackjack en ligne sans argent" },
   { id: "defi", label: "Le défi du jour" },
+  { id: "table", label: "Plusieurs mains et paris annexes" },
   { id: "regles-table", label: "Règles de la table" },
   { id: "demo-vs-reel", label: "Jeu gratuit et argent réel" },
   { id: "progresser", label: "Comment progresser" },
@@ -47,7 +48,7 @@ export default function BlackjackGratuitPage() {
       <GameSchema
         name="Blackjack gratuit"
         url="/blackjack-gratuit"
-        description="Jeu de blackjack gratuit avec des jetons fictifs, règles françaises ou américaines, conseils de stratégie et défi du jour."
+        description="Jeu de blackjack gratuit avec des jetons fictifs : une à trois mains, règles françaises ou américaines, conseils de stratégie, statistiques et défi du jour."
       />
 
       <article className="max-w-3xl">
@@ -77,6 +78,17 @@ export default function BlackjackGratuitPage() {
           </p>
         </Section>
 
+        <Section id="table" title="Plusieurs mains et paris annexes">
+          <List
+            items={[
+              <>Misez sur un, deux ou trois emplacements. Vous les jouez l&apos;un après l&apos;autre contre le même croupier : c&apos;est le <Link href="/blackjack-multi-mains" className="text-primary underline">blackjack multi-mains</Link>.</>,
+              <>Activez les paris annexes Paire et 21+3 pour voir ce qu&apos;ils coûtent vraiment. Les gains suivent les barèmes de notre page <Link href="/blackjack-side-bets" className="text-primary underline">side bets</Link>.</>,
+              "Ouvrez le tableau de stratégie pendant la main : la case qui vous concerne est entourée.",
+              "Suivez votre précision, vos gains et vos trophées dans les statistiques. Une partie interrompue reprend où vous l'avez laissée.",
+            ]}
+          />
+        </Section>
+
         <Section id="regles-table" title="Règles de la table">
           <DataTable
             head={["Règle", "Françaises", "Américaines"]}
@@ -86,7 +98,9 @@ export default function BlackjackGratuitPage() {
               ["17 souple", "Le croupier reste", "Le croupier tire"],
               ["Abandon", "Non", "Oui"],
               ["Blackjack payé", "3 pour 2", "3 pour 2"],
-              ["Séparation", "Jusqu'à 4 mains", "Jusqu'à 4 mains"],
+              ["Séparation", "Jusqu'à 4 mains par emplacement", "Jusqu'à 4 mains par emplacement"],
+              ["Emplacements", "1 à 3", "1 à 3"],
+              ["Paris annexes", "Paire et 21+3, au choix", "Paire et 21+3, au choix"],
             ]}
           />
           <p>
