@@ -3,12 +3,12 @@ import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import TableOfContents from "@/components/TableOfContents";
 import FAQSchema from "@/components/FAQSchema";
-import StrategyChart from "@/components/StrategyChart";
+import StrategyTabs from "@/components/StrategyTabs";
 
 export const metadata: Metadata = {
   title: "Tableau Blackjack : Stratégie de Base Complète (PDF gratuit)",
   description:
-    "Tableau blackjack complet : quand tirer, rester, doubler ou séparer selon votre main et la carte du croupier. À consulter en ligne ou à télécharger en PDF.",
+    "Tableau black jack complet pour les règles françaises, classiques et américaines : quand tirer, rester, doubler ou séparer. En ligne et en PDF gratuit.",
   alternates: { canonical: "/strategie-blackjack" },
 };
 
@@ -28,7 +28,7 @@ const faq = [
   { question: "La stratégie de base garantit-elle de gagner ?", answer: "Non, la stratégie de base ne garantit pas de gagner. Elle minimise l'avantage de la maison à environ 0,5%, mais le casino conserve toujours un léger avantage. C'est la stratégie mathématiquement optimale sur le long terme." },
   { question: "Combien de temps faut-il pour mémoriser le tableau de stratégie ?", answer: "En pratiquant régulièrement avec un jeu gratuit, la plupart des joueurs mémorisent la stratégie de base en 2 à 4 semaines. Commencez par les mains dures, puis les mains souples, et enfin les paires." },
   { question: "Le comptage de cartes est-il illégal ?", answer: "Le comptage de cartes n'est pas illégal. C'est une technique mentale, pas de la triche. Cependant, les casinos se réservent le droit de refuser les joueurs qu'ils soupçonnent de compter les cartes. En ligne, le comptage est inefficace car les cartes sont mélangées électroniquement." },
-  { question: "Faut-il prendre l'assurance ?", answer: "Non, jamais. L'assurance est un pari secondaire avec un avantage de la maison d'environ 7,7%. Même quand le croupier montre un As, refuser l'assurance est la décision mathématiquement optimale." },
+  { question: "Faut-il prendre l'assurance ?", answer: "Non, jamais. L'assurance est un pari secondaire avec un avantage de la maison d'environ 7,4%. Même quand le croupier montre un As, refuser l'assurance est la décision mathématiquement optimale." },
 ];
 
 export default function StrategieBlackjackPage() {
@@ -50,26 +50,26 @@ export default function StrategieBlackjackPage() {
         <section id="tableau" className="mb-12">
           <h2 className="text-2xl font-bold mb-4">Tableau blackjack : toutes les décisions</h2>
           <p className="text-text-light leading-relaxed mb-4">
-            Valable pour une partie standard à 4-8 jeux de cartes où le croupier reste sur 17 souple :
+            Choisissez d&apos;abord les règles de votre table. En France, prenez le premier onglet.
           </p>
 
-          <StrategyChart />
-          <div className="flex flex-wrap gap-3 mt-6">
-            <a
-              href="/tableau-blackjack.pdf"
-              download
-              className="bg-accent hover:bg-accent-dark text-card-black font-bold px-5 py-3 rounded-lg transition-colors"
-            >
-              Télécharger le tableau en PDF
-            </a>
+          <StrategyTabs />
+          <div className="flex flex-wrap gap-3 mt-4">
             <Link
-              href="/blackjack-gratuit#jouer"
+              href="/entrainement-blackjack"
               className="border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold px-5 py-3 rounded-lg transition-colors"
             >
-              S&apos;entraîner gratuitement
+              S&apos;entraîner avec le tableau
             </Link>
           </div>
         </section>
+
+        <p className="text-text-light leading-relaxed mb-8">
+          Pages détaillées :{" "}
+          <Link href="/blackjack-europeen" className="text-primary underline">tableau blackjack européen</Link>,{" "}
+          <Link href="/blackjack-americain" className="text-primary underline">tableau blackjack américain</Link> et{" "}
+          <Link href="/calculateur-blackjack" className="text-primary underline">calculateur de probabilités</Link>.
+        </p>
 
         <TableOfContents items={toc} />
 
@@ -101,8 +101,9 @@ export default function StrategieBlackjackPage() {
           </p>
           <ul className="space-y-2 text-text-light">
             <li>• <strong>Total 17 ou plus</strong> — Restez toujours. Le risque de sauter est trop élevé.</li>
-            <li>• <strong>Total 12-16</strong> — Restez si le croupier montre 2-6 (il risque de sauter). Tirez si le croupier montre 7 ou plus.</li>
-            <li>• <strong>Total 11</strong> — Doublez presque toujours. C&apos;est la meilleure situation pour doubler.</li>
+            <li>• <strong>Total 13-16</strong> — Restez si le croupier montre 2-6 (il risque de sauter). Tirez si le croupier montre 7 ou plus.</li>
+            <li>• <strong>Total 12</strong> — Restez contre 4-6, tirez dans les autres cas.</li>
+            <li>• <strong>Total 11</strong> — Doublez contre 2 à 9. Contre 10 et As, cela dépend des règles : voir les onglets du tableau.</li>
             <li>• <strong>Total 10</strong> — Doublez si le croupier montre 2-9.</li>
             <li>• <strong>Total 9</strong> — Doublez si le croupier montre 3-6.</li>
             <li>• <strong>Total 8 ou moins</strong> — Tirez toujours.</li>
@@ -129,8 +130,8 @@ export default function StrategieBlackjackPage() {
             La séparation des paires est souvent la décision la plus complexe. Retenez ces règles essentielles :
           </p>
           <ul className="space-y-2 text-text-light">
-            <li>• <strong>Toujours séparer les As</strong> — Deux mains commençant à 11, c&apos;est idéal.</li>
-            <li>• <strong>Toujours séparer les 8</strong> — Un total de 16 est la pire main au blackjack.</li>
+            <li>• <strong>Séparer les As</strong> — Deux mains commençant à 11, c&apos;est idéal. Seule exception : contre un As sans carte cachée, tirez.</li>
+            <li>• <strong>Séparer les 8</strong> — Un total de 16 est la pire main au blackjack. En règles françaises, tirez toutefois contre 10 et As.</li>
             <li>• <strong>Ne jamais séparer les 10</strong> — Un total de 20 est excellent, ne le cassez pas.</li>
             <li>• <strong>Ne jamais séparer les 5</strong> — Un total de 10 est parfait pour doubler.</li>
           </ul>
@@ -175,7 +176,7 @@ export default function StrategieBlackjackPage() {
         <section id="erreurs" className="mb-12">
           <h2 className="text-2xl font-bold mb-4">Les erreurs les plus courantes</h2>
           <ol className="list-decimal list-inside space-y-3 text-text-light">
-            <li><strong>Prendre l&apos;assurance</strong> — C&apos;est un pari avec 7,7% d&apos;avantage pour la maison.</li>
+            <li><strong>Prendre l&apos;assurance</strong> — C&apos;est un pari avec 7,4% d&apos;avantage pour la maison.</li>
             <li><strong>Rester sur 16 contre un 10</strong> — Tirer est statistiquement meilleur (ou abandonner si possible).</li>
             <li><strong>Ne pas séparer les 8</strong> — 16 est la pire main, deux mains de 8 sont meilleures.</li>
             <li><strong>Jouer au « feeling »</strong> — Les intuitions sont moins efficaces que les mathématiques.</li>

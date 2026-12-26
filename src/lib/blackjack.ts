@@ -1,26 +1,49 @@
+import { chartCode, type RuleSet } from "./charts";
+
 export type Card = { rank: string; suit: "♠" | "♥" | "♦" | "♣" };
-export type Move = "T" | "R" | "D" | "Sp";
+export type Move = "T" | "R" | "D" | "Sp" | "Ab";
+export type GameRules = "fr" | "us";
+
+export const MOVE_LABELS: Record<Move, string> = {
+  T: "Tirer",
+  R: "Rester",
+  D: "Doubler",
+  Sp: "Séparer",
+  Ab: "Abandonner",
+};
 
 const RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "V", "D", "R"];
 const SUITS: Card["suit"][] = ["♠", "♥", "♦", "♣"];
 const DECKS = 6;
+const MAX_HANDS = 4;
 
-function randomInt(max: number): number {
-  const limit = Math.floor(0x100000000 / max) * max;
+type Random = () => number;
+
+function secureRandom(): number {
   const buffer = new Uint32Array(1);
-  do {
-    crypto.getRandomValues(buffer);
-  } while (buffer[0] >= limit);
-  return buffer[0] % max;
+  crypto.getRandomValues(buffer);
+  return buffer[0] / 0x100000000;
 }
 
-export function createShoe(): Card[] {
+/** Générateur déterministe : la même date donne le même sabot à tout le monde. */
+export function seededRandom(seed: string): Random {
+  let state = 2166136261;
+  for (const char of seed) state = Math.imul(state ^ char.charCodeAt(0), 16777619);
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 0x100000000;
+  };
+}
+
+export function createShoe(random: Random = secureRandom): Card[] {
   const shoe: Card[] = [];
   for (let d = 0; d < DECKS; d++) {
     for (const suit of SUITS) for (const rank of RANKS) shoe.push({ rank, suit });
   }
   for (let i = shoe.length - 1; i > 0; i--) {
-    const j = randomInt(i + 1);
+    const j = Math.floor(random() * (i + 1));
     [shoe[i], shoe[j]] = [shoe[j], shoe[i]];
   }
   return shoe;
@@ -45,48 +68,152 @@ export function isBlackjack(cards: Card[]): boolean {
   return cards.length === 2 && handTotal(cards).total === 21;
 }
 
-export function isPair(cards: Card[]): boolean {
-  return cards.length === 2 && cardValue(cards[0]) === cardValue(cards[1]);
+export type Hand = {
+  cards: Card[];
+  bet: number;
+  done: boolean;
+  /** Main issue d'une séparation : 21 en deux cartes n'y est pas un blackjack. */
+  fromSplit: boolean;
+  surrendered?: boolean;
+  /** Montant rendu au joueur, mise comprise. */
+  payout?: number;
+  result?: string;
+};
+
+export type Round = {
+  rules: GameRules;
+  dealer: Card[];
+  hands: Hand[];
+  active: number;
+  phase: "insurance" | "play" | "over";
+  insurance: number;
+  insurancePayout: number;
+};
+
+export function available(round: Round, chips: number): Record<Move, boolean> {
+  const hand = round.hands[round.active];
+  const play = round.phase === "play" && !!hand;
+  const firstMove = play && hand.cards.length === 2;
+  const canPay = play && chips >= hand.bet;
+  return {
+    T: play,
+    R: play,
+    D: firstMove && canPay,
+    Sp:
+      firstMove &&
+      canPay &&
+      round.hands.length < MAX_HANDS &&
+      cardValue(hand.cards[0]) === cardValue(hand.cards[1]),
+    Ab: firstMove && round.rules === "us" && !hand.fromSplit,
+  };
 }
 
-// Stratégie de base : 4 à 8 jeux, le croupier reste sur 17 souple, double après séparation autorisé.
-export function basicStrategy(
-  cards: Card[],
-  dealerCard: Card,
-  can: { double: boolean; split: boolean },
-): Move {
-  const dealer = cardValue(dealerCard);
-  const { total, soft } = handTotal(cards);
-  const between = (min: number, max: number) => dealer >= min && dealer <= max;
-  const doubleOr = (fallback: Move): Move => (can.double ? "D" : fallback);
+export function advise(round: Round, chips: number): Move {
+  const hand = round.hands[round.active];
+  const can = available(round, chips);
+  const up = cardValue(round.dealer[0]);
+  const { total, soft } = handTotal(hand.cards);
+  const code = chartCode(round.rules, { total, soft, pair: can.Sp ? cardValue(hand.cards[0]) : undefined }, up);
+  if (code === "D") return can.D ? "D" : "T";
+  if (code === "Dr") return can.D ? "D" : "R";
+  if (code === "Ab") return can.Ab ? "Ab" : "T";
+  if (code === "Ar") return can.Ab ? "Ab" : "R";
+  return code;
+}
 
-  if (can.split && isPair(cards)) {
-    const value = cardValue(cards[0]);
-    if (value === 11 || value === 8) return "Sp";
-    if (value === 9 && (between(2, 6) || between(8, 9))) return "Sp";
-    if (value === 7 && between(2, 7)) return "Sp";
-    if (value === 6 && between(2, 6)) return "Sp";
-    if (value === 4 && between(5, 6)) return "Sp";
-    if ((value === 2 || value === 3) && between(2, 7)) return "Sp";
-  }
-
-  if (soft) {
-    if (total >= 19) return "R";
-    if (total === 18) {
-      if (between(3, 6)) return doubleOr("R");
-      return dealer <= 8 ? "R" : "T";
+function finish(round: Round, draw: () => Card): Round {
+  const dealer = [...round.dealer];
+  const waiting = round.hands.filter((hand) => !hand.surrendered && handTotal(hand.cards).total <= 21);
+  const natural = (hand: Hand) => !hand.fromSplit && isBlackjack(hand.cards);
+  const up = cardValue(dealer[0]);
+  // Avec un blackjack du joueur, le croupier ne montre sa 2e carte que s'il peut l'égaler.
+  const needsSecond = round.insurance > 0 || waiting.some((hand) => !natural(hand) || up >= 10);
+  if (dealer.length === 1 && needsSecond) dealer.push(draw());
+  if (waiting.some((hand) => !natural(hand))) {
+    for (;;) {
+      const { total, soft } = handTotal(dealer);
+      if (total > 17 || (total === 17 && !(soft && round.rules === "us"))) break;
+      dealer.push(draw());
     }
-    if (total === 17 && between(3, 6)) return doubleOr("T");
-    if ((total === 15 || total === 16) && between(4, 6)) return doubleOr("T");
-    if ((total === 13 || total === 14) && between(5, 6)) return doubleOr("T");
-    return "T";
   }
 
-  if (total >= 17) return "R";
-  if (total >= 13) return between(2, 6) ? "R" : "T";
-  if (total === 12) return between(4, 6) ? "R" : "T";
-  if (total === 11) return dealer <= 10 ? doubleOr("T") : "T";
-  if (total === 10) return dealer <= 9 ? doubleOr("T") : "T";
-  if (total === 9) return between(3, 6) ? doubleOr("T") : "T";
-  return "T";
+  const dealerTotal = handTotal(dealer).total;
+  const dealerBlackjack = isBlackjack(dealer);
+  const hands = round.hands.map((hand): Hand => {
+    const { total } = handTotal(hand.cards);
+    const settle = (payout: number, result: string) => ({ ...hand, done: true, payout, result });
+    if (hand.surrendered) return settle(hand.bet / 2, "Abandon");
+    if (total > 21) return settle(0, "Sauté");
+    if (natural(hand)) return dealerBlackjack ? settle(hand.bet, "Égalité") : settle(hand.bet * 2.5, "Blackjack !");
+    if (dealerBlackjack) return settle(0, "Blackjack du croupier");
+    if (dealerTotal > 21 || total > dealerTotal) return settle(hand.bet * 2, "Gagné");
+    if (total === dealerTotal) return settle(hand.bet, "Égalité");
+    return settle(0, "Perdu");
+  });
+  return {
+    ...round,
+    dealer,
+    hands,
+    phase: "over",
+    insurancePayout: dealerBlackjack ? round.insurance * 3 : 0,
+  };
+}
+
+function afterInsurance(round: Round, draw: () => Card): Round {
+  const peeked = round.rules === "us" && isBlackjack(round.dealer);
+  if (peeked || round.hands[0].done) return finish(round, draw);
+  return { ...round, phase: "play" };
+}
+
+export function startRound(rules: GameRules, bet: number, draw: () => Card): Round {
+  const cards = [draw()];
+  const dealer = [draw()];
+  cards.push(draw());
+  if (rules === "us") dealer.push(draw());
+  const round: Round = {
+    rules,
+    dealer,
+    hands: [{ cards, bet, done: isBlackjack(cards), fromSplit: false }],
+    active: 0,
+    phase: "insurance",
+    insurance: 0,
+    insurancePayout: 0,
+  };
+  return dealer[0].rank === "A" ? round : afterInsurance(round, draw);
+}
+
+export function decideInsurance(round: Round, take: boolean, draw: () => Card): Round {
+  return afterInsurance({ ...round, insurance: take ? round.hands[0].bet / 2 : 0 }, draw);
+}
+
+/** Joue un coup. `cost` est la mise supplémentaire à retirer des jetons. */
+export function act(round: Round, move: Move, draw: () => Card): { round: Round; cost: number } {
+  const hands = [...round.hands];
+  const hand = hands[round.active];
+  let cost = 0;
+  if (move === "R") {
+    hands[round.active] = { ...hand, done: true };
+  } else if (move === "Ab") {
+    hands[round.active] = { ...hand, done: true, surrendered: true };
+  } else if (move === "Sp") {
+    cost = hand.bet;
+    const aces = hand.cards[0].rank === "A";
+    const pair = hand.cards.map((card): Hand => {
+      const cards = [card, draw()];
+      return { cards, bet: hand.bet, done: aces || handTotal(cards).total === 21, fromSplit: true };
+    });
+    hands.splice(round.active, 1, ...pair);
+  } else {
+    const cards = [...hand.cards, draw()];
+    if (move === "D") cost = hand.bet;
+    hands[round.active] = {
+      ...hand,
+      cards,
+      bet: hand.bet + cost,
+      done: move === "D" || handTotal(cards).total >= 21,
+    };
+  }
+  const next = { ...round, hands };
+  const active = hands.findIndex((h) => !h.done);
+  return { round: active === -1 ? finish(next, draw) : { ...next, active }, cost };
 }

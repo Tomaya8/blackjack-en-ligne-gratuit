@@ -198,7 +198,7 @@ export default function AvantageMaisonPage() {
             <li><strong>Choisissez les bonnes tables</strong> — Blackjack payé 3:2, croupier reste sur soft 17 (S17), doublement après séparation autorisé (DAS).</li>
             <li><strong>Préférez moins de jeux de cartes</strong> — Un sabot de 1 ou 2 jeux est meilleur que 6 ou 8 jeux.</li>
             <li><strong>Cherchez l&apos;option d&apos;abandon</strong> — Le late surrender réduit l&apos;avantage d&apos;environ 0,08%.</li>
-            <li><strong>Refusez toujours l&apos;assurance</strong> — Ce pari secondaire a un avantage de 7,7% pour la maison.</li>
+            <li><strong>Refusez toujours l&apos;assurance</strong> — Ce pari secondaire a un avantage de 7,4% pour la maison.</li>
             <li><strong>Évitez les paris annexes</strong> — Perfect Pairs, 21+3, etc. ont des avantages de 2-10% pour la maison.</li>
           </ol>
           <p className="text-text-light leading-relaxed">
@@ -235,7 +235,7 @@ export default function AvantageMaisonPage() {
           </p>
         </section>
 
-        <LeadForm variant="banner" title="Optimisez vos chances" description="Recevez notre guide complet de la stratégie de base et des meilleures règles de table en PDF gratuit" />
+        <LeadForm variant="banner" />
 
         <section>
           <FAQSchema items={faq} />

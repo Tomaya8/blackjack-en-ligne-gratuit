@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const errors = [
   { title: "Ne pas utiliser la stratégie de base", desc: "Jouer « au feeling » augmente l'avantage de la maison de 0,5% à 2-5%. La stratégie de base est fondée sur des millions de simulations mathématiques. L'ignorer, c'est brûler de l'argent.", fix: "Imprimez le tableau de stratégie et gardez-le à côté de vous pendant vos sessions en ligne." },
-  { title: "Prendre l'assurance", desc: "L'assurance est un pari secondaire avec un avantage de la maison de 7,7%. Même quand le croupier montre un As, les mathématiques disent clairement : refusez.", fix: "Ne prenez jamais l'assurance. Jamais. C'est l'une des rares règles absolues au blackjack." },
+  { title: "Prendre l'assurance", desc: "L'assurance est un pari secondaire avec un avantage de la maison de 7,4%. Même quand le croupier montre un As, les mathématiques disent clairement : refusez.", fix: "Ne prenez jamais l'assurance. Jamais. C'est l'une des rares règles absolues au blackjack." },
   { title: "Ne pas séparer les 8", desc: "Un total de 16 est la pire main au blackjack (trop élevée pour tirer confortablement, trop basse pour rester). Deux mains de 8 valent bien mieux.", fix: "Séparez toujours les 8. Et toujours les As. Ce sont les deux séparations les plus importantes." },
   { title: "Séparer les 10", desc: "Un total de 20 est une main excellente. La séparer pour espérer deux mains de 20 est statistiquement perdant car vous échangez une quasi-certitude contre de l'incertitude.", fix: "Ne séparez jamais les 10, même quand le croupier montre un 5 ou un 6. Restez à 20." },
   { title: "Chercher à atteindre 21", desc: "L'objectif n'est pas d'avoir 21 mais de battre le croupier. Tirer à 15 quand le croupier montre un 6 est une erreur classique — le croupier a ~42% de chances de sauter.", fix: "Restez quand le croupier montre 2-6 (sauf avec des totaux très bas). Le croupier fera le travail pour vous." },
@@ -87,7 +87,7 @@ export default function ErreursBlackjackPage() {
           </ul>
         </div>
 
-        <LeadForm variant="banner" title="Checklist des erreurs à éviter" description="Téléchargez notre aide-mémoire des 10 erreurs en PDF" />
+        <LeadForm variant="banner" />
 
         <FAQSchema items={faq} />
       </article>

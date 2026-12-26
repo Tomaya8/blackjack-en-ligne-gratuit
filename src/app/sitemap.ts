@@ -10,6 +10,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/blackjack-gratuit", priority: 0.9, changeFrequency: "monthly" as const },
     { url: "/regles-blackjack", priority: 0.9, changeFrequency: "monthly" as const },
     { url: "/strategie-blackjack", priority: 0.9, changeFrequency: "monthly" as const },
+    // Outils et guides
+    { url: "/entrainement-blackjack", priority: 0.9, changeFrequency: "monthly" as const },
+    { url: "/calculateur-blackjack", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/valeur-cartes-blackjack", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/assurance-blackjack", priority: 0.7, changeFrequency: "monthly" as const },
+    { url: "/blackjack-side-bets", priority: 0.7, changeFrequency: "monthly" as const },
+    { url: "/jeu-21-cartes", priority: 0.7, changeFrequency: "monthly" as const },
+    { url: "/croupier-blackjack", priority: 0.7, changeFrequency: "monthly" as const },
+    { url: "/maxi-black-jack-fdj", priority: 0.8, changeFrequency: "monthly" as const },
     // Variants
     { url: "/blackjack-europeen", priority: 0.8, changeFrequency: "monthly" as const },
     { url: "/blackjack-americain", priority: 0.8, changeFrequency: "monthly" as const },
@@ -28,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/blog/quand-separer-paires-blackjack", priority: 0.7, changeFrequency: "monthly" as const },
     { url: "/blog/comptage-cartes-guide", priority: 0.7, changeFrequency: "monthly" as const },
     { url: "/blog/gestion-bankroll-blackjack", priority: 0.7, changeFrequency: "monthly" as const },
+    { url: "/blog/las-vegas-21-histoire-vraie", priority: 0.7, changeFrequency: "monthly" as const },
     // Guides débutants
     { url: "/blog/erreurs-frequentes-blackjack", priority: 0.7, changeFrequency: "monthly" as const },
     { url: "/blog/debuter-blackjack-en-ligne", priority: 0.7, changeFrequency: "monthly" as const },

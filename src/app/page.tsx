@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import LeadForm from "@/components/LeadForm";
 import FAQSchema from "@/components/FAQSchema";
+import BlackjackGame from "@/components/BlackjackGame";
 import TopBlackjackCasinos from "@/components/TopBlackjackCasinos";
 
 const variants = [
@@ -17,17 +18,29 @@ const strategies = [
   { icon: "💰", title: "Gestion de bankroll", desc: "Comment gérer votre capital pour jouer plus longtemps et plus sereinement." },
 ];
 
+const guides = [
+  { href: "/entrainement-blackjack", title: "S'entraîner", desc: "20 mains, une correction après chaque décision." },
+  { href: "/strategie-blackjack", title: "Tableau blackjack", desc: "Règles françaises, classiques et américaines, avec PDF." },
+  { href: "/calculateur-blackjack", title: "Calculateur", desc: "La meilleure décision et vos chances pour chaque main." },
+  { href: "/regles-blackjack", title: "Règles du blackjack", desc: "Comment jouer, avec les règles des casinos français." },
+  { href: "/valeur-cartes-blackjack", title: "Valeur des cartes", desc: "L'As, les figures et les mains souples." },
+  { href: "/blackjack-side-bets", title: "Side bets", desc: "21+3 et paire parfaite : gains et probabilités." },
+  { href: "/assurance-blackjack", title: "Assurance", desc: "Pourquoi il vaut mieux la refuser." },
+  { href: "/jeu-21-cartes", title: "Le 21 entre amis", desc: "Jouer à la maison avec un simple jeu de cartes." },
+  { href: "/maxi-black-jack-fdj", title: "Maxi Black Jack FDJ", desc: "Règles, lots et chances de gagner du ticket." },
+];
+
 const recentArticles = [
+  { href: "/blog/las-vegas-21-histoire-vraie", title: "Las Vegas 21 : la vraie histoire derrière le film", date: "2026-12-26", image: "/images/blog/comptage-cartes.jpg" },
   { href: "/blog/comment-gagner-au-blackjack", title: "Comment gagner au blackjack : mythe ou réalité ?", date: "2026-03-20", image: "/images/blog/gagner-blackjack.jpg" },
   { href: "/blog/quand-doubler-blackjack", title: "Quand doubler au blackjack : guide stratégique", date: "2026-03-18", image: "/images/blog/quand-doubler.jpg" },
   { href: "/blog/erreurs-frequentes-blackjack", title: "Les 10 erreurs les plus fréquentes au blackjack", date: "2026-03-15", image: "/images/blog/erreurs-blackjack.jpg" },
   { href: "/blog/probabilites-blackjack-guide", title: "Les probabilités au blackjack : les maths du jeu", date: "2026-03-09", image: "/images/blog/probabilites.jpg" },
   { href: "/blog/psychologie-joueur-blackjack", title: "La psychologie du joueur de blackjack", date: "2026-03-04", image: "/images/blog/psychologie-joueur.jpg" },
-  { href: "/blog/biais-cognitifs-jeu", title: "Les biais cognitifs : les pièges de votre cerveau", date: "2026-02-22", image: "/images/blog/biais-cognitifs.jpg" },
 ];
 
 const faqItems = [
-  { question: "Peut-on jouer au blackjack en ligne gratuitement ?", answer: "Oui, de nombreuses plateformes proposent des versions démo gratuites qui permettent de s'entraîner sans risquer d'argent réel. C'est idéal pour apprendre les règles et tester des stratégies." },
+  { question: "Peut-on jouer au blackjack en ligne gratuitement ?", answer: "Oui. La table en haut de cette page fonctionne sans compte, sans téléchargement et sans argent réel, sur ordinateur et sur mobile." },
   { question: "Quelle est la meilleure stratégie au blackjack ?", answer: "La stratégie de base, fondée sur des calculs mathématiques, est la méthode la plus efficace. Elle indique la meilleure action (tirer, rester, doubler, séparer) selon votre main et la carte visible du croupier." },
   { question: "Le blackjack en ligne est-il truqué ?", answer: "Les casinos en ligne régulés utilisent des générateurs de nombres aléatoires (RNG) certifiés par des organismes indépendants. Choisissez toujours des plateformes licenciées pour garantir l'équité du jeu." },
   { question: "Quelle est la différence entre le blackjack européen et américain ?", answer: "La différence principale est que dans le blackjack américain, le croupier reçoit deux cartes (une face cachée), tandis qu'en version européenne, il ne reçoit sa seconde carte qu'après que les joueurs ont joué." },
@@ -38,7 +51,7 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative text-white py-16 md:py-24 overflow-hidden">
+      <section className="relative text-white py-10 md:py-14 overflow-hidden">
         <Image
           src="/images/hero-blackjack.jpg"
           alt="Table de blackjack"
@@ -51,15 +64,15 @@ export default function HomePage() {
         <div className="relative max-w-7xl mx-auto px-4">
           <div className="max-w-3xl">
             <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-6">
-              Blackjack en ligne gratuit : Guide complet pour apprendre et jouer
+              Blackjack en ligne gratuit : jouez tout de suite, sans inscription
             </h1>
             <p className="text-lg md:text-xl opacity-90 mb-8 leading-relaxed">
-              Découvrez les règles, les stratégies et les variantes du blackjack.
-              Notre guide expert vous accompagne de vos premiers pas jusqu&apos;à la maîtrise complète du jeu.
+              Une table gratuite, un défi chaque jour et les outils pour apprendre : tableau de stratégie,
+              entraînement et calculateur.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link
-                href="/blackjack-gratuit#jouer"
+                href="#jouer"
                 className="bg-accent hover:bg-accent-dark text-card-black font-bold px-6 py-3 rounded-lg transition-colors"
               >
                 Jouer gratuitement
@@ -73,81 +86,29 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Lead capture above the fold */}
-          <div className="mt-10 max-w-2xl">
-            <LeadForm
-              variant="banner"
-              title="Recevez notre guide stratégie en PDF"
-              description="Tableau de stratégie optimale + astuces exclusives"
-            />
-          </div>
         </div>
       </section>
 
-      {/* Introduction */}
-      <section className="max-w-7xl mx-auto px-4 py-16">
-        <div className="max-w-3xl">
-          <h2 className="text-2xl md:text-3xl font-bold mb-6">
-            Qu&apos;est-ce que le blackjack en ligne ?
-          </h2>
-          <p className="text-text-light leading-relaxed mb-4">
-            Le blackjack est le jeu de cartes de casino le plus populaire au monde. Contrairement à la
-            plupart des jeux de hasard, le blackjack offre aux joueurs la possibilité d&apos;influencer
-            le résultat grâce à leurs décisions stratégiques. L&apos;objectif est simple : obtenir une
-            main dont la valeur se rapproche le plus possible de 21 sans la dépasser, tout en battant
-            le croupier.
-          </p>
-          <p className="text-text-light leading-relaxed mb-4">
-            Le blackjack en ligne permet de profiter de ce jeu passionnant depuis chez soi, avec
-            l&apos;avantage de pouvoir s&apos;entraîner gratuitement. Les versions démo sont idéales
-            pour apprendre les règles, tester des stratégies et comprendre les probabilités sans
-            aucun risque financier.
-          </p>
-          <p className="text-text-light leading-relaxed">
-            Sur ce site, nous vous proposons un guide complet, basé sur les mathématiques et les
-            probabilités, pour vous aider à comprendre et maîtriser le blackjack. Certaines pages
-            contiennent des liens affiliés, signalés comme tels.
-          </p>
-        </div>
+      {/* Jeu */}
+      <section className="max-w-7xl mx-auto px-4 pt-12">
+        <BlackjackGame />
       </section>
 
-      {/* Jouer gratuitement */}
+      {/* Outils et guides */}
       <section className="bg-gray-50 py-16">
         <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-2xl md:text-3xl font-bold mb-6">
-            Jouer au blackjack gratuitement
-          </h2>
-          <div className="max-w-3xl">
-            <p className="text-text-light leading-relaxed mb-4">
-              Le blackjack gratuit est le meilleur moyen d&apos;apprendre sans risque. Les versions
-              démo utilisent les mêmes règles et probabilités que le jeu en argent réel, ce qui en
-              fait un outil d&apos;apprentissage parfait.
-            </p>
-            <div className="grid sm:grid-cols-3 gap-4 mt-6">
-              <div className="bg-white p-4 rounded-lg border border-gray-200">
-                <div className="text-2xl mb-2">🎓</div>
-                <h3 className="font-bold mb-1">Apprendre</h3>
-                <p className="text-sm text-text-light">Maîtrisez les règles à votre rythme</p>
-              </div>
-              <div className="bg-white p-4 rounded-lg border border-gray-200">
-                <div className="text-2xl mb-2">🧪</div>
-                <h3 className="font-bold mb-1">Tester</h3>
-                <p className="text-sm text-text-light">Expérimentez différentes stratégies</p>
-              </div>
-              <div className="bg-white p-4 rounded-lg border border-gray-200">
-                <div className="text-2xl mb-2">🔒</div>
-                <h3 className="font-bold mb-1">Sans risque</h3>
-                <p className="text-sm text-text-light">Aucun argent réel en jeu</p>
-              </div>
-            </div>
-            <div className="mt-6">
+          <h2 className="text-2xl md:text-3xl font-bold mb-8">Apprendre et progresser</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {guides.map((guide) => (
               <Link
-                href="/blackjack-gratuit"
-                className="text-primary font-semibold hover:text-accent transition-colors"
+                key={guide.href}
+                href={guide.href}
+                className="group bg-white border border-gray-200 rounded-xl p-5 hover:border-accent transition-colors"
               >
-                Jouer au blackjack gratuit →
+                <h3 className="font-bold mb-1 group-hover:text-accent-dark">{guide.title}</h3>
+                <p className="text-sm text-text-light">{guide.desc}</p>
               </Link>
-            </div>
+            ))}
           </div>
         </div>
       </section>

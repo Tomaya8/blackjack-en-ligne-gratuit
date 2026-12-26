@@ -7,9 +7,9 @@ import LeadForm from "@/components/LeadForm";
 import FAQSchema from "@/components/FAQSchema";
 
 export const metadata: Metadata = {
-  title: "Les Probabilités au Blackjack : Comprendre les Maths du Jeu",
+  title: "Probabilité au Blackjack : Tableaux et Calculs (Proba BJ)",
   description:
-    "Découvrez toutes les probabilités au blackjack : chances d'obtenir un blackjack naturel (4,8%), risque de bust, probabilités du croupier et valeurs espérées de chaque décision.",
+    "Découvrez toutes les probabilités au blackjack : chances de blackjack (4,8 %), risque de sauter, résultats du croupier et gain moyen de chaque décision.",
   alternates: { canonical: "/blog/probabilites-blackjack-guide" },
 };
 
@@ -25,7 +25,7 @@ const toc = [
 const faq = [
   {
     question: "Quelle est la probabilité d'obtenir un blackjack naturel ?",
-    answer: "La probabilité d'obtenir un blackjack naturel (un As + une carte valant 10) est d'environ 4,83% avec un seul jeu de 52 cartes. Ce pourcentage varie légèrement avec le nombre de jeux utilisés : environ 4,75% avec 6 jeux et 4,77% avec 8 jeux.",
+    answer: "La probabilité d'obtenir un blackjack naturel (un As + une carte valant 10) est d'environ 4,83% avec un seul jeu de 52 cartes. Ce pourcentage varie légèrement avec le nombre de jeux utilisés : environ 4,75% avec 6 ou 8 jeux.",
   },
   {
     question: "Quel est le risque de bust si je tire à 16 ?",
@@ -54,7 +54,7 @@ export default function ProbabilitesBlackjackPage() {
         </div>
 
         <h1 className="text-3xl md:text-4xl font-bold mb-6">
-          Les probabilités au blackjack : comprendre les maths du jeu
+          Probabilités au blackjack : les tableaux et les calculs
         </h1>
 
         <div className="relative h-64 md:h-80 rounded-xl overflow-hidden mb-8">
@@ -62,11 +62,15 @@ export default function ProbabilitesBlackjackPage() {
         </div>
 
         <p className="text-lg text-text-light leading-relaxed mb-8">
-          Le blackjack est le seul jeu de casino où les mathématiques peuvent réellement guider vos
+          Le blackjack est un jeu de casino où les mathématiques peuvent guider vos
           décisions. Contrairement à la roulette ou aux machines à sous, chaque choix que vous faites
           a un impact mesurable sur vos chances de gagner. Dans ce guide, nous allons décortiquer
           toutes les probabilités essentielles que chaque joueur devrait connaître.
         </p>
+
+        <Link href="/calculateur-blackjack" className="inline-block bg-accent hover:bg-accent-dark text-card-black font-bold px-5 py-3 rounded-lg transition-colors mb-4">
+          Calculer la probabilité de votre main
+        </Link>
 
         <TableOfContents items={toc} />
 
@@ -97,7 +101,7 @@ export default function ProbabilitesBlackjackPage() {
                 <tr><td className="px-4 py-3 font-medium">1 jeu</td><td className="px-4 py-3 text-primary font-bold">4,83%</td><td className="px-4 py-3 text-text-light">1 sur 20,7</td></tr>
                 <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">2 jeux</td><td className="px-4 py-3 text-primary font-bold">4,78%</td><td className="px-4 py-3 text-text-light">1 sur 20,9</td></tr>
                 <tr><td className="px-4 py-3 font-medium">6 jeux</td><td className="px-4 py-3 text-primary font-bold">4,75%</td><td className="px-4 py-3 text-text-light">1 sur 21,1</td></tr>
-                <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">8 jeux</td><td className="px-4 py-3 text-primary font-bold">4,74%</td><td className="px-4 py-3 text-text-light">1 sur 21,1</td></tr>
+                <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">8 jeux</td><td className="px-4 py-3 text-primary font-bold">4,75%</td><td className="px-4 py-3 text-text-light">1 sur 21,1</td></tr>
               </tbody>
             </table>
           </div>
@@ -128,8 +132,8 @@ export default function ProbabilitesBlackjackPage() {
                 <tr><td className="px-4 py-3 font-medium">11 ou moins</td><td className="px-4 py-3 text-primary font-bold">0%</td><td className="px-4 py-3 text-text-light">Aucun risque, tirez toujours</td></tr>
                 <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">12</td><td className="px-4 py-3 text-accent-dark font-bold">31%</td><td className="px-4 py-3 text-text-light">Risque modéré</td></tr>
                 <tr><td className="px-4 py-3 font-medium">13</td><td className="px-4 py-3 text-accent-dark font-bold">39%</td><td className="px-4 py-3 text-text-light">Risque significatif</td></tr>
-                <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">14</td><td className="px-4 py-3 text-accent-dark font-bold">56%</td><td className="px-4 py-3 text-text-light">Plus d&apos;une chance sur deux</td></tr>
-                <tr><td className="px-4 py-3 font-medium">15</td><td className="px-4 py-3 text-card-red font-bold">58%</td><td className="px-4 py-3 text-text-light">Risque élevé</td></tr>
+                <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">14</td><td className="px-4 py-3 text-accent-dark font-bold">46%</td><td className="px-4 py-3 text-text-light">Presque une chance sur deux</td></tr>
+                <tr><td className="px-4 py-3 font-medium">15</td><td className="px-4 py-3 text-card-red font-bold">54%</td><td className="px-4 py-3 text-text-light">Risque élevé</td></tr>
                 <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">16</td><td className="px-4 py-3 text-card-red font-bold">62%</td><td className="px-4 py-3 text-text-light">La main la plus délicate</td></tr>
                 <tr><td className="px-4 py-3 font-medium">17</td><td className="px-4 py-3 text-card-red font-bold">69%</td><td className="px-4 py-3 text-text-light">Restez presque toujours</td></tr>
                 <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">18</td><td className="px-4 py-3 text-card-red font-bold">77%</td><td className="px-4 py-3 text-text-light">Restez toujours</td></tr>
@@ -152,7 +156,7 @@ export default function ProbabilitesBlackjackPage() {
             La carte visible du croupier est votre meilleure source d&apos;information. Elle détermine
             en grande partie la probabilité que le croupier dépasse 21. Le croupier doit tirer
             obligatoirement jusqu&apos;à obtenir au moins 17, ce qui crée des situations très
-            différentes selon sa carte de départ.
+            différentes selon sa carte de départ. Les chiffres valent pour les règles françaises, où il reste sur 17.
           </p>
           <div className="overflow-x-auto mb-4">
             <table className="w-full text-sm border border-gray-200 rounded-lg overflow-hidden">
@@ -164,24 +168,24 @@ export default function ProbabilitesBlackjackPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
-                <tr><td className="px-4 py-3 font-medium">2</td><td className="px-4 py-3 text-accent-dark font-bold">35,3%</td><td className="px-4 py-3 text-text-light">Carte faible</td></tr>
-                <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">3</td><td className="px-4 py-3 text-accent-dark font-bold">37,6%</td><td className="px-4 py-3 text-text-light">Carte faible</td></tr>
-                <tr><td className="px-4 py-3 font-medium">4</td><td className="px-4 py-3 text-primary font-bold">40,3%</td><td className="px-4 py-3 text-text-light">Carte très faible</td></tr>
-                <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">5</td><td className="px-4 py-3 text-primary font-bold">42,9%</td><td className="px-4 py-3 text-text-light">Carte la plus faible</td></tr>
-                <tr><td className="px-4 py-3 font-medium">6</td><td className="px-4 py-3 text-primary font-bold">42,1%</td><td className="px-4 py-3 text-text-light">Carte très faible</td></tr>
+                <tr><td className="px-4 py-3 font-medium">2</td><td className="px-4 py-3 text-accent-dark font-bold">35,4%</td><td className="px-4 py-3 text-text-light">Carte faible</td></tr>
+                <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">3</td><td className="px-4 py-3 text-accent-dark font-bold">37,4%</td><td className="px-4 py-3 text-text-light">Carte faible</td></tr>
+                <tr><td className="px-4 py-3 font-medium">4</td><td className="px-4 py-3 text-primary font-bold">39,4%</td><td className="px-4 py-3 text-text-light">Carte très faible</td></tr>
+                <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">5</td><td className="px-4 py-3 text-primary font-bold">41,6%</td><td className="px-4 py-3 text-text-light">Carte très faible</td></tr>
+                <tr><td className="px-4 py-3 font-medium">6</td><td className="px-4 py-3 text-primary font-bold">42,3%</td><td className="px-4 py-3 text-text-light">Carte la plus faible</td></tr>
                 <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">7</td><td className="px-4 py-3 text-accent-dark font-bold">26,2%</td><td className="px-4 py-3 text-text-light">Carte neutre</td></tr>
-                <tr><td className="px-4 py-3 font-medium">8</td><td className="px-4 py-3 text-accent-dark font-bold">24,4%</td><td className="px-4 py-3 text-text-light">Carte neutre</td></tr>
-                <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">9</td><td className="px-4 py-3 text-accent-dark font-bold">23,3%</td><td className="px-4 py-3 text-text-light">Carte forte</td></tr>
-                <tr><td className="px-4 py-3 font-medium">10/Figure</td><td className="px-4 py-3 text-card-red font-bold">21,4%</td><td className="px-4 py-3 text-text-light">Carte forte</td></tr>
-                <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">As</td><td className="px-4 py-3 text-card-red font-bold">11,7%</td><td className="px-4 py-3 text-text-light">Carte la plus forte</td></tr>
+                <tr><td className="px-4 py-3 font-medium">8</td><td className="px-4 py-3 text-accent-dark font-bold">24,5%</td><td className="px-4 py-3 text-text-light">Carte neutre</td></tr>
+                <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">9</td><td className="px-4 py-3 text-accent-dark font-bold">22,8%</td><td className="px-4 py-3 text-text-light">Carte forte</td></tr>
+                <tr><td className="px-4 py-3 font-medium">10/Figure</td><td className="px-4 py-3 text-card-red font-bold">21,2%</td><td className="px-4 py-3 text-text-light">Carte forte</td></tr>
+                <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">As</td><td className="px-4 py-3 text-card-red font-bold">11,5%</td><td className="px-4 py-3 text-text-light">Carte la plus forte</td></tr>
               </tbody>
             </table>
           </div>
           <p className="text-text-light leading-relaxed">
             On observe un schéma clair : les cartes 4, 5 et 6 donnent au croupier la plus haute
-            probabilité de bust (plus de 40%). C&apos;est la raison pour laquelle la stratégie de base
+            probabilité de bust (environ 40%). C&apos;est la raison pour laquelle la stratégie de base
             vous recommande de rester sur des totaux plus faibles (comme 12) lorsque le croupier
-            montre ces cartes. À l&apos;inverse, face à un As, le croupier ne bust que dans 11,7% des
+            montre ces cartes. À l&apos;inverse, face à un As, le croupier ne bust que dans 11,5% des
             cas, ce qui rend votre situation beaucoup plus délicate.
           </p>
         </section>
@@ -198,8 +202,8 @@ export default function ProbabilitesBlackjackPage() {
           </p>
           <p className="text-text-light leading-relaxed mb-4">
             Par exemple, considérons un total de 11 face à un 6 du croupier. Si vous tirez simplement,
-            votre valeur espérée est d&apos;environ +0,24 (vous gagnez en moyenne 24 centimes par euro
-            misé). Mais si vous doublez, votre EV monte à environ +0,39, car vous misez le double dans
+            votre valeur espérée est d&apos;environ +0,33 (vous gagnez en moyenne 33 centimes par euro
+            misé). Mais si vous doublez, votre EV monte à environ +0,67, car vous misez le double dans
             une situation favorable. C&apos;est pourquoi la stratégie de base recommande de doubler ici.
           </p>
           <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 text-sm mb-4">
@@ -212,10 +216,10 @@ export default function ProbabilitesBlackjackPage() {
             chaque décision :
           </p>
           <ul className="space-y-2 text-text-light mb-4">
-            <li>• <strong>Séparer les As</strong> : EV d&apos;environ +0,18 contre rester à 12 (EV de -0,50). La différence est massive.</li>
-            <li>• <strong>Séparer les 8</strong> : Deux mains commençant à 8 ont une EV bien supérieure à garder un 16 (la pire main du jeu).</li>
-            <li>• <strong>Ne jamais séparer les 10</strong> : Un total de 20 a une EV de +0,64, bien supérieure à deux mains de 10.</li>
-            <li>• <strong>Doubler sur 11 contre un 5</strong> : L&apos;EV du doublement (+0,56) est presque le double de celle d&apos;un simple tirage (+0,30).</li>
+            <li>• <strong>Séparer les As contre 6</strong> : EV d&apos;environ +0,67.</li>
+            <li>• <strong>Séparer les 8 contre 6</strong> : EV d&apos;environ +0,33, alors qu&apos;un 16 est perdant en moyenne.</li>
+            <li>• <strong>Ne jamais séparer les 10</strong> : contre 6, garder 20 rapporte +0,70 et séparer +0,58.</li>
+            <li>• <strong>Doubler 9 contre 6</strong> : +0,32, contre +0,20 en tirant.</li>
           </ul>
           <p className="text-text-light leading-relaxed">
             Chaque situation au blackjack possède une EV calculable pour chaque option possible.
@@ -234,9 +238,9 @@ export default function ProbabilitesBlackjackPage() {
           </p>
           <p className="text-text-light leading-relaxed mb-4">
             Prenons un exemple classique : vous avez 16 et le croupier montre un 10. Votre instinct
-            vous dit de rester (« je vais bust si je tire »). Mais les maths montrent que tirer est
-            moins mauvais que rester. Si vous restez, vous perdez en moyenne 54 centimes par euro misé.
-            Si vous tirez, vous ne perdez que 41 centimes. Tirer est donc la « moins mauvaise » option.
+            vous dit de rester. En règles françaises, les deux choix se valent presque : rester perd en
+            moyenne 57,6 centimes par euro misé, tirer 57,5. Avec 16 contre 7, en revanche, rester coûte
+            nettement plus cher que tirer.
           </p>
           <p className="text-text-light leading-relaxed mb-4">
             C&apos;est un point essentiel : au blackjack, la bonne décision n&apos;est pas toujours
@@ -269,8 +273,8 @@ export default function ProbabilitesBlackjackPage() {
                 <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">Gagner une main donnée</td><td className="px-4 py-3 text-primary font-bold">42,2%</td></tr>
                 <tr><td className="px-4 py-3 font-medium">Perdre une main donnée</td><td className="px-4 py-3 text-card-red font-bold">49,1%</td></tr>
                 <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">Obtenir une égalité (push)</td><td className="px-4 py-3 text-accent-dark font-bold">8,5%</td></tr>
-                <tr><td className="px-4 py-3 font-medium">Recevoir une paire</td><td className="px-4 py-3 text-primary font-bold">14,3%</td></tr>
-                <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">Recevoir un total de 20</td><td className="px-4 py-3 text-primary font-bold">9,2%</td></tr>
+                <tr><td className="px-4 py-3 font-medium">Recevoir une paire (deux cartes de même rang)</td><td className="px-4 py-3 text-primary font-bold">7,4%</td></tr>
+                <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">Recevoir un total de 20</td><td className="px-4 py-3 text-primary font-bold">10,6%</td></tr>
                 <tr><td className="px-4 py-3 font-medium">Le croupier obtient un blackjack</td><td className="px-4 py-3 text-card-red font-bold">4,8%</td></tr>
                 <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">Le croupier bust</td><td className="px-4 py-3 text-primary font-bold">28,4%</td></tr>
               </tbody>
@@ -290,7 +294,7 @@ export default function ProbabilitesBlackjackPage() {
           </p>
         </section>
 
-        <LeadForm variant="banner" title="Maîtrisez les probabilités" description="Recevez nos tableaux de probabilités complets et la stratégie de base en PDF gratuit" />
+        <LeadForm variant="banner" />
 
         <section>
           <FAQSchema items={faq} />

@@ -89,11 +89,7 @@ export default function GeoPage({
           </ul>
         </section>
 
-        <LeadForm
-          variant="banner"
-          title={`Guide blackjack ${country}`}
-          description="Stratégie de base + tableau optimal en PDF gratuit"
-        />
+        <LeadForm variant="banner" />
 
         <section id="faq">
           <FAQSchema items={faq} />

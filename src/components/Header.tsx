@@ -4,9 +4,30 @@ import Link from "next/link";
 import { useState } from "react";
 
 const navLinks = [
-  { href: "/blackjack-en-ligne", label: "Blackjack en ligne" },
-  { href: "/regles-blackjack", label: "Règles" },
-  { href: "/strategie-blackjack", label: "Stratégie" },
+  { href: "/blackjack-gratuit", label: "Jouer gratuit" },
+  { href: "/entrainement-blackjack", label: "S'entraîner" },
+  {
+    href: "#",
+    label: "Stratégie",
+    children: [
+      { href: "/strategie-blackjack", label: "Tableau blackjack" },
+      { href: "/calculateur-blackjack", label: "Calculateur" },
+      { href: "/blog/quand-doubler-blackjack", label: "Quand doubler" },
+      { href: "/blog/quand-separer-paires-blackjack", label: "Quand séparer" },
+      { href: "/blog/comptage-cartes-guide", label: "Comptage de cartes" },
+    ],
+  },
+  {
+    href: "#",
+    label: "Règles",
+    children: [
+      { href: "/regles-blackjack", label: "Règles du blackjack" },
+      { href: "/valeur-cartes-blackjack", label: "Valeur des cartes" },
+      { href: "/assurance-blackjack", label: "Assurance" },
+      { href: "/blackjack-side-bets", label: "Side bets" },
+      { href: "/jeu-21-cartes", label: "Le 21 entre amis" },
+    ],
+  },
   {
     href: "#",
     label: "Variantes",
@@ -19,15 +40,15 @@ const navLinks = [
   },
   {
     href: "#",
-    label: "Par pays",
+    label: "En ligne",
     children: [
+      { href: "/blackjack-en-ligne", label: "Blackjack en ligne" },
       { href: "/blackjack-france", label: "France" },
       { href: "/blackjack-belgique", label: "Belgique" },
       { href: "/blackjack-suisse", label: "Suisse" },
       { href: "/blackjack-quebec", label: "Québec" },
     ],
   },
-  { href: "/blackjack-gratuit", label: "Jouer gratuit" },
   { href: "/blog", label: "Blog" },
 ];
 
@@ -57,7 +78,7 @@ export default function Header() {
                   </svg>
                 </button>
                 <div
-                  className="absolute top-full pt-1 left-0 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all"
+                  className="absolute top-full pt-1 right-0 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all"
                 >
                 <div className="bg-card-black rounded-lg shadow-xl py-2 min-w-[180px]">
                   {link.children.map((child) => (
@@ -98,7 +119,7 @@ export default function Header() {
 
       {/* Mobile Nav */}
       {mobileOpen && (
-        <div className="lg:hidden bg-card-black border-t border-white/10 px-4 py-4 space-y-3">
+        <div className="lg:hidden bg-card-black border-t border-white/10 px-4 py-4 space-y-3 max-h-[calc(100vh-4rem)] overflow-y-auto">
           {navLinks.map((link) =>
             link.children ? (
               <div key={link.label} className="space-y-2">

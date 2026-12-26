@@ -6,7 +6,7 @@ import LeadForm from "@/components/LeadForm";
 import FAQSchema from "@/components/FAQSchema";
 
 export const metadata: Metadata = {
-  title: "Comment Gagner au Blackjack : Mythe ou Réalité ?",
+  title: "Comment Gagner au Blackjack ? 7 Conseils et la Vérité",
   description:
     "Peut-on vraiment gagner au blackjack ? Analyse mathématique des probabilités, de la stratégie de base et du comptage de cartes. Vérités et mythes décryptés.",
   alternates: { canonical: "/blog/comment-gagner-au-blackjack" },
@@ -44,10 +44,9 @@ export default function CommentGagnerPage() {
         </h1>
 
         <p className="text-lg text-text-light leading-relaxed mb-8">
-          « Peut-on vraiment gagner au blackjack ? » C&apos;est la question que se posent tous les
-          joueurs. La réponse est nuancée : si le casino conserve toujours un avantage mathématique,
-          le blackjack est le seul jeu de casino où vos décisions ont un impact direct sur vos
-          chances. Voici l&apos;analyse complète.
+          On peut gagner une soirée, pas sur la durée : même en jouant parfaitement, vous perdez en moyenne
+          environ 0,5 % de vos mises. Suivre le tableau de stratégie, refuser l&apos;assurance et choisir une table
+          qui paie 3 pour 2 vous fait perdre le moins possible.
         </p>
 
         <TableOfContents items={toc} />
@@ -107,7 +106,7 @@ export default function CommentGagnerPage() {
           <h2 className="text-2xl font-bold mb-4">Le comptage de cartes : le Saint Graal ?</h2>
           <p className="text-text-light leading-relaxed mb-4">
             Le comptage de cartes est la seule technique qui peut théoriquement donner un avantage
-            au joueur. Rendue célèbre par le film « 21 » et l&apos;équipe du MIT, elle consiste à
+            au joueur. Rendue célèbre par le film <Link href="/blog/las-vegas-21-histoire-vraie" className="text-primary hover:text-accent">Las Vegas 21</Link> et l&apos;équipe du MIT, elle consiste à
             suivre le ratio de cartes hautes/basses restant dans le sabot.
           </p>
           <h3 className="font-bold text-lg mb-3">Comment ça fonctionne</h3>
@@ -143,7 +142,7 @@ export default function CommentGagnerPage() {
             </div>
             <div className="bg-card-red/5 border border-card-red/20 rounded-lg p-4">
               <h3 className="font-bold text-card-red mb-1">Mythe : « L&apos;assurance protège votre mise »</h3>
-              <p className="text-sm text-text-light">Réalité : L&apos;assurance est un pari séparé avec un avantage de ~7,7% pour la maison. Refusez-la systématiquement.</p>
+              <p className="text-sm text-text-light">Réalité : L&apos;assurance est un pari séparé avec un avantage de 7,4% pour la maison. Refusez-la systématiquement.</p>
             </div>
           </div>
         </section>
@@ -174,14 +173,14 @@ export default function CommentGagnerPage() {
             <li><strong>Maîtrisez la <Link href="/strategie-blackjack" className="text-primary hover:text-accent">stratégie de base</Link></strong> — C&apos;est non négociable.</li>
             <li><strong>Choisissez les bonnes tables</strong> — Blackjack 3:2, croupier reste sur soft 17, peu de jeux de cartes.</li>
             <li><strong>Gérez votre bankroll</strong> — Misez 1-2% par main maximum.</li>
-            <li><strong>Entraînez-vous <Link href="/blackjack-gratuit" className="text-primary hover:text-accent">gratuitement</Link></strong> — Automatisez les bons réflexes avant de jouer en argent réel.</li>
+            <li><strong>Entraînez-vous <Link href="/entrainement-blackjack" className="text-primary hover:text-accent">gratuitement</Link></strong> — Automatisez les bons réflexes avant de jouer en argent réel.</li>
             <li><strong>Refusez toujours l&apos;assurance</strong> — Sans exception.</li>
             <li><strong>Fixez des limites</strong> — De temps et d&apos;argent. Respectez-les.</li>
             <li><strong>Jouez sobre</strong> — L&apos;alcool altère le jugement et les décisions stratégiques.</li>
           </ol>
         </section>
 
-        <LeadForm variant="banner" title="Recevez la stratégie complète" description="Tableau optimal + guide des erreurs à éviter en PDF gratuit" />
+        <LeadForm variant="banner" />
 
         <section>
           <FAQSchema items={faq} />

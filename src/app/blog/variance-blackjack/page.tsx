@@ -267,7 +267,7 @@ export default function VarianceBlackjackPage() {
           </p>
         </section>
 
-        <LeadForm variant="banner" title="Gérez la variance intelligemment" description="Recevez notre calculateur de bankroll et guide de gestion des fluctuations en PDF gratuit" />
+        <LeadForm variant="banner" />
 
         <section>
           <FAQSchema items={faq} />

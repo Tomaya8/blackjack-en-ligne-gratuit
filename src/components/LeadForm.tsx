@@ -10,8 +10,8 @@ interface LeadFormProps {
 }
 
 export default function LeadForm({
-  title = "Recevez notre guide stratégie blackjack",
-  description = "Tableau de stratégie optimale + astuces exclusives en PDF",
+  title = "Le tableau de stratégie en PDF",
+  description = "Laissez votre email pour télécharger le tableau blackjack et l'imprimer.",
   variant = "inline",
 }: LeadFormProps) {
   const [email, setEmail] = useState("");
@@ -66,7 +66,7 @@ export default function LeadForm({
             disabled={loading}
             className="w-full bg-accent hover:bg-accent-dark text-card-black font-bold py-2 rounded-lg transition-colors text-sm"
           >
-            {loading ? "Envoi..." : "Recevoir le guide PDF"}
+            {loading ? "Envoi..." : "Télécharger"}
           </button>
           {error && <p className="text-red-300 text-xs">{error}</p>}
         </form>
@@ -94,7 +94,7 @@ export default function LeadForm({
               disabled={loading}
               className="bg-accent hover:bg-accent-dark text-card-black font-bold px-6 py-3 rounded-lg transition-colors text-sm whitespace-nowrap"
             >
-              {loading ? "Envoi..." : "Recevoir les conseils"}
+              {loading ? "Envoi..." : "Télécharger"}
             </button>
           </form>
           {error && <p className="text-red-300 text-sm mt-3">{error}</p>}
@@ -122,7 +122,7 @@ export default function LeadForm({
           disabled={loading}
           className="bg-accent hover:bg-accent-dark text-card-black font-bold px-6 py-2 rounded-lg transition-colors text-sm"
         >
-          {loading ? "Envoi..." : "Recevoir"}
+          {loading ? "Envoi..." : "Télécharger"}
         </button>
       </form>
       {error && <p className="text-red-500 text-xs mt-2">{error}</p>}

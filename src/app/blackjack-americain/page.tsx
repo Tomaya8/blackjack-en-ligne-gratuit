@@ -1,166 +1,83 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Breadcrumb from "@/components/Breadcrumb";
-import TableOfContents from "@/components/TableOfContents";
-import LeadForm from "@/components/LeadForm";
-import FAQSchema from "@/components/FAQSchema";
+import ArticlePage, { DataTable, List, Section } from "@/components/ArticlePage";
+import StrategyChart from "@/components/StrategyChart";
 
 export const metadata: Metadata = {
-  title: "Blackjack Américain : Règles, Stratégie et Guide Complet",
+  title: "Tableau Blackjack Américain : Stratégie et Règles (PDF)",
   description:
-    "Guide complet du blackjack américain : règles avec carte cachée, stratégie optimale, avantages et différences avec le blackjack européen.",
+    "Tableau blackjack américain complet : carte cachée, croupier qui tire sur 17 souple, abandon. À consulter en ligne ou en PDF, avec les règles expliquées.",
   alternates: { canonical: "/blackjack-americain" },
 };
 
-const toc = [
-  { id: "introduction", label: "Qu'est-ce que le blackjack américain ?" },
-  { id: "regles", label: "Règles du blackjack américain" },
-  { id: "hole-card", label: "La règle de la carte cachée" },
-  { id: "differences", label: "Différences avec les autres variantes" },
-  { id: "avantages", label: "Avantages et inconvénients" },
-  { id: "strategie", label: "Stratégie optimale" },
-  { id: "faq", label: "Questions fréquentes" },
-];
-
 const faq = [
-  { question: "Le blackjack américain est-il meilleur que l'européen ?", answer: "Du point de vue mathématique, le blackjack américain offre généralement un avantage de la maison légèrement inférieur (0,4-0,5% contre 0,6%) grâce à la règle de la carte cachée et aux options supplémentaires comme le surrender." },
-  { question: "Qu'est-ce que le 'peek' au blackjack américain ?", answer: "Le 'peek' (ou vérification) est le moment où le croupier vérifie s'il a un blackjack lorsque sa carte visible est un As ou un 10. Si oui, la main se termine immédiatement, protégeant les joueurs qui ont doublé ou séparé." },
-  { question: "Combien de jeux de cartes utilise le blackjack américain ?", answer: "Le blackjack américain se joue généralement avec 6 à 8 jeux de cartes, distribués depuis un sabot. Certaines tables à 1 ou 2 jeux existent mais sont plus rares et ont souvent des règles moins favorables pour compenser." },
+  { question: "Qu'est-ce que la carte cachée au blackjack ?", answer: "C'est la seconde carte du croupier, posée face contre table dès la distribution. Si sa carte visible est un As ou un 10, il vérifie tout de suite s'il a un blackjack." },
+  { question: "Que veulent dire H17 et S17 ?", answer: "H17 signifie que le croupier tire sur 17 souple, S17 qu'il y reste. S17 est plus favorable au joueur." },
+  { question: "Pourquoi éviter les tables 6:5 ?", answer: "Un blackjack de 10 $ n'y rapporte que 12 $ au lieu de 15 $. L'avantage du casino augmente d'environ 1,4 point." },
 ];
 
 export default function BlackjackAmericainPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10">
-      <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Blackjack en ligne", href: "/blackjack-en-ligne" }, { label: "Blackjack américain" }]} />
-
-      <article className="max-w-3xl">
-        <h1 className="text-3xl md:text-4xl font-bold mb-6">
-          Blackjack américain : Règles, stratégie et guide complet
-        </h1>
-
-        <p className="text-lg text-text-light leading-relaxed mb-8">
-          Le blackjack américain est la variante la plus populaire au monde. Sa caractéristique
-          distinctive — la carte cachée du croupier — crée une dynamique de jeu unique et offre
-          des opportunités stratégiques supplémentaires.
-        </p>
-
-        <TableOfContents items={toc} />
-
-        <section id="introduction" className="mb-12">
-          <h2 className="text-2xl font-bold mb-4">Qu&apos;est-ce que le blackjack américain ?</h2>
-          <p className="text-text-light leading-relaxed mb-4">
-            Le blackjack américain, aussi appelé « Classic Blackjack » ou « Vegas Strip Blackjack »,
-            est la version standard jouée dans les casinos de Las Vegas et dans la majorité des
-            casinos en ligne. C&apos;est la variante de référence pour la stratégie de base.
-          </p>
-          <p className="text-text-light leading-relaxed">
-            Sa particularité clé : le croupier reçoit deux cartes dès le départ, dont une face
-            cachée (la « hole card »). Cette règle protège le joueur car le croupier vérifie
-            immédiatement s&apos;il a un blackjack.
-          </p>
-        </section>
-
-        <section id="regles" className="mb-12">
-          <h2 className="text-2xl font-bold mb-4">Règles du blackjack américain</h2>
-          <ul className="space-y-3 text-text-light">
-            <li>• <strong>6 à 8 jeux de cartes</strong> — Distribués depuis un sabot.</li>
-            <li>• <strong>Carte cachée (hole card)</strong> — Le croupier reçoit une carte face visible et une face cachée.</li>
-            <li>• <strong>Doublement sur toute main</strong> — Vous pouvez doubler quel que soit votre total.</li>
-            <li>• <strong>Séparation jusqu&apos;à 4 mains</strong> — Possibilité de re-séparer les paires.</li>
-            <li>• <strong>Late surrender</strong> — Abandon possible après que le croupier a vérifié son blackjack.</li>
-            <li>• <strong>Blackjack paie 3:2</strong> — Sur les bonnes tables (évitez le 6:5).</li>
-            <li>• <strong>Assurance proposée</strong> — Pari secondaire quand le croupier montre un As.</li>
-          </ul>
-        </section>
-
-        <section id="hole-card" className="mb-12">
-          <h2 className="text-2xl font-bold mb-4">La règle de la carte cachée</h2>
-          <p className="text-text-light leading-relaxed mb-4">
-            La carte cachée (hole card) est l&apos;élément central du blackjack américain. Voici
-            comment cela fonctionne :
-          </p>
-          <ol className="list-decimal list-inside space-y-3 text-text-light">
-            <li>Le croupier reçoit une carte face visible et une face cachée.</li>
-            <li>Si la carte visible est un As ou un 10, le croupier vérifie sa carte cachée.</li>
-            <li>S&apos;il a un blackjack, la main se termine immédiatement.</li>
-            <li>Les joueurs qui n&apos;ont pas de blackjack perdent uniquement leur mise initiale (pas les doubles ou splits).</li>
-          </ol>
-          <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 text-sm mt-4">
-            <strong>Avantage clé :</strong> Cette règle protège vos mises supplémentaires (doubles
-            et splits). Au blackjack européen, vous pourriez perdre vos mises de doublement si le
-            croupier révèle un blackjack ensuite.
+    <ArticlePage
+      crumb="Blackjack américain"
+      title="Tableau blackjack américain : la stratégie avec carte cachée"
+      answer={<p>Ce tableau s&apos;applique aux tables de Las Vegas à 6 ou 8 jeux où le croupier a une carte cachée et tire sur 17 souple. On y double toujours avec 11, même contre un As.</p>}
+      tool={
+        <div className="max-w-3xl mb-10">
+          <StrategyChart rules="us" />
+          <div className="flex flex-wrap gap-3">
+            <a href="/tableau-blackjack-americain.pdf" download className="bg-accent hover:bg-accent-dark text-card-black font-bold px-5 py-3 rounded-lg transition-colors">
+              Télécharger le tableau BJ américain (PDF)
+            </a>
+            <Link href="/entrainement-blackjack" className="border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold px-5 py-3 rounded-lg transition-colors">
+              S&apos;entraîner avec ce tableau
+            </Link>
           </div>
-        </section>
-
-        <LeadForm />
-
-        <section id="differences" className="mb-12">
-          <h2 className="text-2xl font-bold mb-4">Différences avec les autres variantes</h2>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm border border-gray-200 rounded-lg overflow-hidden">
-              <thead className="bg-felt text-white">
-                <tr>
-                  <th className="px-4 py-3 text-left">Règle</th>
-                  <th className="px-4 py-3 text-left">Américain</th>
-                  <th className="px-4 py-3 text-left">Européen</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200">
-                <tr><td className="px-4 py-3 font-medium">Jeux de cartes</td><td className="px-4 py-3 text-text-light">6-8</td><td className="px-4 py-3 text-text-light">2</td></tr>
-                <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">Hole card</td><td className="px-4 py-3 text-primary font-bold">Oui</td><td className="px-4 py-3 text-card-red font-bold">Non</td></tr>
-                <tr><td className="px-4 py-3 font-medium">Double sur</td><td className="px-4 py-3 text-text-light">Toute main</td><td className="px-4 py-3 text-text-light">9, 10, 11</td></tr>
-                <tr className="bg-gray-50"><td className="px-4 py-3 font-medium">Surrender</td><td className="px-4 py-3 text-primary font-bold">Oui (late)</td><td className="px-4 py-3 text-card-red font-bold">Non</td></tr>
-                <tr><td className="px-4 py-3 font-medium">Re-split</td><td className="px-4 py-3 text-primary font-bold">Oui</td><td className="px-4 py-3 text-card-red font-bold">Non</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section id="avantages" className="mb-12">
-          <h2 className="text-2xl font-bold mb-4">Avantages et inconvénients</h2>
-          <div className="grid sm:grid-cols-2 gap-6">
-            <div>
-              <h3 className="font-bold text-primary mb-3">Avantages</h3>
-              <ul className="space-y-2 text-text-light text-sm">
-                <li>✓ Carte cachée protège les mises supplémentaires</li>
-                <li>✓ Doublement sur toute main</li>
-                <li>✓ Option surrender disponible</li>
-                <li>✓ Avantage maison plus faible</li>
-                <li>✓ La variante la mieux documentée</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-bold text-card-red mb-3">Inconvénients</h3>
-              <ul className="space-y-2 text-text-light text-sm">
-                <li>✗ Plus de jeux de cartes (6-8)</li>
-                <li>✗ Certaines tables paient 6:5</li>
-                <li>✗ L&apos;assurance est tentante mais défavorable</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section id="strategie" className="mb-12">
-          <h2 className="text-2xl font-bold mb-4">Stratégie optimale pour le blackjack américain</h2>
-          <p className="text-text-light leading-relaxed mb-4">
-            Le blackjack américain est la variante pour laquelle la stratégie de base a été
-            initialement développée. Les tableaux standard s&apos;appliquent directement.
-          </p>
-          <ul className="space-y-2 text-text-light">
-            <li>• Consultez le <Link href="/strategie-blackjack" className="text-primary hover:text-accent">tableau de stratégie complet</Link></li>
-            <li>• Profitez du surrender quand il est disponible (16 contre 9, 10, As)</li>
-            <li>• Doublez agressivement quand les conditions sont favorables</li>
-            <li>• Séparez toujours les As et les 8</li>
-            <li>• Refusez toujours l&apos;assurance</li>
-          </ul>
-        </section>
-
-        <LeadForm variant="banner" />
-
-        <section id="faq">
-          <FAQSchema items={faq} />
-        </section>
-      </article>
-    </div>
+        </div>
+      }
+      faq={faq}
+      related={[
+        { href: "/blackjack-europeen", label: "Tableau blackjack européen" },
+        { href: "/strategie-blackjack", label: "Les trois tableaux côte à côte" },
+        { href: "/blackjack-gratuit", label: "Jouer avec les règles américaines" },
+        { href: "/blog/las-vegas-21-histoire-vraie", label: "Las Vegas 21 : la vraie histoire" },
+      ]}
+    >
+      <Section title="Ce qui change quand le croupier tire sur 17 souple">
+        <DataTable
+          head={["Votre main", "Croupier", "Il tire (H17)", "Il reste (S17)"]}
+          rows={[
+            ["11", "As", "Doubler", "Tirer"],
+            ["15", "As", "Abandonner, sinon tirer", "Tirer"],
+            ["17", "As", "Abandonner, sinon rester", "Rester"],
+            ["As-7", "2", "Doubler, sinon rester", "Rester"],
+            ["As-8", "6", "Doubler, sinon rester", "Rester"],
+          ]}
+        />
+        <p>La règle est imprimée sur le tapis : « Dealer must hit soft 17 » ou « Dealer must stand on all 17s ».</p>
+      </Section>
+      <Section title="Les règles du blackjack américain">
+        <List
+          ordered
+          items={[
+            "Chaque joueur reçoit deux cartes. Le croupier aussi, dont une face cachée.",
+            "Si sa carte visible est un As, il propose l'assurance. Refusez-la.",
+            "Avec un As ou un 10 visible, il vérifie s'il a un blackjack. Si oui, la main s'arrête et vous ne perdez que la mise de départ.",
+            "Sinon, vous jouez : tirer, rester, doubler, séparer ou abandonner si la table le permet.",
+            "Le croupier retourne sa carte et tire selon la règle de la table.",
+          ]}
+        />
+      </Section>
+      <Section title="Choisir une bonne table">
+        <List
+          items={[
+            <><strong className="text-text">Blackjack payé 3:2.</strong> C&apos;est le critère le plus important. Laissez les tables 6:5.</>,
+            <><strong className="text-text">Croupier qui reste sur 17 souple.</strong> Environ 0,2 point de moins pour le casino.</>,
+            <><strong className="text-text">Double après séparation et abandon.</strong> Deux petits avantages de plus pour vous.</>,
+          ]}
+        />
+        <p>Le guide <Link href="/blog/choisir-table-blackjack" className="text-primary underline">choisir sa table de blackjack</Link> donne plus de détails.</p>
+      </Section>
+    </ArticlePage>
   );
 }

@@ -11,6 +11,14 @@ export const metadata: Metadata = {
 };
 
 const articles = [
+  {
+    slug: "las-vegas-21-histoire-vraie",
+    title: "Las Vegas 21 : la vraie histoire derrière le film",
+    excerpt: "L'équipe de blackjack du MIT a existé. Ce que le film de 2008 raconte, ce qu'il invente et qui était le vrai Ben Campbell.",
+    category: "Stratégies",
+    date: "2026-12-26",
+    image: "/images/blog/comptage-cartes.jpg",
+  },
   // Stratégies
   {
     slug: "comment-gagner-au-blackjack",
@@ -22,7 +30,7 @@ const articles = [
   },
   {
     slug: "quand-doubler-blackjack",
-    title: "Quand doubler au blackjack : le guide stratégique complet",
+    title: "Quand doubler au blackjack ?",
     excerpt: "Maîtrisez l'art du doublement au blackjack. Quand doubler sur les mains dures, souples, et les erreurs à éviter pour maximiser vos gains.",
     category: "Stratégies",
     date: "2026-03-18",
@@ -104,7 +112,7 @@ const articles = [
   },
   {
     slug: "probabilites-blackjack-guide",
-    title: "Les probabilités au blackjack : comprendre les maths du jeu",
+    title: "Probabilités au blackjack : les tableaux et les calculs",
     excerpt: "Probabilité de recevoir un blackjack, de sauter à chaque total, probabilités du croupier... Les chiffres clés expliqués simplement.",
     category: "Mathématiques",
     date: "2026-03-09",
@@ -192,7 +200,7 @@ export default function BlogPage() {
 
       <BlogFilter articles={articles} />
 
-      <LeadForm variant="banner" title="Recevez nos meilleurs articles par email" description="Stratégies, astuces et analyses directement dans votre boîte mail" />
+      <LeadForm variant="banner" />
     </div>
   );
 }

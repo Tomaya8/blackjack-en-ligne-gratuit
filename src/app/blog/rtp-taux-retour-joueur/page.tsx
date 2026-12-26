@@ -274,7 +274,7 @@ export default function RtpTauxRetourPage() {
           </p>
         </section>
 
-        <LeadForm variant="banner" title="Maximisez votre RTP" description="Recevez la stratégie de base complète et notre guide pour choisir les meilleures tables en PDF gratuit" />
+        <LeadForm variant="banner" />
 
         <section>
           <FAQSchema items={faq} />

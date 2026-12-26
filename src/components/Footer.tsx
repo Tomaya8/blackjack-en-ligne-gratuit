@@ -7,7 +7,11 @@ const footerLinks = [
       { href: "/blackjack-en-ligne", label: "Blackjack en ligne" },
       { href: "/blackjack-gratuit", label: "Jouer gratuit" },
       { href: "/regles-blackjack", label: "Règles du blackjack" },
-      { href: "/strategie-blackjack", label: "Stratégie de base" },
+      { href: "/strategie-blackjack", label: "Tableau blackjack" },
+      { href: "/entrainement-blackjack", label: "S'entraîner" },
+      { href: "/calculateur-blackjack", label: "Calculateur" },
+      { href: "/croupier-blackjack", label: "Métier de croupier" },
+      { href: "/maxi-black-jack-fdj", label: "Maxi Black Jack FDJ" },
     ],
   },
   {

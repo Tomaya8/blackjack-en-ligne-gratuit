@@ -1,9 +1,14 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { submitLead } from "@/lib/submitLead";
 
+/** Pages où l'on joue : la fenêtre couperait la partie. */
+const PLAY_PAGES = ["/", "/blackjack-gratuit", "/entrainement-blackjack", "/calculateur-blackjack"];
+
 export default function PopupNewsletter() {
+  const playing = PLAY_PAGES.includes(usePathname());
   const [visible, setVisible] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [email, setEmail] = useState("");
@@ -13,6 +18,7 @@ export default function PopupNewsletter() {
   const shownOnceRef = useRef(false);
 
   useEffect(() => {
+    if (playing) return;
     const dismissed = localStorage.getItem("popup_dismissed");
     if (dismissed) {
       dismissedRef.current = true;
@@ -38,7 +44,7 @@ export default function PopupNewsletter() {
       clearTimeout(timer);
       document.removeEventListener("mouseleave", handleMouseLeave);
     };
-  }, []);
+  }, [playing]);
 
   const handleClose = () => {
     setVisible(false);
@@ -57,7 +63,6 @@ export default function PopupNewsletter() {
       });
       setSubmitted(true);
       localStorage.setItem("popup_dismissed", "true");
-      setTimeout(() => setVisible(false), 3000);
     } catch (err) {
       console.error("Lead submission failed:", err);
       setError("Une erreur est survenue. Veuillez réessayer.");
@@ -66,7 +71,7 @@ export default function PopupNewsletter() {
     }
   };
 
-  if (!visible) return null;
+  if (!visible || playing) return null;
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
@@ -83,19 +88,19 @@ export default function PopupNewsletter() {
           <div className="text-center py-6">
             <div className="text-4xl mb-3">✓</div>
             <h3 className="text-xl font-bold text-primary mb-2">Merci !</h3>
-            <p className="text-text-light">
-              Vous recevrez nos meilleures stratégies très bientôt.
-            </p>
+            <a href="/tableau-blackjack-francais.pdf" download className="text-primary underline font-semibold">
+              Télécharger le tableau en PDF
+            </a>
           </div>
         ) : (
           <>
             <div className="text-center mb-6">
               <div className="text-4xl mb-2">♠</div>
               <h3 className="text-xl font-bold text-primary">
-                Recevez nos meilleures stratégies blackjack
+                Le tableau blackjack en PDF
               </h3>
               <p className="text-text-light text-sm mt-2">
-                + astuces exclusives et tableau de stratégie optimale en PDF
+                Laissez votre email pour télécharger le tableau et l&apos;imprimer.
               </p>
             </div>
 
@@ -113,11 +118,11 @@ export default function PopupNewsletter() {
                 disabled={loading}
                 className="w-full bg-accent hover:bg-accent-dark text-card-black font-bold py-3 rounded-lg transition-colors text-sm"
               >
-                {loading ? "Envoi..." : "Recevoir les conseils"}
+                {loading ? "Envoi..." : "Télécharger"}
               </button>
               {error && <p className="text-red-500 text-xs text-center">{error}</p>}
               <p className="text-[11px] text-gray-400 text-center">
-                Pas de spam. Désabonnement en 1 clic.
+                Pas de spam.
               </p>
             </form>
           </>

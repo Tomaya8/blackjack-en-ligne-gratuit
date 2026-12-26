@@ -1,47 +1,70 @@
 import type { Metadata } from "next";
-import GeoPage from "@/components/GeoPage";
+import Link from "next/link";
+import ArticlePage, { DataTable, List, Section } from "@/components/ArticlePage";
 
 export const metadata: Metadata = {
-  title: "Blackjack en Ligne en Suisse : Légalité et Guide Complet",
-  description: "Guide du blackjack en ligne en Suisse : réglementation CFMJ, casinos autorisés, particularités du marché suisse et conseils pour jouer légalement.",
+  title: "Blackjack en Ligne en Suisse : Casinos Autorisés et Barrière",
+  description:
+    "Blackjack en ligne en Suisse : les 10 casinos avec une plateforme autorisée, la situation des casinos Barrière, l'âge minimum et les sites bloqués.",
   alternates: { canonical: "/blackjack-suisse" },
 };
 
+const faq = [
+  { question: "Le blackjack en ligne est-il légal en Suisse ?", answer: "Oui, depuis le 1er janvier 2019, sur les plateformes des maisons de jeu suisses autorisées à étendre leur concession au jeu en ligne." },
+  { question: "Peut-on jouer au blackjack en ligne avec un casino Barrière en Suisse ?", answer: "Les casinos Barrière de Montreux et de Fribourg ne figurent pas sur la carte officielle des maisons de jeu avec une offre en ligne, consultée en décembre 2026." },
+  { question: "Risque-t-on une sanction sur un site étranger ?", answer: "Selon la CFMJ, le joueur n'est pas punissable. En revanche, le site peut être bloqué et vous n'avez pas la protection prévue par la loi suisse." },
+  { question: "Quel âge faut-il avoir ?", answer: "18 ans, et il faut résider en Suisse pour ouvrir un compte." },
+];
+
 export default function BlackjackSuissePage() {
   return (
-    <GeoPage
-      country="Suisse"
-      slug="blackjack-suisse"
-      intro="Depuis 2019, la Suisse a ouvert son marché des jeux en ligne de manière régulée. Découvrez le cadre légal, les casinos autorisés à proposer du blackjack en ligne et les spécificités du marché suisse."
-      legalStatus="Les jeux de casino en ligne sont légaux en Suisse depuis le 1er janvier 2019 (Loi fédérale sur les jeux d'argent - LJAr). Seuls les casinos terrestres titulaires d'une concession peuvent proposer des jeux en ligne."
-      legalDetails={[
-        "La CFMJ (Commission fédérale des maisons de jeu) supervise le marché des jeux en ligne.",
-        "Seuls les casinos terrestres détenant une concession fédérale peuvent exploiter un casino en ligne.",
-        "Les sites non autorisés sont bloqués par les fournisseurs d'accès internet suisses.",
-        "Les joueurs doivent être majeurs (18+) et résider en Suisse.",
-        "Les gains de jeux de casino ne sont pas imposés en Suisse (exonération fiscale).",
-        "Les casinos doivent mettre en place des mesures de protection des joueurs.",
+    <ArticlePage
+      crumb="Blackjack Suisse"
+      title="Blackjack en ligne en Suisse : les casinos autorisés"
+      answer={<p>Le blackjack en ligne est légal en Suisse, mais seulement sur les plateformes des casinos suisses autorisés. La carte officielle en compte dix. Les casinos Barrière de Montreux et de Fribourg n&apos;y figurent pas.</p>}
+      faq={faq}
+      related={[
+        { href: "/blackjack-gratuit", label: "Jouer au blackjack sans argent" },
+        { href: "/blackjack-europeen", label: "Tableau blackjack européen" },
+        { href: "/regles-blackjack", label: "Règles du blackjack" },
+        { href: "/jeu-responsable", label: "Jeu responsable" },
       ]}
-      popularity="Le blackjack est un jeu apprécié en Suisse, tant dans les casinos physiques (21 casinos sur le territoire) que dans leur version en ligne. Le marché en ligne suisse est relativement jeune mais en forte croissance. Les joueurs suisses sont particulièrement attirés par les tables de blackjack live, offrant une expérience premium."
-      options={[
-        "Casinos en ligne des maisons de jeu suisses concessionnées",
-        "Blackjack live avec croupiers en français, allemand et italien",
-        "Modes démo gratuits sur les plateformes suisses",
-        "Variantes européennes et américaines disponibles",
-        "Applications mobiles des casinos suisses autorisés",
-      ]}
-      particularities={[
-        "La Suisse est multilingue (français, allemand, italien, romanche) et les casinos en ligne reflètent cette diversité.",
-        "Les gains de casino ne sont pas imposés en Suisse, un avantage notable par rapport aux pays voisins.",
-        "Le nombre de casinos en ligne est limité aux concessionnaires existants (~20 casinos).",
-        "Les mesures anti-blanchiment sont strictement appliquées.",
-        "La Suisse a un des PIB par habitant les plus élevés d'Europe, influençant les limites de mise proposées.",
-      ]}
-      faq={[
-        { question: "Les gains de blackjack sont-ils taxés en Suisse ?", answer: "Non, les gains provenant de casinos en ligne autorisés en Suisse sont exonérés d'impôts. C'est un avantage significatif par rapport à d'autres pays francophones. Cette exonération s'applique aux jeux de casino (dont le blackjack) mais pas aux paris sportifs au-delà d'un certain montant." },
-        { question: "Combien de casinos en ligne sont autorisés en Suisse ?", answer: "Le nombre est limité aux casinos terrestres détenteurs d'une concession fédérale. En pratique, une vingtaine de casinos suisses peuvent proposer des jeux en ligne. Consultez le site de la CFMJ pour la liste complète et à jour." },
-        { question: "Les sites étrangers sont-ils bloqués en Suisse ?", answer: "Oui, la LJAr prévoit le blocage des sites de jeux non autorisés par les fournisseurs d'accès internet suisses. Cette mesure vise à protéger les joueurs et à garantir l'intégrité du marché régulé." },
-      ]}
-    />
+      sources={[{ href: "https://www.esbk.admin.ch/fr/maisons-de-jeu-en-ligne", label: "Commission fédérale des maisons de jeu (CFMJ), maisons de jeu en ligne" }]}
+    >
+      <Section title="Les 10 maisons de jeu avec une offre en ligne">
+        <p>Liste établie d&apos;après la carte de la Commission fédérale des maisons de jeu, consultée en décembre 2026.</p>
+        <DataTable
+          head={["Concession", "Maisons de jeu"]}
+          rows={[
+            ["A", "Baden, Berne, Lucerne, Lugano, Pfäffikon"],
+            ["B", "Davos, Interlaken, Locarno, Mendrisio, Meyrin"],
+          ]}
+        />
+        <p>En Suisse romande, le casino de Meyrin, près de Genève, est donc le seul de cette liste. Les offres changent : vérifiez la carte officielle, liée en bas de page, avant d&apos;ouvrir un compte.</p>
+      </Section>
+      <Section id="barriere" title="Et les casinos Barrière ?">
+        <p>
+          Barrière exploite des casinos à Montreux et à Fribourg, où l&apos;on peut jouer sur place. Mais aucun des deux n&apos;apparaît sur
+          la carte officielle des plateformes en ligne. Si un site utilise ce nom pour proposer du blackjack en argent réel en Suisse, contrôlez d&apos;abord
+          qu&apos;il est cité par la CFMJ.
+        </p>
+      </Section>
+      <Section title="Les règles à connaître">
+        <List
+          items={[
+            "La loi fédérale sur les jeux d'argent autorise les casinos en ligne depuis le 1er janvier 2019.",
+            "Seule une maison de jeu titulaire d'une concession suisse peut demander cette extension.",
+            "Il faut avoir 18 ans et habiter en Suisse.",
+            "Les sites étrangers non autorisés sont inscrits sur une liste et bloqués par les fournisseurs d'accès.",
+          ]}
+        />
+      </Section>
+      <Section title="Jouer sans argent depuis la Suisse">
+        <p>
+          Notre <Link href="/blackjack-gratuit" className="text-primary underline">table gratuite</Link> utilise uniquement des jetons fictifs. Elle
+          fonctionne sans compte et permet de choisir entre les règles françaises et américaines.
+        </p>
+      </Section>
+    </ArticlePage>
   );
 }
