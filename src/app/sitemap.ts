@@ -29,6 +29,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/blackjack-variantes", priority: 0.7, changeFrequency: "monthly" as const },
     { url: "/blackjack-entre-amis", priority: 0.7, changeFrequency: "monthly" as const },
     { url: "/materiel-blackjack", priority: 0.7, changeFrequency: "monthly" as const },
+    { url: "/video-poker-gratuit", priority: 0.9, changeFrequency: "monthly" as const },
+    { url: "/punto-banco", priority: 0.7, changeFrequency: "monthly" as const },
+    { url: "/black-jack-fdj", priority: 0.8, changeFrequency: "monthly" as const },
     // Variants
     { url: "/blackjack-europeen", priority: 0.8, changeFrequency: "monthly" as const },
     { url: "/blackjack-americain", priority: 0.8, changeFrequency: "monthly" as const },

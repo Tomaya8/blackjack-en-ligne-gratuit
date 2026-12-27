@@ -24,6 +24,7 @@ export default function MaxiBlackJackPage() {
       answer={<p>Le Maxi Black Jack est un ticket à gratter à 5 €, avec une étape digitale facultative. D&apos;après le règlement, 26,6 % des tickets sont gagnants et 71 % des mises sont redistribuées à l&apos;étape 1.</p>}
       faq={faq}
       related={[
+        { href: "/black-jack-fdj", label: "Black Jack à 2 € : lots et chances" },
         { href: "/blackjack-gratuit", label: "Jouer au vrai blackjack, gratuitement" },
         { href: "/regles-blackjack", label: "Règles du blackjack" },
         { href: "/calculateur-blackjack", label: "Calculateur de probabilités" },

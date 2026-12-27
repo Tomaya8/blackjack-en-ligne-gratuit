@@ -64,6 +64,8 @@ const steps = [
       { href: "/blackjack-variantes", title: "Les variantes", desc: "Switch, Double Exposure, Spanish 21, Free Bet." },
       { href: "/materiel-blackjack", title: "Le matériel", desc: "Tapis, cartes, sabot et jetons pour la maison." },
       { href: "/blog/las-vegas-21-histoire-vraie", title: "Las Vegas 21", desc: "La vraie histoire derrière le film." },
+      { href: "/video-poker-gratuit", title: "Vidéo poker gratuit", desc: "Un autre jeu où vos choix comptent." },
+      { href: "/punto-banco", title: "Punto banco", desc: "Les règles du baccara, sans décision à prendre." },
     ],
     play: { href: "/#jouer", label: "Relever le défi du jour" },
   },

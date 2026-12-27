@@ -27,7 +27,7 @@ export default function CasinoSocialPage() {
         { href: "/blackjack-gratuit", label: "Blackjack gratuit, sans compte ni achat" },
         { href: "/partouche-online", label: "Partouche Online : notre avis" },
         { href: "/application-blackjack", label: "Applications de blackjack" },
-        { href: "/jeu-responsable", label: "Jeu responsable" },
+        { href: "/video-poker-gratuit", label: "Vidéo poker gratuit" },
       ]}
       sources={[
         { href: "https://www.gametwist.com/fr/", label: "GameTwist" },

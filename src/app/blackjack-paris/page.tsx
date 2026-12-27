@@ -33,6 +33,7 @@ export default function BlackjackParisPage() {
         { href: "/regles-blackjack", label: "Règles du blackjack en France" },
         { href: "/strategie-blackjack", label: "Tableau de stratégie à imprimer" },
         { href: "/blackjack-france", label: "Le blackjack en ligne en France" },
+        { href: "/punto-banco", label: "Règles du punto banco" },
       ]}
       sources={[
         { href: "https://www.clubpierrecharron.com/infos-pratiques", label: "Club Pierre Charron, informations pratiques" },

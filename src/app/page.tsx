@@ -34,6 +34,7 @@ const guides = [
   { href: "/regles-blackjack", title: "Règles du blackjack", desc: "Comment jouer, avec les règles des casinos français." },
   { href: "/valeur-cartes-blackjack", title: "Valeur des cartes", desc: "L'As, les figures et les mains souples." },
   { href: "/blackjack-side-bets", title: "Side bets", desc: "21+3 et paire parfaite : gains et probabilités." },
+  { href: "/video-poker-gratuit", title: "Vidéo poker gratuit", desc: "Cinq cartes, un tirage, et le meilleur choix calculé." },
   { href: "/blackjack-demo", title: "Blackjack en démo", desc: "Les sites où jouer sans compte, comparés." },
   { href: "/application-blackjack", title: "Applications", desc: "Hors ligne, multijoueur ou pour apprendre." },
   { href: "/jeu-21-cartes", title: "Le 21 entre amis", desc: "Jouer à la maison avec un simple jeu de cartes." },

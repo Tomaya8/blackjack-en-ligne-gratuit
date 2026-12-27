@@ -47,7 +47,7 @@ export default function BlackjackEnLignePage() {
             [<Link key="fr" href="/blackjack-france" className="text-primary underline">France</Link>, "Non autorisé", "Liste des opérateurs agréés de l'ANJ : aucun casino"],
             [<Link key="be" href="/blackjack-belgique" className="text-primary underline">Belgique</Link>, "Autorisé avec une licence A+", "Liste publique de la Commission des jeux de hasard"],
             [<Link key="ch" href="/blackjack-suisse" className="text-primary underline">Suisse</Link>, "Autorisé pour les casinos suisses concessionnés", "Carte publiée par la CFMJ"],
-            [<Link key="qc" href="/blackjack-quebec" className="text-primary underline">Québec</Link>, "Voir notre guide", "Site de Loto-Québec"],
+            [<Link key="qc" href="/blackjack-quebec" className="text-primary underline">Québec</Link>, "Autorisé sur le site de Loto-Québec", "Site de Loto-Québec"],
           ]}
         />
       </Section>

@@ -10,6 +10,7 @@ const navLinks = [
     children: [
       { href: "/blackjack-gratuit", label: "Blackjack gratuit" },
       { href: "/", label: "Défi du jour" },
+      { href: "/video-poker-gratuit", label: "Vidéo poker" },
       { href: "/blackjack-demo", label: "Autres démos" },
       { href: "/application-blackjack", label: "Applications" },
       { href: "/partouche-online", label: "Partouche Online" },

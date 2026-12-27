@@ -1,29 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 
 export const metadata: Metadata = {
-  title: "À Propos : Notre Mission et Notre Équipe",
-  description: "Découvrez l'équipe derrière blackjack-en-ligne-gratuit.com. Notre mission : fournir le guide le plus complet et fiable sur le blackjack en ligne francophone.",
+  title: "À Propos : Méthode, Sources et Financement",
+  description: "Comment blackjack-en-ligne-gratuit.com calcule ses chiffres, d'où viennent ses sources, comment le site est financé et comment signaler une erreur.",
   alternates: { canonical: "/a-propos" },
 };
-
-const expertise = [
-  {
-    title: "Stratégie & Mathématiques",
-    icon: "♠",
-    description: "Notre équipe analyse les probabilités, les simulations statistiques et la stratégie de base pour vous offrir des conseils fondés sur les mathématiques réelles du blackjack.",
-  },
-  {
-    title: "Rédaction Experte",
-    icon: "♦",
-    description: "Chaque article est rédigé par des spécialistes du secteur des jeux en ligne, avec un souci constant de clarté, d'exactitude et de pédagogie.",
-  },
-  {
-    title: "Veille Réglementaire",
-    icon: "♣",
-    description: "Nous suivons les évolutions réglementaires en France, Belgique, Suisse et au Québec pour garantir l'exactitude de nos informations légales.",
-  },
-];
 
 export default function AProposPage() {
   return (
@@ -34,74 +17,39 @@ export default function AProposPage() {
         <h1 className="text-3xl md:text-4xl font-bold mb-6">À propos de blackjack-en-ligne-gratuit.com</h1>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4">Notre mission</h2>
+          <h2 className="text-2xl font-bold mb-4">Ce que vous trouvez ici</h2>
           <p className="text-text-light leading-relaxed mb-4">
-            Blackjack-en-ligne-gratuit.com a été créé avec un objectif clair : <strong>devenir
-            la ressource de référence francophone sur le blackjack en ligne</strong>. Nous croyons
-            que chaque joueur mérite un accès à une information fiable, vérifiée et fondée sur les
-            mathématiques.
+            Un jeu de blackjack gratuit, un entraînement, un calculateur et des guides en français. Rien ne se joue en argent réel sur ce site.
           </p>
           <p className="text-text-light leading-relaxed mb-4">
-            Trop de sites sur le blackjack sont biaisés par des intérêts commerciaux. Notre
-            approche est différente : nous privilégions l&apos;éducation et la transparence.
-            Chaque conseil que nous donnons est basé sur des calculs de probabilités et des
-            simulations statistiques.
-          </p>
-          <p className="text-text-light leading-relaxed">
-            Nous ne promettons pas de méthode miracle pour « gagner à coup sûr ». Nous expliquons
-            honnêtement les mathématiques du jeu, les meilleures stratégies pour minimiser
-            l&apos;avantage de la maison, et l&apos;importance du jeu responsable.
+            Nous n&apos;avons pas de méthode pour gagner. Même bien joué, le blackjack fait perdre environ 0,5 % des mises en moyenne.
           </p>
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4">Nos valeurs</h2>
-          <div className="grid sm:grid-cols-2 gap-4">
-            <div className="bg-primary/5 border border-primary/20 rounded-lg p-5">
-              <h3 className="font-bold mb-2">Rigueur scientifique</h3>
-              <p className="text-sm text-text-light">Tous nos contenus sont fondés sur les mathématiques, les probabilités et des données vérifiables.</p>
-            </div>
-            <div className="bg-primary/5 border border-primary/20 rounded-lg p-5">
-              <h3 className="font-bold mb-2">Transparence</h3>
-              <p className="text-sm text-text-light">Nous expliquons clairement l&apos;avantage de la maison et les limites de chaque stratégie.</p>
-            </div>
-            <div className="bg-primary/5 border border-primary/20 rounded-lg p-5">
-              <h3 className="font-bold mb-2">Indépendance</h3>
-              <p className="text-sm text-text-light">Notre contenu est éditorial. Nous ne sommes pas influencés par des intérêts commerciaux.</p>
-            </div>
-            <div className="bg-primary/5 border border-primary/20 rounded-lg p-5">
-              <h3 className="font-bold mb-2">Jeu responsable</h3>
-              <p className="text-sm text-text-light">Nous promouvons activement une approche saine et mesurée du jeu.</p>
-            </div>
-          </div>
+          <h2 className="text-2xl font-bold mb-4">D&apos;où viennent nos chiffres</h2>
+          <ul className="space-y-2 text-text-light list-disc pl-5">
+            <li>Les tableaux de stratégie et les gains moyens sont calculés par notre propre programme, le même que celui du jeu et du calculateur.</li>
+            <li>Les règles françaises viennent de l&apos;arrêté du 14 mai 2007. Les pages qui citent une loi, un tarif ou un règlement donnent leur source en bas de page.</li>
+            <li>Quand un chiffre vient d&apos;une simulation, nous indiquons le nombre de mains jouées et les règles utilisées.</li>
+          </ul>
+          <p className="text-text-light leading-relaxed mt-4">
+            La méthode est détaillée dans notre <Link href="/blog/probabilites-blackjack-guide#methode" className="text-primary underline">page sur les probabilités</Link>.
+          </p>
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4">Notre expertise</h2>
-          <div className="space-y-6">
-            {expertise.map((item) => (
-              <div key={item.title} className="border border-gray-200 rounded-xl p-6">
-                <div className="flex items-center gap-4 mb-3">
-                  <div className="bg-felt text-white rounded-full w-12 h-12 flex items-center justify-center font-bold text-lg">
-                    {item.icon}
-                  </div>
-                  <h3 className="font-bold">{item.title}</h3>
-                </div>
-                <p className="text-sm text-text-light">{item.description}</p>
-              </div>
-            ))}
-          </div>
+          <h2 className="text-2xl font-bold mb-4">Comment le site est financé</h2>
+          <p className="text-text-light leading-relaxed mb-4">
+            Certaines pages contiennent des liens affiliés vers des casinos en ligne. Nous pouvons recevoir une commission si vous vous inscrivez par ces liens. Le jeu, l&apos;entraînement et les guides restent gratuits.
+          </p>
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-4">Notre processus éditorial</h2>
-          <ol className="list-decimal list-inside space-y-3 text-text-light">
-            <li><strong>Recherche approfondie</strong> — Chaque article est basé sur des sources académiques et des données statistiques.</li>
-            <li><strong>Rédaction experte</strong> — Nos rédacteurs sont spécialistes du domaine.</li>
-            <li><strong>Vérification des faits</strong> — Toutes les informations sont vérifiées avant publication.</li>
-            <li><strong>Mise à jour régulière</strong> — Nos contenus sont révisés pour rester à jour.</li>
-            <li><strong>Relecture par des pairs</strong> — Chaque contenu est relu par un second expert.</li>
-          </ol>
+          <h2 className="text-2xl font-bold mb-4">Une erreur ?</h2>
+          <p className="text-text-light leading-relaxed mb-4">
+            Signalez-la à l&apos;adresse ci-dessous, avec le lien de la page. Nous corrigeons les erreurs vérifiées.
+          </p>
         </section>
 
         <section className="mb-12">

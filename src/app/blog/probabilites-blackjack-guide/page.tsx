@@ -21,6 +21,7 @@ const toc = [
   { id: "valeurs-esperees", label: "Valeurs espérées des décisions" },
   { id: "pourquoi-maths", label: "Pourquoi les maths dictent vos décisions" },
   { id: "tables-probabilites", label: "Tables de probabilités essentielles" },
+  { id: "methode", label: "Comment ces chiffres sont calculés" },
 ];
 
 const faq = [
@@ -296,6 +297,20 @@ export default function ProbabilitesBlackjackPage() {
         </section>
 
         <LeadForm variant="banner" />
+
+        <section id="methode" className="mb-12">
+          <h2 className="text-2xl font-bold mb-4">Comment ces chiffres sont calculés</h2>
+          <ul className="space-y-2 text-text-light list-disc pl-5">
+            <li><strong>Blackjack naturel et paires :</strong>{" "}calcul exact par dénombrement des cartes, pour le nombre de jeux indiqué. Par exemple, avec six jeux : 2 × 24 × 96 ÷ (312 × 311) = 4,75 %.</li>
+            <li><strong>Risque de sauter :</strong>{" "}nombre de rangs qui font dépasser 21, divisé par 13.</li>
+            <li><strong>Résultats du croupier et gains moyens :</strong>{" "}calcul récursif de toutes les suites de cartes possibles, en supposant que chaque rang garde la même probabilité (sabot infini), avec les règles françaises : pas de carte cachée, arrêt à 17.</li>
+            <li><strong>Fréquence des mains gagnées, nulles et perdues :</strong>{" "}valeurs usuelles pour un joueur qui suit la stratégie de base. Notre simulation de 4 millions de mains en règles françaises donne des chiffres proches : 43,3 % gagnées, 8,8 % nulles, 47,9 % perdues.</li>
+          </ul>
+          <p className="text-text-light leading-relaxed mt-4">
+            Vous pouvez refaire les calculs main par main avec notre{" "}
+            <Link href="/calculateur-blackjack" className="text-primary underline">calculateur</Link>. Ces tableaux peuvent être cités librement, avec un lien vers cette page.
+          </p>
+        </section>
 
         <section>
           <FAQSchema items={faq} />

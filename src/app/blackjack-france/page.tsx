@@ -22,7 +22,7 @@ export default function BlackjackFrancePage() {
         "Les jeux gratuits, sans mise ni gain réel, restent accessibles.",
         "Les jeux d'argent sont interdits aux moins de 18 ans.",
       ]}
-      popularity="Le blackjack est le deuxième jeu de table le plus populaire en France après la roulette. L'intérêt pour le blackjack en ligne a considérablement augmenté ces dernières années, notamment grâce aux tables live avec croupiers francophones. Les joueurs français apprécient particulièrement le blackjack européen, joué traditionnellement dans les casinos du pays."
+      popularity="En France, le blackjack se joue dans les casinos et, à Paris, dans les clubs de jeux. Les règles sont fixées au niveau national : six jeux de cartes, pas de carte cachée pour le croupier, qui reste sur 17. En ligne, seules les versions gratuites sont accessibles légalement."
       options={[
         "Le blackjack gratuit en ligne, sans inscription ni argent réel",
         "Les tables des casinos physiques français, et les clubs de jeux à Paris",

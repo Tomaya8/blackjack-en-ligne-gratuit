@@ -39,7 +39,7 @@ export default function MentionsLegalesPage() {
         <section className="mb-8">
           <h2 className="text-2xl font-bold mb-4">Hébergement</h2>
           <p className="text-text-light leading-relaxed">
-            Ce site est hébergé par Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis.
+            Ce site est hébergé par FranTech Solutions, 1621 Central Ave, Cheyenne, WY, États-Unis.
           </p>
         </section>
 
